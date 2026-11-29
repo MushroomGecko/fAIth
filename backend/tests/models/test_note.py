@@ -56,6 +56,14 @@ class TestNoteEncryptedText(SimpleTestCase):
 
         assert note.decrypted_note == "second"
 
+    def test_blank_note_round_trips_as_empty_string(self):
+        """A highlight with no note text is stored as an encrypted empty string and read back as ''."""
+        note = _make_note()
+        note.set_note("")
+
+        assert note.decrypted_note == ""
+        assert note.encrypted_note != ""
+
     def test_decrypting_a_garbage_token_raises_invalid_token(self):
         """Test that a value that isn't a valid Fernet token can't be decrypted silently."""
         note = _make_note(encrypted_note="not-a-fernet-token")
@@ -232,6 +240,59 @@ class TestNoteDatabase(TestCase):
 
         assert note.highlight_coordinates == {}
         assert note.highlight_color is None
+
+    def test_highlight_without_note_text_round_trips(self):
+        """Test that a highlight saved with blank note text reloads with an empty note and the highlight intact."""
+        coordinates = {"16": {"beginning": 0, "end": 5}}
+        note = _make_note(user=self.user, highlight_coordinates=coordinates, highlight_color="#FFFF00")
+        note.set_note("")
+        note.save()
+
+        reloaded = Note.objects.get(pk=note.pk)
+
+        assert reloaded.decrypted_note == ""
+        assert reloaded.highlight_coordinates == coordinates
+        assert reloaded.highlight_color == "#FFFF00"
+
+    def test_blank_note_is_stored_encrypted_not_as_an_empty_column(self):
+        """Test that a blank note is saved as an encrypted token, so the stored column is never empty."""
+        note = self._save_note()
+        note.set_note("")
+        note.save()
+
+        reloaded = Note.objects.get(pk=note.pk)
+
+        assert reloaded.encrypted_note != ""
+        assert reloaded.decrypted_note == ""
+
+    def test_note_text_can_be_added_to_a_highlight_later(self):
+        """Test that text added to a blank highlight note is saved and the highlight is kept."""
+        coordinates = {"16": {"beginning": 0, "end": 5}}
+        note = _make_note(user=self.user, highlight_coordinates=coordinates, highlight_color="#FFFF00")
+        note.set_note("")
+        note.save()
+
+        note.set_note("Added later")
+        note.save()
+        reloaded = Note.objects.get(pk=note.pk)
+
+        assert reloaded.decrypted_note == "Added later"
+        assert reloaded.highlight_coordinates == coordinates
+        assert reloaded.highlight_color == "#FFFF00"
+
+    def test_note_text_can_be_cleared_from_a_highlight(self):
+        """Test that existing text can be cleared, leaving the highlight in place."""
+        coordinates = {"16": {"beginning": 0, "end": 5}}
+        note = _make_note(user=self.user, highlight_coordinates=coordinates, highlight_color="#FFFF00")
+        note.set_note("Will be cleared")
+        note.save()
+
+        note.set_note("")
+        note.save()
+        reloaded = Note.objects.get(pk=note.pk)
+
+        assert reloaded.decrypted_note == ""
+        assert reloaded.highlight_coordinates == coordinates
 
     def test_deleting_the_user_deletes_their_notes(self):
         """Test that the cascade removes the user's notes from the database."""

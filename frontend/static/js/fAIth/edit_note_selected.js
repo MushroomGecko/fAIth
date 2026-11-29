@@ -1,4 +1,4 @@
-// Fill the edit modal with the note the pencil button belongs to
+// Fill the edit modal for a note that has selected text, with the note the pencil button belongs to
 document.getElementById('editNoteSelectedModal').addEventListener('show.bs.modal', function (event)
 {
     const button = event.relatedTarget;

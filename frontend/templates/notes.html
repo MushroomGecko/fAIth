@@ -11,7 +11,7 @@
                          </h6>
                          <div class="d-flex gap-1">
                               <button type="button" class="btn btn-sm btn-outline-secondary" title="Edit note"
-                                   data-bs-toggle="modal" data-bs-target="#editNoteSelectedModal"
+                                   data-bs-toggle="modal" data-bs-target="{% if note.selected_html %}#editNoteSelectedModal{% else %}#editNoteGeneralModal{% endif %}"
                                    data-note-id="{{ note.id }}" data-note-text="{{ note.decrypted_note }}">
                               <i class="bi bi-pencil-square"></i>
                               </button>
@@ -19,7 +19,7 @@
                                    data-bs-toggle="modal" data-bs-target="#deleteConfirmModal"
                                    data-delete-url="{% url 'api:delete_note' %}"
                                    data-delete-field="note_id" data-delete-value="{{ note.id }}"
-                                   data-delete-title='Delete note beginning with: "{{ note.decrypted_note|truncatechars:40 }}"?'>
+                                   {% if note.decrypted_note %}data-delete-title='Delete note beginning with: "{{ note.decrypted_note|truncatechars:40 }}"?'{% else %}data-delete-title="Delete this highlight?"{% endif %}>
                               <i class="bi bi-trash"></i>
                               </button>
                          </div>
@@ -27,7 +27,9 @@
                     <blockquote class="blockquote mb-2">
                          <p class="mb-0">{{ note.selected_html|safe }}</p>
                     </blockquote>
+                    {% if note.decrypted_note %}
                     <p class="card-text" style="white-space: pre-wrap;">{{ note.decrypted_note }}</p>
+                    {% endif %}
                </div>
           </div>
      {% empty %}

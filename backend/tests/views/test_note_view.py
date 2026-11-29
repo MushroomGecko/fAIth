@@ -113,6 +113,82 @@ class TestPostNote(TestCase):
         assert note.highlight_coordinates == {"16": {"beginning": 0, "end": 7}}
         assert note.highlight_color == YELLOW
 
+    def test_highlight_without_a_note_is_saved(self):
+        """A highlight with no note text saves, with an empty note and the highlight kept."""
+        response = self.client.post(self.url, _post_data(note=""))
+
+        assert response.status_code == 200
+        note = Note.objects.get(user=self.user)
+        assert note.decrypted_note == ""
+        assert note.highlight_coordinates == {"16": {"beginning": 0, "end": 7}}
+        assert note.highlight_color == YELLOW
+
+    def test_blank_note_without_a_highlight_is_rejected(self):
+        """A note with no text and no highlight saves nothing."""
+        response = self.client.post(
+            self.url,
+            {"collection_name": "bsb", "book": "Genesis", "chapter": "1", "note": "  "},
+        )
+
+        assert response.status_code == 422
+        assert not Note.objects.filter(user=self.user).exists()
+
+    def test_whitespace_only_note_with_a_highlight_is_saved_as_blank(self):
+        """A note that is only spaces is trimmed to blank when there is a highlight, and is still saved."""
+        response = self.client.post(self.url, _post_data(note="   "))
+
+        assert response.status_code == 200
+        assert Note.objects.get(user=self.user).decrypted_note == ""
+
+    def test_note_field_can_be_left_out_when_there_is_a_highlight(self):
+        """A form with a highlight and no note field at all saves with a blank note."""
+        data = _post_data()
+        del data["note"]
+
+        response = self.client.post(self.url, data)
+
+        assert response.status_code == 200
+        assert Note.objects.get(user=self.user).decrypted_note == ""
+
+    def test_blank_note_highlight_still_records_its_verse_numbers(self):
+        """The verse numbers come from the verse text, so a blank-note highlight still has them."""
+        self.client.post(self.url, _post_data(note=""))
+
+        assert Note.objects.get(user=self.user).verses_numbers == [16]
+
+    def test_blank_note_with_coordinates_but_no_color_is_rejected(self):
+        """A blank note with coordinates and no color is a partial highlight, so nothing is saved."""
+        response = self.client.post(self.url, _post_data(note="", highlight_color=""))
+
+        assert response.status_code == 422
+        assert not Note.objects.filter(user=self.user).exists()
+
+    def test_blank_note_with_an_invalid_color_is_rejected(self):
+        """A blank-note highlight still needs a valid color, and nothing is saved if it isn't one."""
+        response = self.client.post(self.url, _post_data(note="", highlight_color="pink"))
+
+        assert response.status_code == 422
+        assert not Note.objects.filter(user=self.user).exists()
+
+    def test_blank_note_with_invalid_coordinates_is_rejected(self):
+        """A blank-note highlight still needs valid coordinates, and nothing is saved if they aren't."""
+        bad = json.dumps({"0": {"beginning": 0, "end": 7}})
+
+        response = self.client.post(self.url, _post_data(note="", highlight_coordinates=bad))
+
+        assert response.status_code == 422
+        assert not Note.objects.filter(user=self.user).exists()
+
+    def test_blank_note_without_a_highlight_saves_nothing_even_with_spaces(self):
+        """Spaces-only text with no highlight is the same as no note at all, so nothing is saved."""
+        response = self.client.post(
+            self.url,
+            {"collection_name": "bsb", "book": "Genesis", "chapter": "1", "note": " \t "},
+        )
+
+        assert response.status_code == 422
+        assert not Note.objects.filter(user=self.user).exists()
+
     def test_coordinates_without_a_color_are_rejected(self):
         """A highlight needs both coordinates and a color, so a partial highlight saves nothing."""
         response = self.client.post(self.url, _post_data(highlight_color=""))
@@ -173,6 +249,65 @@ class TestUpdateNote(TestCase):
         self.note.refresh_from_db()
         assert self.note.decrypted_note == "Changed"
         assert self.note.highlight_color == GREEN
+
+    def test_blank_note_is_allowed_when_the_note_keeps_its_highlight(self):
+        """The owner can clear the note text of a highlighted note, and the highlight stays."""
+        response = self.client.post(self.url, {"note_id": str(self.note.id), "note": "", "highlight_color": GREEN})
+
+        assert response.status_code == 200
+        self.note.refresh_from_db()
+        assert self.note.decrypted_note == ""
+        assert self.note.highlight_color == GREEN
+        assert self.note.highlight_coordinates == {"16": {"beginning": 0, "end": 7}}
+
+    def test_blank_note_is_rejected_when_the_note_has_no_highlight(self):
+        """A note with no highlight can't be cleared to blank, so the text and the note are unchanged."""
+        plain = _make_note(self.user)
+
+        response = self.client.post(self.url, {"note_id": str(plain.id), "note": "", "highlight_color": ""})
+
+        assert response.status_code == 422
+        plain.refresh_from_db()
+        assert plain.decrypted_note == "The original note"
+
+    def test_blank_note_is_rejected_when_no_color_is_sent(self):
+        """A blank note with no highlight color is rejected by the serializer."""
+        response = self.client.post(self.url, {"note_id": str(self.note.id), "note": "", "highlight_color": ""})
+
+        assert response.status_code == 422
+        self.note.refresh_from_db()
+        assert self.note.decrypted_note == "The original note"
+
+    def test_whitespace_only_note_is_allowed_on_a_highlighted_note(self):
+        """Spaces-only text on a highlighted note is trimmed to blank, and the highlight stays."""
+        response = self.client.post(self.url, {"note_id": str(self.note.id), "note": "   ", "highlight_color": GREEN})
+
+        assert response.status_code == 200
+        self.note.refresh_from_db()
+        assert self.note.decrypted_note == ""
+        assert self.note.highlight_coordinates == {"16": {"beginning": 0, "end": 7}}
+
+    def test_blank_note_on_a_plain_note_is_refused_and_leaves_it_unchanged(self):
+        """A note with no highlight can't be cleared, and a color can't be added to it through a blank update."""
+        plain = _make_note(self.user)
+
+        response = self.client.post(self.url, {"note_id": str(plain.id), "note": "", "highlight_color": GREEN})
+
+        assert response.status_code == 400
+        plain.refresh_from_db()
+        assert plain.decrypted_note == "The original note"
+        assert plain.highlight_color is None
+        assert plain.highlight_coordinates == {}
+
+    def test_blank_note_can_be_filled_in_again(self):
+        """A highlight whose note was cleared can have text added back, and the coordinates are still there."""
+        self.client.post(self.url, {"note_id": str(self.note.id), "note": "", "highlight_color": YELLOW})
+        self.client.post(self.url, {"note_id": str(self.note.id), "note": "Back again", "highlight_color": YELLOW})
+
+        self.note.refresh_from_db()
+        assert self.note.decrypted_note == "Back again"
+        assert self.note.highlight_color == YELLOW
+        assert self.note.highlight_coordinates == {"16": {"beginning": 0, "end": 7}}
 
     def test_blank_color_removes_the_highlight_color(self):
         """Leaving the color blank clears it, so the note is no longer highlighted."""

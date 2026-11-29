@@ -40,25 +40,146 @@ class NoteInputSerializer(BaseModel):
     """
     Validates and deserializes note API requests, for both notes about selected verses and general notes.
 
-    Ensures required fields are present and properly formatted before processing.
+    Ensures required fields are present and properly formatted before processing. Validators run in the same order
+    as the fields: the text fields first, then the highlight fields, then the checks that depend on more than one
+    field.
 
     Fields:
         collection_name (str): Name of the collection the note belongs to (max 3 chars).
-        selected_html (str): The selected verse HTML from the user. Empty for a general note about the chapter.
-        verses_text (str): The verses text from the user. Empty for a general note about the chapter.
         book (str): The book from the user.
         chapter (str): The chapter from the user.
-        note (str): User's note (required, non-empty after strip).
+        selected_html (str): The selected verse HTML from the user. Empty for a general note about the chapter.
+        verses_text (str): The verses text from the user. Empty for a general note about the chapter.
+        note (str): User's note, trimmed. Required unless the note has a highlight, in which case it may be blank.
+        highlight_coordinates (dict[str, dict[str, int]]): Highlight offsets keyed by verse number. Empty for no highlight.
+        highlight_color (str | None): Highlight color as #RRGGBB, or None for no highlight.
     """
 
     collection_name: str
-    selected_html: str = ""
-    verses_text: str = ""
     book: str
     chapter: str
-    note: str
+    selected_html: str = ""
+    verses_text: str = ""
+    note: str = ""
     highlight_coordinates: dict[str, dict[str, int]] = {}
     highlight_color: str | None = None
+
+    @field_validator("collection_name")
+    @classmethod
+    def validate_collection_name(cls, value: str) -> str:
+        """
+        Validate that the collection_name field is within the maximum length.
+
+        Parameters:
+            value (str): The collection_name string from the request.
+
+        Returns:
+            str: The validated collection_name string.
+
+        Raises:
+            ValueError: If the collection_name exceeds 3 characters.
+        """
+        if len(value) > 3:
+            raise ValueError("collection_name must be max 3 chars")
+        return value
+
+    @field_validator("book")
+    @classmethod
+    def validate_book(cls, value: str) -> str:
+        """
+        Validate that the book field is not empty after whitespace trimming.
+
+        Parameters:
+            value (str): The book string from the request.
+
+        Returns:
+            str: Trimmed book string.
+
+        Raises:
+            ValueError: If the book is empty after stripping whitespace.
+        """
+        value = value.strip()
+        if not value:
+            logger.error("book cannot be empty")
+            raise ValueError("book cannot be empty")
+        return value
+
+    @field_validator("chapter")
+    @classmethod
+    def validate_chapter(cls, value: str) -> str:
+        """
+        Validate that the chapter field is not empty after whitespace trimming.
+
+        Parameters:
+            value (str): The chapter string from the request.
+
+        Returns:
+            str: Trimmed chapter string.
+
+        Raises:
+            ValueError: If the chapter is empty after stripping whitespace.
+        """
+        value = value.strip()
+        if not value:
+            logger.error("chapter cannot be empty")
+            raise ValueError("chapter cannot be empty")
+        return value
+
+    @field_validator("selected_html")
+    @classmethod
+    def validate_selected_html(cls, value: str) -> str:
+        """
+        Clean the selected_html field. It may be empty, for a general note about the chapter.
+
+        Parameters:
+            value (str): The selected_html string from the request.
+
+        Returns:
+            str: Cleaned selected HTML, or an empty string for a general note.
+        """
+        return remove_newlines_whitespace(value)
+
+    @field_validator("verses_text")
+    @classmethod
+    def validate_verses_text(cls, value: str) -> str:
+        """
+        Trim the verses_text field. It may be empty, for a general note about the chapter.
+
+        Parameters:
+            value (str): The verses_text string from the request.
+
+        Returns:
+            str: Trimmed verses_text string, or an empty string for a general note.
+        """
+        return value.strip()
+
+    @field_validator("note", mode="before")
+    @classmethod
+    def treat_null_note_as_blank(cls, value: Any) -> Any:
+        """
+        Treat a null note the same as a blank one, so a note with a highlight can have no text.
+
+        Parameters:
+            value (Any): The note value from the request.
+
+        Returns:
+            Any: An empty string if the value is None, otherwise the value unchanged.
+        """
+        return "" if value is None else value
+
+    @field_validator("note")
+    @classmethod
+    def validate_note(cls, value: str) -> str:
+        """
+        Trim the note field. It may be blank here; the model validator decides whether that is allowed.
+
+        Parameters:
+            value (str): The note string from the request.
+
+        Returns:
+            str: Trimmed note string.
+        """
+        return value.strip()
 
     @field_validator("highlight_coordinates", mode="before")
     @classmethod
@@ -130,130 +251,24 @@ class NoteInputSerializer(BaseModel):
     @model_validator(mode="after")
     def validate_highlight_fields_together(self) -> "NoteInputSerializer":
         """
-        Ensure highlight_color and highlight_coordinates are either both set or both empty.
+        Check the rules that depend on more than one field: highlight_color and highlight_coordinates must be set
+        together or both left empty, and a note needs either text or a highlight (or both).
 
         Returns:
             NoteInputSerializer: The validated serializer.
 
         Raises:
-            ValueError: If only one of the highlight fields is set.
+            ValueError: If only one of the highlight fields is set, or if there is neither note text nor a highlight.
         """
         has_coordinates = bool(self.highlight_coordinates)
         has_color = self.highlight_color is not None
         if has_coordinates != has_color:
             logger.error("highlight_color and highlight_coordinates must both be set or both be empty")
             raise ValueError("highlight_color and highlight_coordinates must both be set or both be empty")
+        if not self.note and not has_coordinates:
+            logger.error("note cannot be empty unless the note has a highlight")
+            raise ValueError("note cannot be empty unless the note has a highlight")
         return self
-
-    @field_validator("selected_html")
-    @classmethod
-    def validate_selected_html(cls, value: str) -> str:
-        """
-        Clean the selected_html field. It may be empty, for a general note about the chapter.
-
-        Parameters:
-            value (str): The selected_html string from the request.
-
-        Returns:
-            str: Cleaned selected HTML, or an empty string for a general note.
-        """
-        return remove_newlines_whitespace(value)
-
-    @field_validator("verses_text")
-    @classmethod
-    def validate_verses_text(cls, value: str) -> str:
-        """
-        Trim the verses_text field. It may be empty, for a general note about the chapter.
-
-        Parameters:
-            value (str): The verses_text string from the request.
-
-        Returns:
-            str: Trimmed verses_text string, or an empty string for a general note.
-        """
-        return value.strip()
-
-    @field_validator("book")
-    @classmethod
-    def validate_book(cls, value: str) -> str:
-        """
-        Validate that the book field is not empty after whitespace trimming.
-
-        Parameters:
-            value (str): The book string from the request.
-
-        Returns:
-            str: Trimmed book string.
-
-        Raises:
-            ValueError: If the book is empty after stripping whitespace.
-        """
-        value = value.strip()
-        if not value:
-            logger.error("book cannot be empty")
-            raise ValueError("book cannot be empty")
-        return value
-
-    @field_validator("chapter")
-    @classmethod
-    def validate_chapter(cls, value: str) -> str:
-        """
-        Validate that the chapter field is not empty after whitespace trimming.
-
-        Parameters:
-            value (str): The chapter string from the request.
-
-        Returns:
-            str: Trimmed chapter string.
-
-        Raises:
-            ValueError: If the chapter is empty after stripping whitespace.
-        """
-        value = value.strip()
-        if not value:
-            logger.error("chapter cannot be empty")
-            raise ValueError("chapter cannot be empty")
-        return value
-
-    @field_validator("collection_name")
-    @classmethod
-    def validate_collection_name(cls, value: str) -> str:
-        """
-        Validate that the collection_name field is within the maximum length.
-
-        Parameters:
-            value (str): The collection_name string from the request.
-
-        Returns:
-            str: The validated collection_name string.
-
-        Raises:
-            ValueError: If the collection_name exceeds 3 characters.
-        """
-        if len(value) > 3:
-            raise ValueError("collection_name must be max 3 chars")
-        return value
-
-    @field_validator("note")
-    @classmethod
-    def validate_note(cls, value: str) -> str:
-        """
-        Validate that the note field is not empty after whitespace trimming.
-
-        Parameters:
-            value (str): The note string from the request.
-
-        Returns:
-            str: Trimmed note string.
-
-        Raises:
-            ValueError: If the note is empty after stripping whitespace.
-        """
-        value = value.strip()
-        if not value:
-            logger.error("note cannot be empty")
-            raise ValueError("note cannot be empty")
-        return value
 
 
 class UpdateNoteInputSerializer(BaseModel):
@@ -262,12 +277,27 @@ class UpdateNoteInputSerializer(BaseModel):
 
     Fields:
         note_id (UUID): The ID of the note to update.
-        note (str): The new note text (required, non-empty after strip).
+        note (str): The new note text, trimmed. May be blank only if the note keeps a highlight color.
+        highlight_color (str | None): The new highlight color, or None to remove the color.
     """
 
     note_id: UUID
-    note: str
+    note: str = ""
     highlight_color: str | None = None
+
+    @field_validator("note")
+    @classmethod
+    def validate_update_note(cls, value: str) -> str:
+        """
+        Trim the note field. It may be blank here; the model validator decides whether that is allowed.
+
+        Parameters:
+            value (str): The note string from the request.
+
+        Returns:
+            str: Trimmed note string.
+        """
+        return value.strip()
 
     @field_validator("highlight_color")
     @classmethod
@@ -283,26 +313,22 @@ class UpdateNoteInputSerializer(BaseModel):
         """
         return validate_hex_color(value)
 
-    @field_validator("note")
-    @classmethod
-    def validate_note(cls, value: str) -> str:
+    @model_validator(mode="after")
+    def validate_blank_note_has_highlight(self) -> "UpdateNoteInputSerializer":
         """
-        Validate that the note field is not empty after whitespace trimming.
-
-        Parameters:
-            value (str): The note string from the request.
+        Ensure a blank note is only sent when the note keeps a highlight color. The view also checks that the note
+        already has highlight coordinates.
 
         Returns:
-            str: Trimmed note string.
+            UpdateNoteInputSerializer: The validated serializer.
 
         Raises:
-            ValueError: If the note is empty after stripping whitespace.
+            ValueError: If the note is blank and no highlight color is sent.
         """
-        value = value.strip()
-        if not value:
-            logger.error("note cannot be empty")
-            raise ValueError("note cannot be empty")
-        return value
+        if not self.note and self.highlight_color is None:
+            logger.error("note cannot be empty unless the note has a highlight")
+            raise ValueError("note cannot be empty unless the note has a highlight")
+        return self
 
 
 class DeleteNoteInputSerializer(BaseModel):

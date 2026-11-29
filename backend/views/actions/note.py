@@ -101,6 +101,10 @@ async def update_note(request, payload: UpdateNoteInputSerializer = Form(...)):
     if note is None:
         return HttpResponse("Note not found.", status=404, content_type="text/plain")
 
+    # A blank note is only allowed if the note has a highlight to show instead
+    if not payload.note and not note.highlight_coordinates:
+        return HttpResponse("Enter a note.", status=400, content_type="text/plain")
+
     note.set_note(payload.note)
     note.highlight_color = payload.highlight_color
     await note.asave()

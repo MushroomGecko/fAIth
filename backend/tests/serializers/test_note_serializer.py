@@ -60,11 +60,33 @@ class TestNoteInputSerializerRequiredFields:
         with pytest.raises(ValidationError, match="collection_name must be max 3 chars"):
             NoteInputSerializer(**_note_data(collection_name="bsbx"))
 
-    @pytest.mark.parametrize("field", ["book", "chapter", "note"])
+    @pytest.mark.parametrize("field", ["book", "chapter"])
     def test_blank_required_field_is_rejected(self, field):
         """Test that a required field that is only whitespace is rejected."""
         with pytest.raises(ValidationError):
             NoteInputSerializer(**_note_data(**{field: "   "}))
+
+    @pytest.mark.parametrize("blank", ["", "   ", None])
+    def test_blank_note_without_highlight_is_rejected(self, blank):
+        """Test that a note with no text and no highlight is rejected, since there is nothing to save."""
+        with pytest.raises(ValidationError, match="note cannot be empty unless the note has a highlight"):
+            NoteInputSerializer(**_note_data(note=blank))
+
+    @pytest.mark.parametrize("blank", ["", "   ", None])
+    def test_blank_note_with_highlight_is_accepted(self, blank):
+        """Test that a highlight with no note text is valid, and the note is stored as an empty string."""
+        serializer = NoteInputSerializer(**_highlight_data(note=blank))
+
+        assert serializer.note == ""
+        assert serializer.highlight_color == YELLOW
+        assert serializer.highlight_coordinates == {"16": {"beginning": 0, "end": 5}}
+
+    def test_note_can_be_omitted_when_there_is_a_highlight(self):
+        """Test that the note field has a default, so a form with a highlight can leave it out."""
+        data = _highlight_data()
+        del data["note"]
+
+        assert NoteInputSerializer(**data).note == ""
 
     def test_book_and_chapter_are_trimmed(self):
         """Test that surrounding whitespace is removed from book and chapter."""
@@ -197,6 +219,51 @@ class TestNoteInputSerializerHighlightPairing:
         with pytest.raises(ValidationError, match="both be set or both be empty"):
             NoteInputSerializer(**_note_data(highlight_color=YELLOW))
 
+    def test_blank_note_with_coordinates_but_no_color_is_rejected(self):
+        """Test that a blank note doesn't skip the highlight pairing check."""
+        with pytest.raises(ValidationError, match="both be set or both be empty"):
+            NoteInputSerializer(**_note_data(note="", highlight_coordinates={"16": {"beginning": 0, "end": 5}}))
+
+    def test_blank_note_with_color_but_no_coordinates_is_rejected(self):
+        """Test that a blank note with only a color is rejected by the pairing check, not accepted as a highlight."""
+        with pytest.raises(ValidationError, match="both be set or both be empty"):
+            NoteInputSerializer(**_note_data(note="", highlight_color=YELLOW))
+
+
+class TestNoteInputSerializerBlankNote:
+    """A note may be blank only when it has a highlight. Everything else still gets checked."""
+
+    @pytest.mark.parametrize("blank", ["", "   ", None])
+    def test_blank_note_with_highlight_keeps_the_highlight(self, blank):
+        """Test that a blank note leaves the coordinates and color as they were sent."""
+        coordinates = {"16": {"beginning": 2, "end": 9}, "17": {"beginning": 0, "end": 4}}
+        serializer = NoteInputSerializer(**_highlight_data(note=blank, highlight_coordinates=coordinates))
+
+        assert serializer.highlight_coordinates == coordinates
+        assert serializer.highlight_color == YELLOW
+
+    def test_blank_note_with_no_highlight_and_no_color_is_rejected(self):
+        """Test that a blank note with an empty color (and no coordinates) is rejected."""
+        with pytest.raises(ValidationError, match="note cannot be empty unless the note has a highlight"):
+            NoteInputSerializer(**_note_data(note="", highlight_color=""))
+
+    def test_blank_note_still_checks_invalid_coordinates(self):
+        """Test that a blank note doesn't bypass the coordinate checks."""
+        with pytest.raises(ValidationError, match="positive verse numbers"):
+            NoteInputSerializer(**_highlight_data(note="", highlight_coordinates={"0": {"beginning": 0, "end": 5}}))
+
+    def test_blank_note_still_checks_the_color(self):
+        """Test that a blank note doesn't bypass the color check."""
+        with pytest.raises(ValidationError, match="hex color"):
+            NoteInputSerializer(**_highlight_data(note="", highlight_color="pink"))
+
+    def test_blank_note_with_highlight_still_trims_book_and_chapter(self):
+        """Test that a blank note doesn't stop the other fields from being cleaned up."""
+        serializer = NoteInputSerializer(**_highlight_data(note="  ", book=" Genesis ", chapter=" 1 "))
+
+        assert serializer.book == "Genesis"
+        assert serializer.chapter == "1"
+
 
 class TestUpdateNoteInputSerializer:
     """Updates change the note text and color only, never the coordinates."""
@@ -216,10 +283,30 @@ class TestUpdateNoteInputSerializer:
         with pytest.raises(ValidationError):
             UpdateNoteInputSerializer(note_id="not-a-uuid", note="Updated")
 
-    def test_blank_note_is_rejected(self):
-        """Test that an update with blank text is rejected."""
-        with pytest.raises(ValidationError, match="note cannot be empty"):
+    def test_blank_note_without_color_is_rejected(self):
+        """Test that an update with blank text and no highlight color is rejected."""
+        with pytest.raises(ValidationError, match="note cannot be empty unless the note has a highlight"):
             UpdateNoteInputSerializer(note_id=str(uuid.uuid4()), note="   ")
+
+    def test_blank_note_with_color_is_accepted(self):
+        """Test that an update with blank text is allowed when it keeps a highlight color."""
+        serializer = UpdateNoteInputSerializer(note_id=str(uuid.uuid4()), note="  ", highlight_color=YELLOW)
+
+        assert serializer.note == ""
+        assert serializer.highlight_color == YELLOW
+
+    @pytest.mark.parametrize("blank", ["", "   "])
+    def test_blank_note_with_blank_color_is_rejected(self, blank):
+        """Test that a blank note is rejected when the color is also blank, since the note would have no highlight."""
+        with pytest.raises(ValidationError, match="note cannot be empty unless the note has a highlight"):
+            UpdateNoteInputSerializer(note_id=str(uuid.uuid4()), note=blank, highlight_color="")
+
+    @pytest.mark.parametrize("blank", ["", "   "])
+    def test_blank_note_with_color_is_stored_as_empty(self, blank):
+        """Test that a whitespace-only note is trimmed to empty when the highlight color is kept."""
+        serializer = UpdateNoteInputSerializer(note_id=str(uuid.uuid4()), note=blank, highlight_color=YELLOW)
+
+        assert serializer.note == ""
 
     def test_color_is_uppercased(self):
         """Test that the new color is normalized the same way as on create."""
