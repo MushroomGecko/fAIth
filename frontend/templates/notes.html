@@ -12,7 +12,7 @@
                          <div class="d-flex gap-1">
                               <button type="button" class="btn btn-sm btn-outline-secondary" title="Edit note"
                                    data-bs-toggle="modal" data-bs-target="{% if note.selected_html %}#editNoteSelectedModal{% else %}#editNoteGeneralModal{% endif %}"
-                                   data-note-id="{{ note.id }}" data-note-text="{{ note.decrypted_note }}">
+                                   data-note-id="{{ note.id }}" data-note-text="{{ note.decrypted_note }}" data-note-color="{{ note.highlight_color|default_if_none:'' }}">
                               <i class="bi bi-pencil-square"></i>
                               </button>
                               <button type="button" class="btn btn-sm btn-outline-danger" title="Delete note"
