@@ -313,7 +313,9 @@ class TestUpdateNote(TestCase):
 
     def test_no_highlight_choice_keeps_the_selection(self):
         """Choosing no highlight removes the color but keeps the selected text, so it can be highlighted again."""
-        response = self.client.post(self.url, {"note_id": str(self.note.id), "note": "Still here", "highlight_color": ""})
+        response = self.client.post(
+            self.url, {"note_id": str(self.note.id), "note": "Still here", "highlight_color": ""}
+        )
 
         assert response.status_code == 200
         self.note.refresh_from_db()
@@ -326,7 +328,9 @@ class TestUpdateNote(TestCase):
         self.note.highlight_color = None
         self.note.save()
 
-        response = self.client.post(self.url, {"note_id": str(self.note.id), "note": "Now highlighted", "highlight_color": GREEN})
+        response = self.client.post(
+            self.url, {"note_id": str(self.note.id), "note": "Now highlighted", "highlight_color": GREEN}
+        )
 
         assert response.status_code == 200
         self.note.refresh_from_db()
