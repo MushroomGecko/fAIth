@@ -106,7 +106,7 @@ class TestNoteInputSerializerSelection:
 
     def test_selected_html_keeps_spans_and_removes_blank_lines(self):
         """Test that selected HTML keeps its markup, with blank and whitespace-only lines removed."""
-        result = NoteInputSerializer(**_note_data(selected_html='<span class="wj">a</span>\n\n   b  \n'))
+        result = NoteInputSerializer(**_highlight_data(selected_html='<span class="wj">a</span>\n\n   b  \n'))
 
         assert result.selected_html == '<span class="wj">a</span>\nb'
 
