@@ -189,12 +189,14 @@ class TestPostNote(TestCase):
         assert response.status_code == 422
         assert not Note.objects.filter(user=self.user).exists()
 
-    def test_coordinates_without_a_color_are_rejected(self):
-        """A highlight needs both coordinates and a color, so a partial highlight saves nothing."""
+    def test_selection_without_a_color_is_saved_with_no_highlight(self):
+        """A selection with no color saves with its coordinates kept, so it can be highlighted later."""
         response = self.client.post(self.url, _post_data(highlight_color=""))
 
-        assert response.status_code == 422
-        assert not Note.objects.filter(user=self.user).exists()
+        assert response.status_code == 200
+        note = Note.objects.get(user=self.user)
+        assert note.highlight_color is None
+        assert note.highlight_coordinates == {"16": {"beginning": 0, "end": 7}}
 
     def test_invalid_highlight_coordinates_are_rejected(self):
         """Coordinates with a bad verse key are rejected and nothing is saved."""
@@ -308,6 +310,38 @@ class TestUpdateNote(TestCase):
         assert self.note.decrypted_note == "Back again"
         assert self.note.highlight_color == YELLOW
         assert self.note.highlight_coordinates == {"16": {"beginning": 0, "end": 7}}
+
+    def test_no_highlight_choice_keeps_the_selection(self):
+        """Choosing no highlight removes the color but keeps the selected text, so it can be highlighted again."""
+        response = self.client.post(self.url, {"note_id": str(self.note.id), "note": "Still here", "highlight_color": ""})
+
+        assert response.status_code == 200
+        self.note.refresh_from_db()
+        assert self.note.decrypted_note == "Still here"
+        assert self.note.highlight_color is None
+        assert self.note.highlight_coordinates == {"16": {"beginning": 0, "end": 7}}
+
+    def test_color_can_be_added_to_a_selection_with_no_highlight(self):
+        """A selection saved with no highlight can be highlighted later."""
+        self.note.highlight_color = None
+        self.note.save()
+
+        response = self.client.post(self.url, {"note_id": str(self.note.id), "note": "Now highlighted", "highlight_color": GREEN})
+
+        assert response.status_code == 200
+        self.note.refresh_from_db()
+        assert self.note.highlight_color == GREEN
+        assert self.note.highlight_coordinates == {"16": {"beginning": 0, "end": 7}}
+
+    def test_color_on_a_note_with_no_selection_is_refused(self):
+        """A general note has no selected text, so a highlight color can't be added to it."""
+        plain = _make_note(self.user)
+
+        response = self.client.post(self.url, {"note_id": str(plain.id), "note": "Plain", "highlight_color": GREEN})
+
+        assert response.status_code == 400
+        plain.refresh_from_db()
+        assert plain.highlight_color is None
 
     def test_blank_color_removes_the_highlight_color(self):
         """Leaving the color blank clears it, so the note is no longer highlighted."""

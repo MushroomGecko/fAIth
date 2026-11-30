@@ -26,8 +26,9 @@ def _note_data(**overrides):
 
 
 def _highlight_data(**overrides):
-    """A note with a valid highlight in verse 16, from character 0 to 5."""
+    """A note with a valid highlight in verse 16, from character 0 to 5, over the selected text "For God"."""
     data = _note_data(
+        selected_html="For God",
         highlight_coordinates={"16": {"beginning": 0, "end": 5}},
         highlight_color=YELLOW,
     )
@@ -209,24 +210,37 @@ class TestNoteInputSerializerHighlightPairing:
         assert serializer.highlight_color == YELLOW
         assert serializer.highlight_coordinates == {"16": {"beginning": 0, "end": 5}}
 
-    def test_coordinates_without_color_are_rejected(self):
-        """Test that a highlight with no color is rejected."""
+    def test_coordinates_without_selected_text_are_rejected(self):
+        """Test that a highlight range with no selected text is rejected."""
         with pytest.raises(ValidationError, match="both be set or both be empty"):
             NoteInputSerializer(**_note_data(highlight_coordinates={"16": {"beginning": 0, "end": 5}}))
 
-    def test_color_without_coordinates_is_rejected(self):
-        """Test that a color with no highlight is rejected."""
+    def test_selected_text_without_coordinates_is_rejected(self):
+        """Test that selected text must come with its coordinates."""
         with pytest.raises(ValidationError, match="both be set or both be empty"):
+            NoteInputSerializer(**_note_data(selected_html="For God"))
+
+    def test_selection_without_color_is_accepted(self):
+        """Test that a selection can be saved with no highlight color, so it can be highlighted later."""
+        serializer = NoteInputSerializer(**_highlight_data(highlight_color=None))
+
+        assert serializer.highlight_color is None
+        assert serializer.highlight_coordinates == {"16": {"beginning": 0, "end": 5}}
+        assert serializer.selected_html == "For God"
+
+    def test_selection_without_color_and_blank_note_is_rejected(self):
+        """Test that a selection with neither note text nor a highlight color is rejected."""
+        with pytest.raises(ValidationError, match="note cannot be empty unless the note has a highlight color"):
+            NoteInputSerializer(**_highlight_data(note="", highlight_color=None))
+
+    def test_color_without_selected_text_is_rejected(self):
+        """Test that a color with no selection to highlight is rejected."""
+        with pytest.raises(ValidationError, match="needs selected text to highlight"):
             NoteInputSerializer(**_note_data(highlight_color=YELLOW))
 
-    def test_blank_note_with_coordinates_but_no_color_is_rejected(self):
-        """Test that a blank note doesn't skip the highlight pairing check."""
-        with pytest.raises(ValidationError, match="both be set or both be empty"):
-            NoteInputSerializer(**_note_data(note="", highlight_coordinates={"16": {"beginning": 0, "end": 5}}))
-
-    def test_blank_note_with_color_but_no_coordinates_is_rejected(self):
-        """Test that a blank note with only a color is rejected by the pairing check, not accepted as a highlight."""
-        with pytest.raises(ValidationError, match="both be set or both be empty"):
+    def test_blank_note_with_color_but_no_selection_is_rejected(self):
+        """Test that a blank note with a color but no selection is rejected by the color check."""
+        with pytest.raises(ValidationError, match="needs selected text to highlight"):
             NoteInputSerializer(**_note_data(note="", highlight_color=YELLOW))
 
 

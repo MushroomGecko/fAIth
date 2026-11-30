@@ -251,23 +251,31 @@ class NoteInputSerializer(BaseModel):
     @model_validator(mode="after")
     def validate_highlight_fields_together(self) -> "NoteInputSerializer":
         """
-        Check the rules that depend on more than one field: highlight_color and highlight_coordinates must be set
-        together or both left empty, and a note needs either text or a highlight (or both).
+        Check the rules that depend on more than one field.
+
+        Selected text and highlight_coordinates must be set together or both left empty. A highlight color is optional,
+        so a selection can be saved without one and highlighted later, but a color needs a selection to highlight. A
+        note needs either text or a highlight color (or both).
 
         Returns:
             NoteInputSerializer: The validated serializer.
 
         Raises:
-            ValueError: If only one of the highlight fields is set, or if there is neither note text nor a highlight.
+            ValueError: If the selection and coordinates don't match, a color has no selection, or there is neither
+                note text nor a highlight color.
         """
+        has_selection = bool(self.selected_html)
         has_coordinates = bool(self.highlight_coordinates)
         has_color = self.highlight_color is not None
-        if has_coordinates != has_color:
-            logger.error("highlight_color and highlight_coordinates must both be set or both be empty")
-            raise ValueError("highlight_color and highlight_coordinates must both be set or both be empty")
-        if not self.note and not has_coordinates:
-            logger.error("note cannot be empty unless the note has a highlight")
-            raise ValueError("note cannot be empty unless the note has a highlight")
+        if has_selection != has_coordinates:
+            logger.error("selected text and highlight_coordinates must both be set or both be empty")
+            raise ValueError("selected text and highlight_coordinates must both be set or both be empty")
+        if has_color and not has_coordinates:
+            logger.error("highlight_color needs selected text to highlight")
+            raise ValueError("highlight_color needs selected text to highlight")
+        if not self.note and not has_color:
+            logger.error("note cannot be empty unless the note has a highlight color")
+            raise ValueError("note cannot be empty unless the note has a highlight color")
         return self
 
 

@@ -1,3 +1,4 @@
+{% load static %}
 <div id="editNoteSelectedModal" class="modal fade" tabindex="-1" data-bs-backdrop="static">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -12,6 +13,9 @@
                     <fieldset class="mb-3">
                         <legend class="form-label fs-6">Highlight color</legend>
                         <div class="d-flex flex-wrap gap-2">
+                            <input type="radio" class="btn-check" name="highlight_color" id="editNoteColorNone" value="">
+                            <label class="highlight-swatch rounded-circle" for="editNoteColorNone" style="background-color: #FFFFFF; border: 1px solid #6c757d;" title="No highlight"><img src="{% static 'bootstrap/icons/slash-circle.svg' %}" class="d-block w-100 h-100" alt="" aria-hidden="true"><span class="visually-hidden">No highlight</span></label>
+
                             <input type="radio" class="btn-check" name="highlight_color" id="editNoteColorYellow" value="#FFFF00">
                             <label class="highlight-swatch rounded-circle" for="editNoteColorYellow" style="background-color: #FFFF00;" title="Yellow"><span class="visually-hidden">Yellow</span></label>
 

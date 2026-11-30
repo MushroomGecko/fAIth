@@ -105,6 +105,10 @@ async def update_note(request, payload: UpdateNoteInputSerializer = Form(...)):
     if not payload.note and not note.highlight_coordinates:
         return HttpResponse("Enter a note.", status=400, content_type="text/plain")
 
+    # A highlight color needs selected text to highlight. Removing the color keeps the selection.
+    if payload.highlight_color is not None and not note.highlight_coordinates:
+        return HttpResponse("This note has no selected text to highlight.", status=400, content_type="text/plain")
+
     note.set_note(payload.note)
     note.highlight_color = payload.highlight_color
     await note.asave()
