@@ -1,0 +1,34 @@
+/* Highlighted verse text keeps its own color (e.g. red for .wj words of Jesus).
+   Bootstrap sets a color on <mark>, so inherit the parent's color instead. */
+.highlight {
+    color: inherit;
+}
+
+/* Small color dot shown next to a note's book and chapter when the note has a highlight color.
+   Its background color is set from data-note-dot-color by highlight_dots.js. */
+.highlight-dot {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-left: 0.4rem;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+
+/* Highlight color picker in the note modals */
+.highlight-swatch {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.btn-check:checked + .highlight-swatch {
+    border-color: #212529;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #212529;
+}
+
+.btn-check:disabled + .highlight-swatch {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

@@ -5,6 +5,7 @@
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'bootstrap/icons/bootstrap-icons.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/installed/verse_styling.css' %}">
+    <link rel="stylesheet" href="{% static 'css/fAIth/note.css' %}">
 {% endblock %}
 {% block body_class %}d-flex flex-column vh-100{% endblock %}
 {% block content %}
@@ -33,6 +34,11 @@
         {% include 'modals/inputs/map_search.html' %}
         {% include 'modals/outputs/server_response.html' %}
 
+        {% include 'modals/inputs/delete_confirm.html' %}
+        {% include 'modals/inputs/note_selected.html' %}
+        {% include 'modals/inputs/note_general.html' %}
+        {% include 'modals/inputs/edit_note_selected.html' %}
+        {% include 'modals/inputs/edit_note_general.html' %}
 {% endblock %}
 
 {% block extra_js %}
@@ -44,6 +50,13 @@
         <script src="{% static 'js/fAIth/image_search.js' %}"></script>
         <script src="{% static 'js/fAIth/map_search.js' %}"></script>
         <script src="{% static 'js/fAIth/definition_search.js' %}"></script>
+        <script src="{% static 'js/fAIth/edit_note_selected.js' %}"></script>
+        <script src="{% static 'js/fAIth/edit_note_general.js' %}"></script>
+        <script src="{% static 'js/fAIth/note_selected.js' %}"></script>
+        <script src="{% static 'js/fAIth/note_general.js' %}"></script>
+        <script src="{% static 'js/fAIth/highlight_dots.js' %}"></script>
+        <script src="{% static 'js/fAIth/delete_confirm.js' %}"></script>
+        <script src="{% static 'js/fAIth/preserve_scroll.js' %}"></script>
 {% endblock %}
 
 

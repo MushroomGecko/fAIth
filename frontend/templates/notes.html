@@ -1,3 +1,48 @@
-<div class="d-flex flex-column notes-container mb-4">
-    <textarea class="form-control flex-grow-1" placeholder="Notes" style="resize: none;"></textarea>
+<div id="notesScroll" class="d-flex flex-column notes-container mb-4 overflow-auto" style="min-height: 0;">
+     {% if not user.is_authenticated %}
+          <p class="text-muted">Please sign in to create notes.</p>
+     {% endif %}
+     {% for note in notes %}
+          <div class="card mb-3">
+               <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                         <h6 class="card-subtitle mb-2 text-muted">
+                              {{ note.book }} {{ note.chapter }}:{{ note.verses_numbers|join:", " }}
+                              {% if note.highlight_color %}
+                                   <span class="highlight-dot" data-note-dot-color="{{ note.highlight_color }}" title="Highlighted"><span class="visually-hidden">Highlighted</span></span>
+                              {% endif %}
+                         </h6>
+                         <div class="d-flex gap-1">
+                              <button type="button" class="btn btn-sm btn-outline-secondary" title="Edit note"
+                                   data-bs-toggle="modal" data-bs-target="{% if note.selected_html %}#editNoteSelectedModal{% else %}#editNoteGeneralModal{% endif %}"
+                                   data-note-id="{{ note.id }}" data-note-text="{{ note.decrypted_note }}" data-note-color="{{ note.highlight_color|default_if_none:'' }}">
+                              <i class="bi bi-pencil-square"></i>
+                              </button>
+                              <button type="button" class="btn btn-sm btn-outline-danger" title="Delete note"
+                                   data-bs-toggle="modal" data-bs-target="#deleteConfirmModal"
+                                   data-delete-url="{% url 'api:delete_note' %}"
+                                   data-delete-field="note_id" data-delete-value="{{ note.id }}"
+                                   {% if note.decrypted_note %}
+                                        data-delete-title='Delete note beginning with: "{{ note.decrypted_note|truncatechars:40 }}"?'
+                                   {% else %}
+                                        data-delete-title="Delete this highlight?"
+                                   {% endif %}
+                              >
+                              <i class="bi bi-trash"></i>
+                              </button>
+                         </div>
+                    </div>
+                    <blockquote class="blockquote mb-2">
+                         <p class="mb-0">{{ note.selected_html|safe }}</p>
+                    </blockquote>
+                    {% if note.decrypted_note %}
+                         <p class="card-text" style="white-space: pre-wrap;">{{ note.decrypted_note }}</p>
+                    {% endif %}
+               </div>
+          </div>
+     {% empty %}
+          {% if user.is_authenticated %}
+               <p class="text-muted">No notes for this chapter yet.</p>
+          {% endif %}
+     {% endfor %}
 </div>
