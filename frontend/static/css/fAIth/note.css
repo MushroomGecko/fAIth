@@ -4,6 +4,17 @@
     color: inherit;
 }
 
+/* Small color dot shown next to a note's book and chapter when the note has a highlight color.
+   Its background color is set from data-note-dot-color by highlight_dots.js. */
+.highlight-dot {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-left: 0.4rem;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+
 /* Highlight color picker in the note modals */
 .highlight-swatch {
     width: 2.25rem;
