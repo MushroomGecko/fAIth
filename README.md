@@ -32,6 +32,8 @@ sudo nvidia-ctk config --in-place --set nvidia-container-runtime.mode=cdi && sud
 6. Change `DJANGO_SECRET_KEY`, `POSTGRES_PASSWORD`, `MILVUS_PASSWORD`, and `SEARXNG_SECRET` in the new `.env` file to use more secure secrets. You can generate secure values with:
    - `DJANGO_SECRET_KEY`: `python -c "import secrets; print(secrets.token_urlsafe(64))"`
    - `POSTGRES_PASSWORD`, `MILVUS_PASSWORD`, and `SEARXNG_SECRET`: `python -c "import secrets; print(secrets.token_urlsafe(32))"`
+   - `RECOVERY_CODE_ENCRYPTION_KEY`, `TOTP_ENCRYPTION_KEY`, and `NOTE_ENCRYPTION_KEY`: each needs its own Fernet key, generated with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`
+   - `USERNAME_HMAC_KEY`: at least 32 characters, generated with `python -c "import secrets; print(secrets.token_urlsafe(64))"`. Don't change it after accounts exist, because every username lookup depends on it.
 7. (Optional) Set `HF_TOKEN` if you wish to use models from HuggingFace that require authentication
 8. If you wish to host fAIth on your local network, add your local IP to the `DJANGO_ALLOWED_HOSTS` list
 9. Configure the remaining `.env` settings to fit your environment:
@@ -94,6 +96,7 @@ These protections come from Django itself and are on without any fAIth configura
 ### Privacy and Data Minimisation
 - **Client identifiers are hashed before storage.** IP addresses and usernames are stored only as HMAC-SHA256 hashes keyed with `DJANGO_SECRET_KEY`, so they can't be recovered without that key. Usernames are normalised to lowercase before hashing, and the plain username is masked in stored request data. This follows GDPR's data-minimisation principle.
 - **Usernames are treated as personal data, so they are not stored in plain text.** People often reuse the same username across websites. If this database were breached, a plain username could link an account here to a real identity elsewhere. That matters most for users in countries where being connected to an account could expose them to surveillance or retaliation. The `username` column holds a keyed HMAC-SHA512 of the lowercase name (keyed with `USERNAME_HMAC_KEY`). Login and signup checks use this value, and it can't be reversed or checked against a list of names without that key. The name, Unicode-normalized (NFKC) the same way Django normalizes usernames, is kept only as a Fernet token (`USERNAME_ENCRYPTION_KEY`) in `encrypted_username`, so it can still be shown to the user. Both protections rely on their keys staying secret. A leaked database alone doesn't expose usernames.
+- **Note text is encrypted.** Each note's text is encrypted with Fernet (`NOTE_ENCRYPTION_KEY`) before it is stored, and is decrypted only when the signed-in owner views it. Only the note text is encrypted. The selected verse text, highlight positions and colors, and book, chapter, and verse numbers are stored as plain text, because they are needed to draw highlights.
 - **Failed-attempt records are short-lived.** Each record includes the client's user agent and requested path, and is removed once its 15-minute lockout window has passed, during cleanup on a later failed login.
 - **Successful logins are not logged.** django-axes' access log, which would store the IP and user agent for every login, is disabled.
 - **Account IDs are random UUIDv4 values.** They aren't sequential, so an ID doesn't reveal when an account was created or how many accounts exist, and they are hard to guess (122 random bits). This still holds if IDs end up in logs, error reports, or other places outside the database. Access to each account is enforced on the server, so the IDs are never the only protection.
@@ -105,7 +108,7 @@ These protections come from Django itself and are on without any fAIth configura
 
 ### Encryption and Secrets
 - Authenticator secrets are encrypted at rest with Fernet, and recovery codes in the session are encrypted with a second Fernet key. The two keys are separate, so one can be rotated without breaking the other.
-- The app refuses to start if `DJANGO_SECRET_KEY`, `RECOVERY_CODE_ENCRYPTION_KEY`, `TOTP_ENCRYPTION_KEY`, `USERNAME_ENCRYPTION_KEY`, or `USERNAME_HMAC_KEY` is missing, left at the template default, or not a valid key.
+- The app refuses to start if `DJANGO_SECRET_KEY`, `RECOVERY_CODE_ENCRYPTION_KEY`, `TOTP_ENCRYPTION_KEY`, `NOTE_ENCRYPTION_KEY`, `USERNAME_ENCRYPTION_KEY`, or `USERNAME_HMAC_KEY` is missing, left at the template default, or not a valid key.
 - `USERNAME_HMAC_KEY` is kept separate from `DJANGO_SECRET_KEY` on purpose. Changing it breaks every username lookup, so it must be stable.
 - The `.env` file is ignored by git, so secrets are not committed. `.env_template` contains only placeholders.
 
@@ -123,7 +126,7 @@ These protections come from Django itself and are on without any fAIth configura
 ### Offline Operation
 - Once setup is complete, the app is designed to run without internet access and to be reached over a local network. Authentication, two-factor checks, recovery codes, sessions, and lockouts are all handled by the app and its local Postgres database, with no outside service involved. Setup itself needs internet access to pull Docker images, download language models from Hugging Face (`HF_TOKEN`), and download WordNet data (`WORDNET_DOWNLOAD_VERSION`).
 - Not available offline: web, image, and map search through SearXNG, and any external LLM or embedding endpoint set in `BASE_LLM_URL` or `BASE_EMBEDDING_URL`.
-- User data is stored in the local Postgres database: account details, authenticator devices, recovery codes, sessions, and lockout records.
+- User data is stored in the local Postgres database: account details, authenticator devices, recovery codes, sessions, lockout records, notes, and highlights.
 - When a local model runner is configured (llama.cpp, vLLM, Ollama, or SGLang), the language model and embedding model run in local containers, so study requests stay on the host.
 - Front-end libraries (Bootstrap, htmx, Popper, and Bootstrap Icons) ship with the app, so pages don't load scripts or styles from a CDN.
 
