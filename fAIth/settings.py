@@ -41,16 +41,13 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 if not SECRET_KEY or SECRET_KEY == "CHANGE_ME_use_a_long_secret_key":
     raise ValueError("DJANGO_SECRET_KEY environment variable is not set or was set to the default value")
 
-_ENCRYPTION_KEY_PLACEHOLDERS = {
-    "CHANGE_ME_generate_an_encryption_key",
-    "CHANGE_ME_generate_a_fernet_key",
-}
+_ENCRYPTION_KEY_PLACEHOLDER = "CHANGE_ME_generate_an_encryption_key"
 
 
 def _load_encryption_key(env_name):
     """Load and validate a 256-bit (32-byte) URL-safe base64 encryption key from the environment."""
     value = os.getenv(env_name)
-    if not value or value in _ENCRYPTION_KEY_PLACEHOLDERS:
+    if not value or value == _ENCRYPTION_KEY_PLACEHOLDER:
         raise ValueError(f"{env_name} environment variable is not set or was set to the default value")
     try:
         key_bytes = value.encode("ascii")
