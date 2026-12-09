@@ -75,6 +75,14 @@ def decode_encryption_key(key):
 def _derive_key(master_key, salt, purpose):
     """
     Derive a one-time 256-bit AES key from master_key and a per-message salt using HKDF-SHA512.
+
+    Parameters:
+        master_key (bytes): The raw 32-byte master key.
+        salt (bytes): The random per-message salt (64 bytes, matching SHA-512's HashLen).
+        purpose (bytes): Domain-separation label passed as HKDF info.
+
+    Returns:
+        bytes: The derived 32-byte AES-256 key.
     """
     return HKDF(
         algorithm=hashes.SHA512(),

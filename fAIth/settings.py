@@ -45,7 +45,18 @@ _ENCRYPTION_KEY_PLACEHOLDER = "CHANGE_ME_generate_an_encryption_key"
 
 
 def _load_encryption_key(env_name):
-    """Load and validate a 256-bit (32-byte) URL-safe base64 encryption key from the environment."""
+    """
+    Load and validate a 256-bit (32-byte) URL-safe base64 encryption key from the environment.
+
+    Parameters:
+        env_name (str): The name of the environment variable holding the key.
+
+    Returns:
+        str: The validated URL-safe base64 key string.
+
+    Raises:
+        ValueError: If the variable is missing, left at the placeholder, or not 32 canonical base64url bytes.
+    """
     value = os.getenv(env_name)
     if not value or value == _ENCRYPTION_KEY_PLACEHOLDER:
         raise ValueError(f"{env_name} environment variable is not set or was set to the default value")
