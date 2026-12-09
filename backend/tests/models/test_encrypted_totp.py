@@ -1,19 +1,25 @@
 """Tests for the encrypted authenticator app device in backend.models.encrypted_totp."""
 
+import base64
 from binascii import unhexlify
 
-from cryptography.fernet import Fernet, InvalidToken
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django_otp.oath import TOTP
 
 from backend.models import EncryptedTOTPDevice
 from backend.models.encrypted_totp import TOTP_SECRET_BYTES, default_encrypted_key
-from backend.utils.encryption import decrypt_totp_key, encrypt_totp_key
+from backend.utils.encryption import (
+    TOKEN_VERSION,
+    InvalidTokenError,
+    decrypt_totp_key,
+    encrypt_totp_key,
+    generate_encryption_key,
+)
 
 HEX_SECRET = "3fa2c9d107b4e8a56c1d0f93b2e75a4823ab91fc"
-# A Fernet key that differs from the test settings, to check that a device can't be read with the wrong key.
-OTHER_KEY = Fernet.generate_key().decode()
+# A 256-bit key that differs from the test settings, to check that a device can't be read with the wrong key.
+OTHER_KEY = generate_encryption_key()
 PASSWORD = "a-long-test-password-123"
 
 
@@ -35,13 +41,13 @@ class TestEncryptedTOTPDevice(TestCase):
         )
 
     def test_secret_is_stored_encrypted_not_as_plain_hex(self):
-        """The database holds a Fernet token, not the hex secret."""
+        """The database holds an encrypted token, not the hex secret."""
         device = self._device_with_secret()
         device.refresh_from_db()
 
         assert device.encrypted_key != HEX_SECRET
         assert HEX_SECRET not in device.encrypted_key
-        assert device.encrypted_key.startswith("gAAAA")
+        assert base64.urlsafe_b64decode(device.encrypted_key.encode("ascii"))[:1] == TOKEN_VERSION
 
     def test_bin_key_decrypts_the_stored_secret(self):
         """bin_key is the original secret in binary form, recovered from encrypted_key."""
@@ -60,7 +66,7 @@ class TestEncryptedTOTPDevice(TestCase):
         """Changing TOTP_ENCRYPTION_KEY makes the stored secret unreadable, so the device can't be used."""
         device = self._device_with_secret()
 
-        with override_settings(TOTP_ENCRYPTION_KEY=OTHER_KEY), self.assertRaises(InvalidToken):
+        with override_settings(TOTP_ENCRYPTION_KEY=OTHER_KEY), self.assertRaises(InvalidTokenError):
             _ = device.bin_key
 
     def test_new_device_gets_a_random_secret_of_the_right_length(self):
@@ -81,7 +87,7 @@ class TestEncryptedTOTPDevice(TestCase):
         """The field default is an encrypted token that decrypts to a hex secret."""
         token = default_encrypted_key()
 
-        assert token.startswith("gAAAA")
+        assert base64.urlsafe_b64decode(token.encode("ascii"))[:1] == TOKEN_VERSION
         assert len(decrypt_totp_key(token)) == TOTP_SECRET_BYTES * 2
 
     def test_code_from_the_stored_secret_verifies(self):

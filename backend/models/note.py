@@ -38,7 +38,7 @@ class Note(models.Model):
     """
     A note the user wrote about a selection of verses.
 
-    The note text is encrypted with Fernet (see backend/utils/encryption.py) before it is stored in encrypted_note.
+    The note text is encrypted with HKDF-SHA512 + AES-256-GCM-SIV (see backend/utils/encryption.py) before it is stored in encrypted_note.
     Use set_note() to write it and decrypted_note to read it back. Don't assign to encrypted_note directly.
     """
 
@@ -95,6 +95,6 @@ class Note(models.Model):
             str: The note as the user wrote it.
 
         Raises:
-            cryptography.fernet.InvalidToken: If encrypted_note wasn't made with NOTE_ENCRYPTION_KEY.
+            backend.utils.encryption.InvalidTokenError: If encrypted_note wasn't made with NOTE_ENCRYPTION_KEY.
         """
         return decrypt_note(self.encrypted_note)

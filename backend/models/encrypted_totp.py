@@ -29,7 +29,7 @@ class EncryptedTOTPDevice(TOTPDevice):
     """
     An authenticator app (TOTP) device whose secret is encrypted at rest.
 
-    The real secret lives only in encrypted_key, as a Fernet token made with TOTP_ENCRYPTION_KEY. The inherited
+    The real secret lives only in encrypted_key, encrypted with HKDF-SHA512 + AES-256-GCM-SIV using TOTP_ENCRYPTION_KEY. The inherited
     key column is never set by this code. It keeps the random value django_otp gives every new device, which
     isn't the real secret. bin_key decrypts encrypted_key, so django_otp's verify_token and config_url use the
     real secret.

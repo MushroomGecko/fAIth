@@ -92,7 +92,7 @@ class User(AbstractUser):
     # HMAC-SHA512 of the username (128 hex characters), which fits in that 150-character column. The length and
     # character checks on the typed name still run in the form, before the name is hashed.
 
-    # The username as typed, encrypted with Fernet (see backend/utils/encryption.py). Only decrypted_username reads it.
+    # The username as typed, encrypted with HKDF-SHA512 + AES-256-GCM-SIV (see backend/utils/encryption.py). Only decrypted_username reads it.
     encrypted_username = models.TextField(editable=False, default="")
 
     # The PBKDF2-SHA512 hashes (see backend/utils/hashing.py) are about 133 characters, which exceeds
@@ -125,7 +125,7 @@ class User(AbstractUser):
             str: The plain username, or an empty string if no username has been set.
 
         Raises:
-            cryptography.fernet.InvalidToken: If encrypted_username wasn't made with USERNAME_ENCRYPTION_KEY.
+            backend.utils.encryption.InvalidTokenError: If encrypted_username wasn't made with USERNAME_ENCRYPTION_KEY.
         """
         if not self.encrypted_username:
             return ""

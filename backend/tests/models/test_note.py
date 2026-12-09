@@ -5,13 +5,13 @@ by accident. TestNoteDatabase saves and reloads notes in the in-memory SQLite te
 fields round-trip through the database.
 """
 
-from cryptography.fernet import InvalidToken
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.test import SimpleTestCase, TestCase
 
 from backend.models.note import Note, parse_verses_numbers
 from backend.models.user import User
+from backend.utils.encryption import InvalidTokenError
 
 
 def _make_note(**overrides):
@@ -65,10 +65,10 @@ class TestNoteEncryptedText(SimpleTestCase):
         assert note.encrypted_note != ""
 
     def test_decrypting_a_garbage_token_raises_invalid_token(self):
-        """Test that a value that isn't a valid Fernet token can't be decrypted silently."""
-        note = _make_note(encrypted_note="not-a-fernet-token")
+        """Test that a value that isn't a valid encrypted token can't be decrypted silently."""
+        note = _make_note(encrypted_note="not-a-valid-token")
 
-        with self.assertRaises(InvalidToken):
+        with self.assertRaises(InvalidTokenError):
             _ = note.decrypted_note
 
     def test_encrypted_note_is_not_editable(self):

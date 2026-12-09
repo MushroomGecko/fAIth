@@ -10,6 +10,8 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import base64
+import binascii
 import hashlib
 import hmac
 import ipaddress
@@ -20,7 +22,6 @@ from datetime import timedelta
 from pathlib import Path
 
 import wn
-from cryptography.fernet import Fernet
 
 from fAIth.function_globals import derive_boolean_from_string
 
@@ -40,48 +41,53 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 if not SECRET_KEY or SECRET_KEY == "CHANGE_ME_use_a_long_secret_key":
     raise ValueError("DJANGO_SECRET_KEY environment variable is not set or was set to the default value")
 
-# Fernet key that encrypts the recovery codes kept in the session during signup and recovery.
-# Generate with: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
-RECOVERY_CODE_ENCRYPTION_KEY = os.getenv("RECOVERY_CODE_ENCRYPTION_KEY")
-if not RECOVERY_CODE_ENCRYPTION_KEY or RECOVERY_CODE_ENCRYPTION_KEY == "CHANGE_ME_generate_a_fernet_key":
-    raise ValueError("RECOVERY_CODE_ENCRYPTION_KEY environment variable is not set or was set to the default value")
-try:
-    Fernet(RECOVERY_CODE_ENCRYPTION_KEY)
-except ValueError as error:
-    raise ValueError("RECOVERY_CODE_ENCRYPTION_KEY must be a valid Fernet key") from error
+_ENCRYPTION_KEY_PLACEHOLDER = "CHANGE_ME_generate_an_encryption_key"
 
-# Fernet key that encrypts each TOTP (authenticator app) secret before it is stored. Kept separate from
+
+def _load_encryption_key(env_name):
+    """
+    Load and validate a 256-bit (32-byte) URL-safe base64 encryption key from the environment.
+
+    Parameters:
+        env_name (str): The name of the environment variable holding the key.
+
+    Returns:
+        str: The validated URL-safe base64 key string.
+
+    Raises:
+        ValueError: If the variable is missing, left at the placeholder, or not 32 canonical base64url bytes.
+    """
+    value = os.getenv(env_name)
+    if not value or value == _ENCRYPTION_KEY_PLACEHOLDER:
+        raise ValueError(f"{env_name} environment variable is not set or was set to the default value")
+    try:
+        key_bytes = value.encode("ascii")
+        raw = base64.urlsafe_b64decode(key_bytes)
+    except (UnicodeEncodeError, binascii.Error, ValueError) as error:
+        raise ValueError(f"{env_name} must be a valid 32-byte URL-safe base64 key") from error
+    if len(raw) != 32 or base64.urlsafe_b64encode(raw) != key_bytes:
+        raise ValueError(f"{env_name} must be a valid 32-byte URL-safe base64 key")
+    return value
+
+
+# 256-bit key that encrypts the recovery codes kept in the session during signup and recovery.
+# Generate with: python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
+RECOVERY_CODE_ENCRYPTION_KEY = _load_encryption_key("RECOVERY_CODE_ENCRYPTION_KEY")
+
+# 256-bit key that encrypts each TOTP (authenticator app) secret before it is stored. Kept separate from
 # RECOVERY_CODE_ENCRYPTION_KEY so either one can be rotated without breaking the other.
-# Generate with: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
-TOTP_ENCRYPTION_KEY = os.getenv("TOTP_ENCRYPTION_KEY")
-if not TOTP_ENCRYPTION_KEY or TOTP_ENCRYPTION_KEY == "CHANGE_ME_generate_a_fernet_key":
-    raise ValueError("TOTP_ENCRYPTION_KEY environment variable is not set or was set to the default value")
-try:
-    Fernet(TOTP_ENCRYPTION_KEY)
-except ValueError as error:
-    raise ValueError("TOTP_ENCRYPTION_KEY must be a valid Fernet key") from error
+# Generate with: python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
+TOTP_ENCRYPTION_KEY = _load_encryption_key("TOTP_ENCRYPTION_KEY")
 
-# Fernet key that encrypts each username as typed, which is stored in User.encrypted_username so the name can be shown
+# 256-bit key that encrypts each username as typed, which is stored in User.encrypted_username so the name can be shown
 # back to the user. Kept separate from the other keys so it can be rotated on its own.
-# Generate with: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
-USERNAME_ENCRYPTION_KEY = os.getenv("USERNAME_ENCRYPTION_KEY")
-if not USERNAME_ENCRYPTION_KEY or USERNAME_ENCRYPTION_KEY == "CHANGE_ME_generate_a_fernet_key":
-    raise ValueError("USERNAME_ENCRYPTION_KEY environment variable is not set or was set to the default value")
-try:
-    Fernet(USERNAME_ENCRYPTION_KEY)
-except ValueError as error:
-    raise ValueError("USERNAME_ENCRYPTION_KEY must be a valid Fernet key") from error
+# Generate with: python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
+USERNAME_ENCRYPTION_KEY = _load_encryption_key("USERNAME_ENCRYPTION_KEY")
 
-# Fernet key that encrypts the text of each note before it is stored in Note.encrypted_note. Kept separate from the
+# 256-bit key that encrypts the text of each note before it is stored in Note.encrypted_note. Kept separate from the
 # other keys so it can be rotated on its own.
-# Generate with: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
-NOTE_ENCRYPTION_KEY = os.getenv("NOTE_ENCRYPTION_KEY")
-if not NOTE_ENCRYPTION_KEY or NOTE_ENCRYPTION_KEY == "CHANGE_ME_generate_a_fernet_key":
-    raise ValueError("NOTE_ENCRYPTION_KEY environment variable is not set or was set to the default value")
-try:
-    Fernet(NOTE_ENCRYPTION_KEY)
-except ValueError as error:
-    raise ValueError("NOTE_ENCRYPTION_KEY must be a valid Fernet key") from error
+# Generate with: python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
+NOTE_ENCRYPTION_KEY = _load_encryption_key("NOTE_ENCRYPTION_KEY")
 
 # Secret key for the HMAC that stores each username in User.username, so lookups work without storing the name.
 # Keep it separate from DJANGO_SECRET_KEY: changing that key would otherwise break every username lookup.

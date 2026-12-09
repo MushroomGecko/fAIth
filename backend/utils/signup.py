@@ -1,7 +1,6 @@
 from urllib.parse import urlencode
 
 from asgiref.sync import sync_to_async
-from cryptography.fernet import InvalidToken
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 from django.core.exceptions import ValidationError
@@ -20,7 +19,7 @@ from backend.utils.authentication import (
     unconfirmed_totp_by_device_id,
     users_matching_username,
 )
-from backend.utils.encryption import decrypt_recovery_codes, encrypt_recovery_codes
+from backend.utils.encryption import InvalidTokenError, decrypt_recovery_codes, encrypt_recovery_codes
 from backend.utils.login import get_next_url
 
 # Session keys for the signup enrollment that is waiting for the user to confirm their authenticator app.
@@ -199,7 +198,7 @@ async def read_pending_codes(session):
         return []
     try:
         return await decrypt_recovery_codes(token)
-    except InvalidToken:
+    except InvalidTokenError:
         # The key was changed, or the stored value was damaged. The codes can't be read, so treat them as gone.
         return []
 
