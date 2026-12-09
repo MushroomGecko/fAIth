@@ -25,7 +25,7 @@ class TestUsernameStorage(TestCase):
         assert user.username != "Stored-Name"
 
     def test_display_username_is_encrypted(self):
-        """encrypted_username is a Fernet token, not the plain name."""
+        """encrypted_username is an encrypted token, not the plain name."""
         user = User.objects.create_user(username="Encrypted-Name", password="a-long-test-password-123")
 
         user.refresh_from_db()

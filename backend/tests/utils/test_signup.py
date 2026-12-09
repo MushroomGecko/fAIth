@@ -4,7 +4,6 @@ from base64 import b32encode
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from asgiref.sync import sync_to_async
-from cryptography.fernet import Fernet
 from django.contrib.auth import get_user_model
 from django.contrib.sessions.backends.db import SessionStore
 from django.core.exceptions import ValidationError
@@ -20,6 +19,7 @@ from backend.utils.authentication import (
     RECOVERY_DEVICE_NAME,
     TOTP_DEVICE_NAME,
 )
+from backend.utils.encryption import generate_encryption_key
 from backend.utils.hashing import username_hmac
 from backend.utils.signup import (
     PENDING_CODES_SESSION_KEY,
@@ -240,7 +240,7 @@ class TestPendingSession(TestCase):
         session = SessionStore()
         await store_pending_device(session, 9, ["3fa2c9d1-07b4e8a5-6c1d0f93-b2e75a48"])
 
-        with override_settings(RECOVERY_CODE_ENCRYPTION_KEY=Fernet.generate_key().decode()):
+        with override_settings(RECOVERY_CODE_ENCRYPTION_KEY=generate_encryption_key()):
             assert await read_pending_codes(session) == []
 
     async def test_damaged_codes_read_as_empty(self):
