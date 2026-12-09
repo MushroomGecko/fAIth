@@ -50,6 +50,7 @@ let isDrawing = false;
 let currentShape = null;
 let currentShapeTool = null;
 let drawStartPos = null;
+let erasedInGesture = [];
 let relayoutFrameId = null;
 const undoStack = [];
 const redoStack = [];
@@ -577,6 +578,95 @@ function toggleDrawMode()
     drawToggleBtn.classList.toggle('btn-secondary', !drawEnabled);
 }
 
+// --- Object eraser hit-testing ---
+
+function pointToSegmentDistSq(px, py, x1, y1, x2, y2)
+{
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const lenSq = (dx * dx) + (dy * dy);
+    if (lenSq === 0)
+    {
+        return ((px - x1) * (px - x1)) + ((py - y1) * (py - y1));
+    }
+    const t = clampValue(((px - x1) * dx + (py - y1) * dy) / lenSq, 0, 1);
+    const projX = x1 + (t * dx);
+    const projY = y1 + (t * dy);
+    return ((px - projX) * (px - projX)) + ((py - projY) * (py - projY));
+}
+
+function shapeHitsEraser(shape, cx, cy, eraserRadius)
+{
+    const hitRadius = eraserRadius + ((shape.strokeWidth() || 0) / 2);
+    const hitRadiusSq = hitRadius * hitRadius;
+
+    if (shape instanceof Konva.Ellipse)
+    {
+        const rx = shape.radiusX();
+        const ry = shape.radiusY();
+        const dx = cx - shape.x();
+        const dy = cy - shape.y();
+        if (rx <= 0 || ry <= 0)
+        {
+            return ((dx * dx) + (dy * dy)) <= hitRadiusSq;
+        }
+        // Check if the pointer lies within hitRadius of the ellipse outline
+        const outerX = rx + hitRadius;
+        const outerY = ry + hitRadius;
+        const innerX = Math.max(0, rx - hitRadius);
+        const innerY = Math.max(0, ry - hitRadius);
+        const insideOuter = ((dx * dx) / (outerX * outerX)) + ((dy * dy) / (outerY * outerY)) <= 1;
+        if (!insideOuter)
+        {
+            return false;
+        }
+        if (innerX === 0 || innerY === 0)
+        {
+            return true;
+        }
+        const outsideInner = ((dx * dx) / (innerX * innerX)) + ((dy * dy) / (innerY * innerY)) >= 1;
+        return outsideInner;
+    }
+
+    const pts = typeof shape.points === 'function' ? shape.points() : null;
+    if (!pts || pts.length < 2)
+    {
+        return false;
+    }
+    if (pts.length === 2)
+    {
+        return pointToSegmentDistSq(cx, cy, pts[0], pts[1], pts[0], pts[1]) <= hitRadiusSq;
+    }
+    for (let i = 0; i < pts.length - 2; i += 2)
+    {
+        if (pointToSegmentDistSq(cx, cy, pts[i], pts[i + 1], pts[i + 2], pts[i + 3]) <= hitRadiusSq)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+function eraseShapesAt(pos)
+{
+    const eraserRadius = Math.max(getDrawSize() / 2, 4);
+    const children = drawLayer.getChildren().slice();
+    let erasedAny = false;
+    children.forEach(function (shape)
+    {
+        if (shapeHitsEraser(shape, pos.x, pos.y, eraserRadius))
+        {
+            shape.remove();
+            erasedInGesture.push(shape);
+            erasedAny = true;
+        }
+    });
+    if (erasedAny)
+    {
+        updateHistoryButtons();
+    }
+}
+
 function undoDrawing()
 {
     if (undoStack.length === 0)
@@ -584,7 +674,7 @@ function undoDrawing()
         return;
     }
     const action = undoStack.pop();
-    if (action.type === 'clear')
+    if (action.type === 'clear' || action.type === 'erase')
     {
         action.shapes.forEach(function (shape)
         {
@@ -607,7 +697,7 @@ function redoDrawing()
         return;
     }
     const action = redoStack.pop();
-    if (action.type === 'clear')
+    if (action.type === 'clear' || action.type === 'erase')
     {
         action.shapes.forEach(function (shape)
         {
@@ -656,6 +746,13 @@ function startDrawing(event)
     drawStartPos = pos;
     currentShapeTool = activeTool;
 
+    if (activeTool === 'eraser')
+    {
+        erasedInGesture = [];
+        eraseShapesAt(pos);
+        return;
+    }
+
     // Starting a new shape discards any redo history
     discardRedoHistory();
 
@@ -691,7 +788,6 @@ function startDrawing(event)
         currentShape = new Konva.Line({
             stroke: color,
             strokeWidth: size,
-            globalCompositeOperation: activeTool === 'eraser' ? 'destination-out' : 'source-over',
             lineCap: 'round',
             lineJoin: 'round',
             points: [pos.x, pos.y, pos.x, pos.y],
@@ -705,7 +801,7 @@ function startDrawing(event)
 
 function continueDrawing(event)
 {
-    if (!isDrawing || !currentShape || !drawStartPos)
+    if (!isDrawing)
     {
         return;
     }
@@ -713,6 +809,17 @@ function continueDrawing(event)
 
     const pos = drawLayer.getRelativePointerPosition();
     if (!pos)
+    {
+        return;
+    }
+
+    if (currentShapeTool === 'eraser')
+    {
+        eraseShapesAt(pos);
+        return;
+    }
+
+    if (!currentShape || !drawStartPos)
     {
         return;
     }
@@ -736,7 +843,13 @@ function continueDrawing(event)
 
 function stopDrawing()
 {
-    if (isDrawing && currentShape)
+    if (isDrawing && currentShapeTool === 'eraser' && erasedInGesture.length > 0)
+    {
+        discardRedoHistory();
+        undoStack.push({ type: 'erase', shapes: erasedInGesture });
+        updateHistoryButtons();
+    }
+    else if (isDrawing && currentShape)
     {
         anchorShape(currentShape, currentShapeTool);
     }
@@ -744,6 +857,7 @@ function stopDrawing()
     currentShape = null;
     currentShapeTool = null;
     drawStartPos = null;
+    erasedInGesture = [];
 }
 
 new ResizeObserver(scheduleRelayout).observe(versesScroll);
