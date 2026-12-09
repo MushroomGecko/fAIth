@@ -61,7 +61,7 @@ async def hash_recovery_code(code, device):
     normalized = "".join(code.split()).replace("-", "").lower()
     salt = str(device.pk)
     digest = await asyncio.to_thread(
-        hashlib.pbkdf2_hmac, "sha256", normalized.encode(), salt.encode(), RECOVERY_CODE_HASH_ITERATIONS
+        hashlib.pbkdf2_hmac, "sha512", normalized.encode(), salt.encode(), RECOVERY_CODE_HASH_ITERATIONS
     )
     return base64.urlsafe_b64encode(digest[:RECOVERY_HASH_BYTES]).decode("ascii")
 

@@ -80,7 +80,7 @@ These protections come from Django itself and are on without any fAIth configura
 
 ### Recovery Codes
 - Each account gets 10 recovery codes. Each code is 128 random bits from Python's `secrets` module.
-- Codes are shown once and never stored in plain text. Only PBKDF2-SHA256 hashes are kept (100,000 iterations, salted per device).
+- Codes are shown once and never stored in plain text. Only PBKDF2-HMAC-SHA512 hashes are kept (100,000 iterations, salted per device).
 - Each code works once. It is deleted on use in a single database query, so two requests can't both spend it.
 - During signup and recovery, the codes waiting in the session are encrypted with a separate `RECOVERY_CODE_ENCRYPTION_KEY`.
 - The pages that show recovery codes are never cached by browsers or proxies.
