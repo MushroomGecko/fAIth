@@ -1,4 +1,4 @@
-// Konva drawing overlay for #versesScroll.
+// Konva drawing overlay for #versesScroll with character-anchored coordinates.
 // Toggling Draw Mode switches pointer-events on the overlay so scrolling and text highlighting work normally when off.
 const versesScroll = document.getElementById('versesScroll');
 const versesDrawOverlay = document.getElementById('versesDrawOverlay');
@@ -48,7 +48,9 @@ let drawEnabled = false;
 let activeTool = 'pen';
 let isDrawing = false;
 let currentShape = null;
+let currentShapeTool = null;
 let drawStartPos = null;
+let relayoutFrameId = null;
 const undoStack = [];
 const redoStack = [];
 
@@ -102,11 +104,393 @@ function discardRedoHistory()
     }
 }
 
-// Keep the overlay matched to the visible area of #versesScroll (excluding scrollbars)
+// --- Character-anchored coordinate helpers ---
+
+// Collect all non-empty text nodes inside verse element p with their cumulative character offsets.
+function getVerseTextSegments(p)
+{
+    const segments = [];
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    let total = 0;
+    let node = walker.nextNode();
+    while (node)
+    {
+        const len = node.nodeValue.length;
+        if (len > 0)
+        {
+            segments.push({ node: node, start: total, end: total + len });
+            total += len;
+        }
+        node = walker.nextNode();
+    }
+    return { segments: segments, totalLength: total };
+}
+
+// Measure a single character at index inside precomputed verse text segments.
+// Returns null for whitespace or collapsed zero-width characters (such as line-wrap spaces).
+function measureVisibleChar(segments, index)
+{
+    for (let i = 0; i < segments.length; i++)
+    {
+        const seg = segments[i];
+        if (index >= seg.start && index < seg.end)
+        {
+            const localOffset = index - seg.start;
+            const ch = seg.node.nodeValue.charAt(localOffset);
+            if (/\s/.test(ch))
+            {
+                return null;
+            }
+            const range = document.createRange();
+            range.setStart(seg.node, localOffset);
+            range.setEnd(seg.node, localOffset + 1);
+            const rect = range.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0)
+            {
+                return { charOffset: index, rect: rect };
+            }
+            return null;
+        }
+    }
+    return null;
+}
+
+// Find the nearest visible non-whitespace character to charOffset inside verse element p.
+// Avoiding whitespace prevents anchoring to collapsed 0-width spaces stuck at the right edge of a wrapped line.
+function findVisibleCharInVerse(p, charOffset)
+{
+    const { segments, totalLength } = getVerseTextSegments(p);
+    if (totalLength === 0)
+    {
+        return { charOffset: 0, rect: p.getBoundingClientRect() };
+    }
+
+    const base = clampValue(charOffset, 0, totalLength - 1);
+    const exact = measureVisibleChar(segments, base);
+    if (exact)
+    {
+        return exact;
+    }
+
+    for (let delta = 1; delta < totalLength; delta++)
+    {
+        if (base - delta >= 0)
+        {
+            const leftHit = measureVisibleChar(segments, base - delta);
+            if (leftHit)
+            {
+                return leftHit;
+            }
+        }
+        if (base + delta < totalLength)
+        {
+            const rightHit = measureVisibleChar(segments, base + delta);
+            if (rightHit)
+            {
+                return rightHit;
+            }
+        }
+    }
+
+    return { charOffset: base, rect: p.getBoundingClientRect() };
+}
+
+// Find the geometrically closest visible non-whitespace character inside verse element p to viewport (clientX, clientY).
+function findClosestVisibleCharInVerse(p, clientX, clientY)
+{
+    const { segments, totalLength } = getVerseTextSegments(p);
+    if (totalLength === 0)
+    {
+        const rect = p.getBoundingClientRect();
+        return { charOffset: 0, rect: rect, distSq: Infinity };
+    }
+
+    let best = null;
+    let bestDistSq = Infinity;
+
+    for (let i = 0; i < totalLength; i++)
+    {
+        const hit = measureVisibleChar(segments, i);
+        if (!hit)
+        {
+            continue;
+        }
+        const cx = hit.rect.left + (hit.rect.width / 2);
+        const cy = hit.rect.top + (hit.rect.height / 2);
+        const dx = clientX - cx;
+        const dy = clientY - cy;
+        const distSq = (dx * dx) + (dy * dy);
+        if (distSq < bestDistSq)
+        {
+            bestDistSq = distSq;
+            best = { charOffset: hit.charOffset, rect: hit.rect, distSq: distSq };
+        }
+    }
+
+    return best || { charOffset: 0, rect: p.getBoundingClientRect(), distSq: Infinity };
+}
+
+// Convert a drawLayer (x, y) point into a character-anchored coordinate { verseId, charOffset, dx, dy }.
+function anchorPoint(x, y)
+{
+    const scrollRect = versesScroll.getBoundingClientRect();
+    const clientX = scrollRect.left + x;
+    const clientY = scrollRect.top + y - versesScroll.scrollTop;
+
+    // Check the 2 vertically nearest <p> elements so clicking in a margin below a long verse
+    // still picks the character directly above it rather than a shorter heading/verse below it.
+    const candidates = [];
+    versesScroll.querySelectorAll('p[id]').forEach(function (p)
+    {
+        const rect = p.getBoundingClientRect();
+        const vDist = clientY < rect.top ? rect.top - clientY : (clientY > rect.bottom ? clientY - rect.bottom : 0);
+        candidates.push({ p: p, vDist: vDist });
+    });
+
+    if (candidates.length === 0)
+    {
+        return null;
+    }
+
+    candidates.sort(function (a, b) { return a.vDist - b.vDist; });
+    const topCandidates = candidates.slice(0, 2);
+
+    let bestP = null;
+    let bestVisible = null;
+    topCandidates.forEach(function (candidate)
+    {
+        const visible = findClosestVisibleCharInVerse(candidate.p, clientX, clientY);
+        if (!bestVisible || visible.distSq < bestVisible.distSq)
+        {
+            bestP = candidate.p;
+            bestVisible = visible;
+        }
+    });
+
+    const charCenterX = (bestVisible.rect.left - scrollRect.left) + (bestVisible.rect.width / 2);
+    const charCenterY = (bestVisible.rect.top - scrollRect.top + versesScroll.scrollTop) + (bestVisible.rect.height / 2);
+    return {
+        verseId: bestP.id,
+        charOffset: bestVisible.charOffset,
+        dx: x - charCenterX,
+        dy: y - charCenterY,
+    };
+}
+
+// Resolve a character-anchored coordinate back to current drawLayer (x, y) pixels.
+function resolveAnchor(anchor)
+{
+    if (!anchor)
+    {
+        return null;
+    }
+    const p = document.getElementById(anchor.verseId);
+    if (!p || !versesScroll.contains(p))
+    {
+        return null;
+    }
+    const scrollRect = versesScroll.getBoundingClientRect();
+    const visible = findVisibleCharInVerse(p, anchor.charOffset);
+    const charCenterX = (visible.rect.left - scrollRect.left) + (visible.rect.width / 2);
+    const charCenterY = (visible.rect.top - scrollRect.top + versesScroll.scrollTop) + (visible.rect.height / 2);
+    return {
+        x: charCenterX + anchor.dx,
+        y: charCenterY + anchor.dy,
+    };
+}
+
+// Compute and attach character anchor metadata to a finished Konva shape.
+function anchorShape(shape, tool)
+{
+    if (tool === 'arrow' || tool === 'line')
+    {
+        const pts = shape.points();
+        const start = anchorPoint(pts[0], pts[1]);
+        const end = anchorPoint(pts[2], pts[3]);
+        if (start && end)
+        {
+            shape.setAttr('drawAnchor', { kind: 'twoPoint', start: start, end: end });
+        }
+    }
+    else if (tool === 'ellipse')
+    {
+        const center = anchorPoint(shape.x(), shape.y());
+        if (center)
+        {
+            shape.setAttr('drawAnchor', {
+                kind: 'ellipse',
+                center: center,
+                radiusX: shape.radiusX(),
+                radiusY: shape.radiusY(),
+            });
+        }
+    }
+    else
+    {
+        const pts = shape.points();
+        if (pts.length >= 2)
+        {
+            const originX = pts[0];
+            const originY = pts[1];
+            const origin = anchorPoint(originX, originY);
+            if (origin)
+            {
+                const offsets = [];
+                for (let i = 0; i < pts.length; i += 2)
+                {
+                    offsets.push(pts[i] - originX, pts[i + 1] - originY);
+                }
+                shape.setAttr('drawAnchor', { kind: 'freehand', origin: origin, offsets: offsets });
+            }
+        }
+    }
+}
+
+function clampValue(value, min, max)
+{
+    if (max < min)
+    {
+        return (min + max) / 2;
+    }
+    return Math.min(max, Math.max(min, value));
+}
+
+// Compute the valid drawable bounds inside #versesScroll (horizontal viewport width, vertical scrollable height).
+function getDrawableBounds(shape)
+{
+    const pad = Math.ceil((shape.strokeWidth() || 0) / 2) + 2;
+    const width = Math.max(versesScroll.clientWidth, pad * 2);
+    const height = Math.max(versesScroll.scrollHeight, versesScroll.clientHeight, pad * 2);
+    return {
+        minX: pad,
+        maxX: width - pad,
+        minY: pad,
+        maxY: height - pad,
+    };
+}
+
+// Reposition a single Konva shape from its character anchor after text reflow or resize,
+// coercing it to stay within the current viewport width and scrollable content height.
+function relayoutShape(shape)
+{
+    const anchor = shape.getAttr('drawAnchor');
+    if (!anchor)
+    {
+        return;
+    }
+
+    const bounds = getDrawableBounds(shape);
+
+    if (anchor.kind === 'twoPoint')
+    {
+        const start = resolveAnchor(anchor.start);
+        const end = resolveAnchor(anchor.end);
+        if (start && end)
+        {
+            const sx = clampValue(start.x, bounds.minX, bounds.maxX);
+            const sy = clampValue(start.y, bounds.minY, bounds.maxY);
+            const ex = clampValue(end.x, bounds.minX, bounds.maxX);
+            const ey = clampValue(end.y, bounds.minY, bounds.maxY);
+            shape.points([sx, sy, ex, ey]);
+        }
+    }
+    else if (anchor.kind === 'ellipse')
+    {
+        const center = resolveAnchor(anchor.center);
+        if (center)
+        {
+            const maxRx = Math.max(0, (bounds.maxX - bounds.minX) / 2);
+            const maxRy = Math.max(0, (bounds.maxY - bounds.minY) / 2);
+            const rx = Math.min(anchor.radiusX, maxRx);
+            const ry = Math.min(anchor.radiusY, maxRy);
+            const cx = clampValue(center.x, bounds.minX + rx, bounds.maxX - rx);
+            const cy = clampValue(center.y, bounds.minY + ry, bounds.maxY - ry);
+            shape.x(cx);
+            shape.y(cy);
+            shape.radiusX(rx);
+            shape.radiusY(ry);
+        }
+    }
+    else if (anchor.kind === 'freehand')
+    {
+        const origin = resolveAnchor(anchor.origin);
+        if (origin)
+        {
+            let minX = Infinity;
+            let maxX = -Infinity;
+            let minY = Infinity;
+            let maxY = -Infinity;
+            for (let i = 0; i < anchor.offsets.length; i += 2)
+            {
+                const px = origin.x + anchor.offsets[i];
+                const py = origin.y + anchor.offsets[i + 1];
+                if (px < minX) minX = px;
+                if (px > maxX) maxX = px;
+                if (py < minY) minY = py;
+                if (py > maxY) maxY = py;
+            }
+
+            const availW = Math.max(1, bounds.maxX - bounds.minX);
+            const availH = Math.max(1, bounds.maxY - bounds.minY);
+            const strokeW = maxX - minX;
+            const strokeH = maxY - minY;
+            const scaleX = strokeW > availW ? availW / strokeW : 1;
+            const scaleY = strokeH > availH ? availH / strokeH : 1;
+
+            const scaledMinX = origin.x + (minX - origin.x) * scaleX;
+            const scaledMaxX = origin.x + (maxX - origin.x) * scaleX;
+            const scaledMinY = origin.y + (minY - origin.y) * scaleY;
+            const scaledMaxY = origin.y + (maxY - origin.y) * scaleY;
+
+            let shiftX = 0;
+            if (scaledMinX < bounds.minX) shiftX = bounds.minX - scaledMinX;
+            else if (scaledMaxX > bounds.maxX) shiftX = bounds.maxX - scaledMaxX;
+
+            let shiftY = 0;
+            if (scaledMinY < bounds.minY) shiftY = bounds.minY - scaledMinY;
+            else if (scaledMaxY > bounds.maxY) shiftY = bounds.maxY - scaledMaxY;
+
+            const pts = [];
+            for (let i = 0; i < anchor.offsets.length; i += 2)
+            {
+                pts.push(
+                    origin.x + anchor.offsets[i] * scaleX + shiftX,
+                    origin.y + anchor.offsets[i + 1] * scaleY + shiftY
+                );
+            }
+            shape.points(pts);
+        }
+    }
+}
+
+function relayoutAllShapes()
+{
+    drawLayer.getChildren().forEach(relayoutShape);
+}
+
+// --- Stage sizing, scroll sync, and cursor ---
+
+// Keep the overlay matched to the visible area of #versesScroll (excluding scrollbars) and re-align anchored shapes
 function resizeDrawStage()
 {
     drawStage.width(versesScroll.clientWidth);
     drawStage.height(versesScroll.clientHeight);
+    syncDrawLayerScroll();
+    relayoutAllShapes();
+}
+
+// Coalesce rapid viewport/orientation/DOM updates into a single post-reflow relayout pass
+function scheduleRelayout()
+{
+    if (relayoutFrameId !== null)
+    {
+        return;
+    }
+    relayoutFrameId = requestAnimationFrame(function ()
+    {
+        relayoutFrameId = null;
+        resizeDrawStage();
+    });
 }
 
 // Shift the Konva layer in sync with #versesScroll so drawings stay aligned with the verses
@@ -205,6 +589,7 @@ function undoDrawing()
         action.shapes.forEach(function (shape)
         {
             drawLayer.add(shape);
+            relayoutShape(shape);
         });
     }
     else
@@ -232,6 +617,7 @@ function redoDrawing()
     else
     {
         drawLayer.add(action.shape);
+        relayoutShape(action.shape);
     }
     undoStack.push(action);
     updateHistoryButtons();
@@ -268,6 +654,7 @@ function startDrawing(event)
         return;
     }
     drawStartPos = pos;
+    currentShapeTool = activeTool;
 
     // Starting a new shape discards any redo history
     discardRedoHistory();
@@ -330,11 +717,11 @@ function continueDrawing(event)
         return;
     }
 
-    if (activeTool === 'arrow' || activeTool === 'line')
+    if (currentShapeTool === 'arrow' || currentShapeTool === 'line')
     {
         currentShape.points([drawStartPos.x, drawStartPos.y, pos.x, pos.y]);
     }
-    else if (activeTool === 'ellipse')
+    else if (currentShapeTool === 'ellipse')
     {
         currentShape.x((drawStartPos.x + pos.x) / 2);
         currentShape.y((drawStartPos.y + pos.y) / 2);
@@ -349,12 +736,28 @@ function continueDrawing(event)
 
 function stopDrawing()
 {
+    if (isDrawing && currentShape)
+    {
+        anchorShape(currentShape, currentShapeTool);
+    }
     isDrawing = false;
     currentShape = null;
+    currentShapeTool = null;
     drawStartPos = null;
 }
 
-new ResizeObserver(resizeDrawStage).observe(versesScroll);
+new ResizeObserver(scheduleRelayout).observe(versesScroll);
+new MutationObserver(scheduleRelayout).observe(versesScroll, { childList: true, subtree: true });
+window.addEventListener('resize', scheduleRelayout);
+window.addEventListener('orientationchange', scheduleRelayout);
+if (window.visualViewport)
+{
+    window.visualViewport.addEventListener('resize', scheduleRelayout);
+}
+if (document.fonts && document.fonts.ready)
+{
+    document.fonts.ready.then(scheduleRelayout);
+}
 versesScroll.addEventListener('scroll', syncDrawLayerScroll);
 drawToggleBtn.addEventListener('click', toggleDrawMode);
 Object.entries(drawToolButtons).forEach(function ([name, button])
