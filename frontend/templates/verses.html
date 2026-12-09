@@ -1,7 +1,70 @@
 <div class="d-flex flex-column verses-container mb-4">
-    <div id="versesScroll" class="overflow-auto flex-grow-1" style="min-height: 0; height: 0;">
-        {% for verse_num, verse in verses.items %}
-            <p id="{{ verse_num }}">{{ verse|safe }}<br></p>
-        {% endfor %}
+    <div class="mb-2">
+        <!-- Always-visible header row: Draw toggle + Collapse toggle -->
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <button id="drawToggleBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn">
+                Draw: Off
+            </button>
+            <button id="drawToolbarToggleBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn" data-bs-toggle="collapse" data-bs-target="#drawToolbarCollapse" aria-expanded="false" aria-controls="drawToolbarCollapse">
+                <i class="bi bi-chevron-down draw-collapse-chevron"></i> Tools
+            </button>
+        </div>
+
+        <!-- Collapsible Drawing Toolbar -->
+        <div id="drawToolbarCollapse" class="collapse">
+            <div class="d-flex flex-wrap align-items-center gap-3 pt-2">
+                <!-- Color & Size -->
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <label for="drawColorPicker" class="small text-muted mb-0">Color</label>
+                    <input id="drawColorPicker" type="color" class="draw-color-picker" value="#dc3545" title="Choose drawing color" disabled>
+                    <label for="drawSizeInput" class="small text-muted mb-0 ms-1">Size</label>
+                    <input id="drawSizeInput" type="number" class="form-control form-control-sm draw-size-input" min="1" max="64" value="3" title="Pen and eraser size" disabled>
+                </div>
+
+                <!-- Drawing Modes -->
+                <div class="d-flex flex-wrap align-items-center gap-1">
+                    <button id="drawPenBtn" type="button" class="btn btn-sm btn-primary draw-toolbar-btn" title="Pen" disabled>
+                        <i class="bi bi-pencil"></i> Pen
+                    </button>
+                    <button id="drawLineBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn" title="Line" disabled>
+                        <i class="bi bi-slash-lg"></i> Line
+                    </button>
+                    <button id="drawArrowBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn" title="Arrow" disabled>
+                        <i class="bi bi-arrow-up-right"></i> Arrow
+                    </button>
+                    <button id="drawEllipseBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn" title="Ellipse" disabled>
+                        <i class="bi bi-circle"></i> Ellipse
+                    </button>
+                    <button id="drawEraserBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn" title="Eraser" disabled>
+                        <i class="bi bi-eraser"></i> Eraser
+                    </button>
+                </div>
+
+                <!-- Undo / Redo -->
+                <div class="d-flex flex-wrap align-items-center gap-1">
+                    <button id="drawUndoBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn" title="Undo" disabled>
+                        <i class="bi bi-arrow-counterclockwise"></i> Undo
+                    </button>
+                    <button id="drawRedoBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn" title="Redo" disabled>
+                        <i class="bi bi-arrow-clockwise"></i> Redo
+                    </button>
+                </div>
+
+                <!-- Clear -->
+                <div>
+                    <button id="drawClearBtn" type="button" class="btn btn-sm btn-danger draw-toolbar-btn" title="Clear All" disabled>
+                        <i class="bi bi-trash"></i> Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="position-relative flex-grow-1 d-flex flex-column" style="min-height: 0;">
+        <div id="versesScroll" class="overflow-auto flex-grow-1" style="min-height: 0; height: 0;">
+            {% for verse_num, verse in verses.items %}
+                <p id="{{ verse_num }}">{{ verse|safe }}<br></p>
+            {% endfor %}
+        </div>
+        <div id="versesDrawOverlay" class="position-absolute top-0 start-0" style="pointer-events: none; touch-action: none;"></div>
     </div>
 </div>
