@@ -111,7 +111,7 @@ async def update_note(request, payload: UpdateNoteInputSerializer = Form(...)):
 
     note.set_note(payload.note)
     note.highlight_color = payload.highlight_color
-    await note.asave()
+    await note.asave(update_fields=["encrypted_note", "highlight_color", "updated_at"])
 
     return HttpResponse(
         "Note updated successfully",

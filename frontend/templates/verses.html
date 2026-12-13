@@ -65,6 +65,16 @@
                 <p id="{{ verse_num }}">{{ verse|safe }}<br></p>
             {% endfor %}
         </div>
-        <div id="versesDrawOverlay" class="position-absolute top-0 start-0" style="pointer-events: none; touch-action: none;"></div>
+        <div
+            id="versesDrawOverlay"
+            class="position-absolute top-0 start-0"
+            style="pointer-events: none; touch-action: none;"
+            data-post-url="{% url 'api:post_drawing' %}"
+            data-delete-url="{% url 'api:delete_drawing' %}"
+            data-collection-name="{{ version }}"
+            data-book="{{ book }}"
+            data-chapter="{{ chapter }}"
+            data-is-authenticated="{{ user.is_authenticated|yesno:'true,false' }}"
+        ></div>
     </div>
 </div>

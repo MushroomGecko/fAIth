@@ -667,6 +667,77 @@ function eraseShapesAt(pos)
     }
 }
 
+function canSyncDrawing()
+{
+    return (
+        versesDrawOverlay.dataset.isAuthenticated === 'true'
+        && Boolean(versesDrawOverlay.dataset.postUrl)
+        && Boolean(versesDrawOverlay.dataset.deleteUrl)
+        && Boolean(versesDrawOverlay.dataset.collectionName)
+        && Boolean(versesDrawOverlay.dataset.book)
+        && Boolean(versesDrawOverlay.dataset.chapter)
+    );
+}
+
+function saveDrawingToServer()
+{
+    if (!canSyncDrawing())
+    {
+        return;
+    }
+
+    const body = new URLSearchParams();
+    body.append('csrfmiddlewaretoken', getCsrfToken());
+    body.append('collection_name', versesDrawOverlay.dataset.collectionName);
+    body.append('book', versesDrawOverlay.dataset.book);
+    body.append('chapter', versesDrawOverlay.dataset.chapter);
+    body.append('drawing', drawLayer.toJSON());
+
+    fetch(versesDrawOverlay.dataset.postUrl, {
+        method: 'POST',
+        body: body,
+        credentials: 'same-origin',
+    }).catch(function (error)
+    {
+        console.error('Failed to save drawing:', error);
+    });
+}
+
+function deleteDrawingFromServer()
+{
+    if (!canSyncDrawing())
+    {
+        return;
+    }
+
+    const body = new URLSearchParams();
+    body.append('csrfmiddlewaretoken', getCsrfToken());
+    body.append('collection_name', versesDrawOverlay.dataset.collectionName);
+    body.append('book', versesDrawOverlay.dataset.book);
+    body.append('chapter', versesDrawOverlay.dataset.chapter);
+
+    fetch(versesDrawOverlay.dataset.deleteUrl, {
+        method: 'POST',
+        body: body,
+        credentials: 'same-origin',
+    }).catch(function (error)
+    {
+        console.error('Failed to delete drawing:', error);
+    });
+}
+
+function syncDrawingToServer()
+{
+    if (drawLayer.getChildren().length === 0)
+    {
+        deleteDrawingFromServer();
+    }
+    else
+    {
+        saveDrawingToServer();
+    }
+}
+
 function undoDrawing()
 {
     if (undoStack.length === 0)
@@ -688,6 +759,7 @@ function undoDrawing()
     }
     redoStack.push(action);
     updateHistoryButtons();
+    syncDrawingToServer();
 }
 
 function redoDrawing()
@@ -711,6 +783,7 @@ function redoDrawing()
     }
     undoStack.push(action);
     updateHistoryButtons();
+    syncDrawingToServer();
 }
 
 function clearDrawing()
@@ -727,6 +800,7 @@ function clearDrawing()
     });
     undoStack.push({ type: 'clear', shapes: shapes });
     updateHistoryButtons();
+    deleteDrawingFromServer();
 }
 
 function startDrawing(event)
@@ -843,21 +917,29 @@ function continueDrawing(event)
 
 function stopDrawing()
 {
+    let shouldSync = false;
     if (isDrawing && currentShapeTool === 'eraser' && erasedInGesture.length > 0)
     {
         discardRedoHistory();
         undoStack.push({ type: 'erase', shapes: erasedInGesture });
         updateHistoryButtons();
+        shouldSync = true;
     }
     else if (isDrawing && currentShape)
     {
         anchorShape(currentShape, currentShapeTool);
+        shouldSync = true;
     }
     isDrawing = false;
     currentShape = null;
     currentShapeTool = null;
     drawStartPos = null;
     erasedInGesture = [];
+
+    if (shouldSync)
+    {
+        syncDrawingToServer();
+    }
 }
 
 new ResizeObserver(scheduleRelayout).observe(versesScroll);
