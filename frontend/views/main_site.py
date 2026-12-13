@@ -122,7 +122,10 @@ async def full_view(request, book, chapter, version):
             notes = [
                 note
                 async for note in Note.objects.filter(
-                    user=user, collection_name=processed_version, book=book, chapter=chapter
+                    user=user,
+                    collection_name=processed_version,
+                    book=book,
+                    chapter=chapter,
                 )
             ]
             # Sort in Python by verse numbers, element by element
@@ -147,7 +150,12 @@ async def full_view(request, book, chapter, version):
         user = await request.auser()
         drawing = None
         if user.is_authenticated:
-            drawing = await Drawing.objects.filter(user=user, collection_name=processed_version, book=book, chapter=chapter).afirst()
+            drawing = await Drawing.objects.filter(
+                user=user,
+                collection_name=processed_version,
+                book=book,
+                chapter=chapter,
+            ).afirst()
 
         # Pass the context to the template
         context = {
