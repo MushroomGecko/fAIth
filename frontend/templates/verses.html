@@ -76,5 +76,8 @@
             data-chapter="{{ chapter }}"
             data-is-authenticated="{{ user.is_authenticated|yesno:'true,false' }}"
         ></div>
+        {% if drawing %}
+            {{ drawing.decrypted_drawing|json_script:"savedDrawingData" }}
+        {% endif %}
     </div>
 </div>

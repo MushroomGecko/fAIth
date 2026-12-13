@@ -667,77 +667,6 @@ function eraseShapesAt(pos)
     }
 }
 
-function canSyncDrawing()
-{
-    return (
-        versesDrawOverlay.dataset.isAuthenticated === 'true'
-        && Boolean(versesDrawOverlay.dataset.postUrl)
-        && Boolean(versesDrawOverlay.dataset.deleteUrl)
-        && Boolean(versesDrawOverlay.dataset.collectionName)
-        && Boolean(versesDrawOverlay.dataset.book)
-        && Boolean(versesDrawOverlay.dataset.chapter)
-    );
-}
-
-function saveDrawingToServer()
-{
-    if (!canSyncDrawing())
-    {
-        return;
-    }
-
-    const body = new URLSearchParams();
-    body.append('csrfmiddlewaretoken', getCsrfToken());
-    body.append('collection_name', versesDrawOverlay.dataset.collectionName);
-    body.append('book', versesDrawOverlay.dataset.book);
-    body.append('chapter', versesDrawOverlay.dataset.chapter);
-    body.append('drawing', drawLayer.toJSON());
-
-    fetch(versesDrawOverlay.dataset.postUrl, {
-        method: 'POST',
-        body: body,
-        credentials: 'same-origin',
-    }).catch(function (error)
-    {
-        console.error('Failed to save drawing:', error);
-    });
-}
-
-function deleteDrawingFromServer()
-{
-    if (!canSyncDrawing())
-    {
-        return;
-    }
-
-    const body = new URLSearchParams();
-    body.append('csrfmiddlewaretoken', getCsrfToken());
-    body.append('collection_name', versesDrawOverlay.dataset.collectionName);
-    body.append('book', versesDrawOverlay.dataset.book);
-    body.append('chapter', versesDrawOverlay.dataset.chapter);
-
-    fetch(versesDrawOverlay.dataset.deleteUrl, {
-        method: 'POST',
-        body: body,
-        credentials: 'same-origin',
-    }).catch(function (error)
-    {
-        console.error('Failed to delete drawing:', error);
-    });
-}
-
-function syncDrawingToServer()
-{
-    if (drawLayer.getChildren().length === 0)
-    {
-        deleteDrawingFromServer();
-    }
-    else
-    {
-        saveDrawingToServer();
-    }
-}
-
 function undoDrawing()
 {
     if (undoStack.length === 0)
@@ -942,6 +871,108 @@ function stopDrawing()
     }
 }
 
+function canSyncDrawing()
+{
+    return (
+        versesDrawOverlay.dataset.isAuthenticated === 'true'
+        && Boolean(versesDrawOverlay.dataset.postUrl)
+        && Boolean(versesDrawOverlay.dataset.deleteUrl)
+        && Boolean(versesDrawOverlay.dataset.collectionName)
+        && Boolean(versesDrawOverlay.dataset.book)
+        && Boolean(versesDrawOverlay.dataset.chapter)
+    );
+}
+
+function saveDrawingToServer()
+{
+    if (!canSyncDrawing())
+    {
+        return;
+    }
+
+    const body = new URLSearchParams();
+    body.append('csrfmiddlewaretoken', getCsrfToken());
+    body.append('collection_name', versesDrawOverlay.dataset.collectionName);
+    body.append('book', versesDrawOverlay.dataset.book);
+    body.append('chapter', versesDrawOverlay.dataset.chapter);
+    body.append('drawing', drawLayer.toJSON());
+
+    fetch(versesDrawOverlay.dataset.postUrl, {
+        method: 'POST',
+        body: body,
+        credentials: 'same-origin',
+    }).catch(function (error)
+    {
+        console.error('Failed to save drawing:', error);
+    });
+}
+
+function deleteDrawingFromServer()
+{
+    if (!canSyncDrawing())
+    {
+        return;
+    }
+
+    const body = new URLSearchParams();
+    body.append('csrfmiddlewaretoken', getCsrfToken());
+    body.append('collection_name', versesDrawOverlay.dataset.collectionName);
+    body.append('book', versesDrawOverlay.dataset.book);
+    body.append('chapter', versesDrawOverlay.dataset.chapter);
+
+    fetch(versesDrawOverlay.dataset.deleteUrl, {
+        method: 'POST',
+        body: body,
+        credentials: 'same-origin',
+    }).catch(function (error)
+    {
+        console.error('Failed to delete drawing:', error);
+    });
+}
+
+function syncDrawingToServer()
+{
+    if (drawLayer.getChildren().length === 0)
+    {
+        deleteDrawingFromServer();
+    }
+    else
+    {
+        saveDrawingToServer();
+    }
+}
+
+function loadSavedDrawing()
+{
+    const savedDataEl = document.getElementById('savedDrawingData');
+    if (!savedDataEl)
+    {
+        return;
+    }
+
+    try
+    {
+        const layerData = JSON.parse(savedDataEl.textContent);
+        if (!layerData || !Array.isArray(layerData.children))
+        {
+            return;
+        }
+
+        layerData.children.forEach(function (childData)
+        {
+            const shape = Konva.Node.create(childData);
+            drawLayer.add(shape);
+        });
+
+        relayoutAllShapes();
+        updateHistoryButtons();
+    }
+    catch (error)
+    {
+        console.error('Failed to load saved drawing:', error);
+    }
+}
+
 new ResizeObserver(scheduleRelayout).observe(versesScroll);
 new MutationObserver(scheduleRelayout).observe(versesScroll, { childList: true, subtree: true });
 window.addEventListener('resize', scheduleRelayout);
@@ -990,3 +1021,4 @@ window.addEventListener('touchend', stopDrawing);
 setDrawTool('pen');
 updateHistoryButtons();
 syncDrawLayerScroll();
+loadSavedDrawing();

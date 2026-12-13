@@ -3,6 +3,7 @@ import logging
 import os
 from collections import defaultdict
 
+from backend.models.drawing import Drawing
 from backend.models.note import Note
 from fAIth.bible_globals import (
     ALL_VERSES,
@@ -142,6 +143,12 @@ async def full_view(request, book, chapter, version):
                 if verse_num in verses:
                     verses[verse_num] = apply_highlights(verses[verse_num], highlights)
 
+        # Load the signed-in user's drawing for this version, book, and chapter
+        user = await request.auser()
+        drawing = None
+        if user.is_authenticated:
+            drawing = await Drawing.objects.filter(user=user, collection_name=processed_version, book=book, chapter=chapter).afirst()
+
         # Pass the context to the template
         context = {
             # Current book, chapter, and version information
@@ -165,6 +172,8 @@ async def full_view(request, book, chapter, version):
             "control_variables": CONTROL_VARIABLES,
             # The signed-in user's notes for this chapter, rendered by notes.html
             "notes": notes,
+            # The signed-in user's drawings for this chapter, rendered by Konva
+            "drawing": drawing,
         }
 
         # Render the full view with the given context
