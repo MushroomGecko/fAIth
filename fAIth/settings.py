@@ -89,6 +89,11 @@ USERNAME_ENCRYPTION_KEY = _load_encryption_key("USERNAME_ENCRYPTION_KEY")
 # Generate with: python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
 NOTE_ENCRYPTION_KEY = _load_encryption_key("NOTE_ENCRYPTION_KEY")
 
+# 256-bit key that encrypts each chapter's Konva drawing JSON before it is stored in Drawing.encrypted_drawing. Kept
+# separate from the other keys so it can be rotated on its own.
+# Generate with: python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
+DRAWING_ENCRYPTION_KEY = _load_encryption_key("DRAWING_ENCRYPTION_KEY")
+
 # Secret key for the HMAC that stores each username in User.username, so lookups work without storing the name.
 # Keep it separate from DJANGO_SECRET_KEY: changing that key would otherwise break every username lookup.
 # Generate with: python -c "import secrets; print(secrets.token_urlsafe(64))"

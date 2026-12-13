@@ -4,7 +4,7 @@ import math
 import re
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, field_validator, model_validator
 from pydantic.alias_generators import to_camel
 
 # Set up logging
@@ -148,6 +148,14 @@ class LineAttrs(BaseModel):
     def validate_points(cls, value: list[Number]) -> list[Number]:
         return _validate_coordinate_list(value, "points")
 
+    @model_validator(mode="after")
+    def validate_points_match_anchor(self) -> "LineAttrs":
+        if isinstance(self.draw_anchor, FreehandAnchor) and len(self.points) != len(self.draw_anchor.offsets):
+            raise ValueError("freehand points and offsets must have the same length")
+        if isinstance(self.draw_anchor, TwoPointAnchor) and len(self.points) != 4:
+            raise ValueError("twoPoint line points must have exactly 4 coordinates")
+        return self
+
 
 class ArrowAttrs(BaseModel):
     """Konva attrs for an Arrow shape."""
@@ -268,7 +276,7 @@ class DrawingInputSerializer(BaseModel):
     collection_name: str
     book: str
     chapter: str
-    drawing: DrawingLayer | None
+    drawing: str | dict[str, Any] | None = None
 
     @field_validator("collection_name")
     @classmethod
@@ -333,23 +341,24 @@ class DrawingInputSerializer(BaseModel):
 
     @field_validator("drawing", mode="before")
     @classmethod
-    def parse_drawing_json(cls, value: Any) -> Any:
-        """Parse a raw JSON string (e.g. from drawLayer.toJSON()) before Pydantic validates the layer schema."""
+    def validate_drawing(cls, value: Any) -> dict[str, Any] | None:
+        """Parse and validate a Konva Layer (JSON string or dict), returning a camelCase dict or None if empty."""
+        if value is None:
+            return None
         if isinstance(value, str):
+            stripped = value.strip()
+            if not stripped:
+                return None
             try:
-                return json.loads(value)
+                value = json.loads(stripped)
             except json.JSONDecodeError as error:
                 logger.error("drawing must be valid JSON")
                 raise ValueError("drawing must be valid JSON") from error
-        return value
 
-    @field_validator("drawing", mode="after")
-    @classmethod
-    def normalize_empty_drawing(cls, value: DrawingLayer | None) -> DrawingLayer | None:
-        """Treat a valid Layer with no children as None so the view can delete/skip saving empty drawings."""
-        if value is None or not value.children:
+        layer = DrawingLayer.model_validate(value)
+        if not layer.children:
             return None
-        return value
+        return layer.model_dump(by_alias=True, exclude_none=True)
 
 
 class DeleteDrawingInputSerializer(BaseModel):

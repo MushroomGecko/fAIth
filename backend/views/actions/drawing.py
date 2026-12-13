@@ -58,7 +58,7 @@ async def post_drawing(request, payload: DrawingInputSerializer = Form(...)):
             book=book,
             chapter=chapter,
         )
-        drawing_obj.set_drawing(drawing.model_dump(by_alias=True, exclude_none=True))
+        drawing_obj.set_drawing(drawing)
         await drawing_obj.asave(update_fields=["encrypted_drawing", "updated_at"])
 
     # Return success response
