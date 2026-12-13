@@ -5,7 +5,7 @@ from django.core.validators import RegexValidator
 from django.db import models
 
 from backend.models.user import User
-from backend.utils.encryption import decrypt_note, encrypt_note
+from backend.utils.encryption import decrypt, encrypt
 
 
 def parse_verses_numbers(value):
@@ -84,7 +84,7 @@ class Note(models.Model):
         Parameters:
             note_text (str): The note as the user wrote it.
         """
-        self.encrypted_note = encrypt_note(note_text)
+        self.encrypted_note = encrypt(note_text, "note")
 
     @property
     def decrypted_note(self):
@@ -97,4 +97,4 @@ class Note(models.Model):
         Raises:
             backend.utils.encryption.InvalidTokenError: If encrypted_note wasn't made with NOTE_ENCRYPTION_KEY.
         """
-        return decrypt_note(self.encrypted_note)
+        return decrypt(self.encrypted_note, "note")

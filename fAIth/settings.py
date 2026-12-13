@@ -72,10 +72,10 @@ def _load_encryption_key(env_name):
 
 # 256-bit key that encrypts the recovery codes kept in the session during signup and recovery.
 # Generate with: python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
-RECOVERY_CODE_ENCRYPTION_KEY = _load_encryption_key("RECOVERY_CODE_ENCRYPTION_KEY")
+RECOVERY_CODES_ENCRYPTION_KEY = _load_encryption_key("RECOVERY_CODES_ENCRYPTION_KEY")
 
 # 256-bit key that encrypts each TOTP (authenticator app) secret before it is stored. Kept separate from
-# RECOVERY_CODE_ENCRYPTION_KEY so either one can be rotated without breaking the other.
+# RECOVERY_CODES_ENCRYPTION_KEY so either one can be rotated without breaking the other.
 # Generate with: python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
 TOTP_ENCRYPTION_KEY = _load_encryption_key("TOTP_ENCRYPTION_KEY")
 

@@ -32,7 +32,7 @@ sudo nvidia-ctk config --in-place --set nvidia-container-runtime.mode=cdi && sud
 6. Change `DJANGO_SECRET_KEY`, `POSTGRES_PASSWORD`, `MILVUS_PASSWORD`, and `SEARXNG_SECRET` in the new `.env` file to use more secure secrets. You can generate secure values with:
    - `DJANGO_SECRET_KEY`: `python -c "import secrets; print(secrets.token_urlsafe(64))"`
    - `POSTGRES_PASSWORD`, `MILVUS_PASSWORD`, and `SEARXNG_SECRET`: `python -c "import secrets; print(secrets.token_urlsafe(32))"`
-   - `RECOVERY_CODE_ENCRYPTION_KEY`, `TOTP_ENCRYPTION_KEY`, `USERNAME_ENCRYPTION_KEY`, and `NOTE_ENCRYPTION_KEY`: each needs its own 256-bit key, generated with `python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"`
+   - `RECOVERY_CODES_ENCRYPTION_KEY`, `TOTP_ENCRYPTION_KEY`, `USERNAME_ENCRYPTION_KEY`, and `NOTE_ENCRYPTION_KEY`: each needs its own 256-bit key, generated with `python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"`
    - `USERNAME_HMAC_KEY`: at least 32 characters, generated with `python -c "import secrets; print(secrets.token_urlsafe(64))"`. Don't change it after accounts exist, because every username lookup depends on it.
 7. (Optional) Set `HF_TOKEN` if you wish to use models from HuggingFace that require authentication
 8. If you wish to host fAIth on your local network, add your local IP to the `DJANGO_ALLOWED_HOSTS` list
@@ -82,7 +82,7 @@ These protections come from Django itself and are on without any fAIth configura
 - Each account gets 10 recovery codes. Each code is 128 random bits from Python's `secrets` module.
 - Codes are shown once and never stored in plain text. Only PBKDF2-HMAC-SHA512 hashes are kept (100,000 iterations, salted per device).
 - Each code works once. It is deleted on use in a single database query, so two requests can't both spend it.
-- During signup and recovery, the codes waiting in the session are encrypted with a separate `RECOVERY_CODE_ENCRYPTION_KEY`.
+- During signup and recovery, the codes waiting in the session are encrypted with a separate `RECOVERY_CODES_ENCRYPTION_KEY`.
 - The pages that show recovery codes are never cached by browsers or proxies.
 
 ### Brute-Force Protection and Lockouts
@@ -108,7 +108,7 @@ These protections come from Django itself and are on without any fAIth configura
 
 ### Encryption and Secrets
 - **Post-quantum resistant encryption at rest:** Encrypted fields (authenticator secrets, usernames, notes, and recovery codes held in the session) use HKDF-SHA512 to derive a fresh per-message 256-bit key and AES-256-GCM-SIV for authenticated encryption. Symmetric 256-bit AES and SHA-512 are post-quantum resistant at the highest tier (NIST PQC Category 5 / NSA CNSA 2.0 strength), because Grover's algorithm at most halves symmetric key strength to 128 bits. Each purpose has its own 256-bit master key, so any key can be rotated without breaking the others. (For post-quantum protection in transit, deploy behind a reverse proxy configured with TLS 1.3 and hybrid ML-KEM key exchange.)
-- The app refuses to start if `DJANGO_SECRET_KEY`, `RECOVERY_CODE_ENCRYPTION_KEY`, `TOTP_ENCRYPTION_KEY`, `NOTE_ENCRYPTION_KEY`, `USERNAME_ENCRYPTION_KEY`, or `USERNAME_HMAC_KEY` is missing, left at the template default, or not a valid key.
+- The app refuses to start if `DJANGO_SECRET_KEY`, `RECOVERY_CODES_ENCRYPTION_KEY`, `TOTP_ENCRYPTION_KEY`, `NOTE_ENCRYPTION_KEY`, `USERNAME_ENCRYPTION_KEY`, or `USERNAME_HMAC_KEY` is missing, left at the template default, or not a valid key.
 - `USERNAME_HMAC_KEY` is kept separate from `DJANGO_SECRET_KEY` on purpose. Changing it breaks every username lookup, so it must be stable.
 - The `.env` file is ignored by git, so secrets are not committed. `.env_template` contains only placeholders.
 

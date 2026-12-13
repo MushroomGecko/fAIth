@@ -240,7 +240,7 @@ class TestPendingSession(TestCase):
         session = SessionStore()
         await store_pending_device(session, 9, ["3fa2c9d1-07b4e8a5-6c1d0f93-b2e75a48"])
 
-        with override_settings(RECOVERY_CODE_ENCRYPTION_KEY=generate_encryption_key()):
+        with override_settings(RECOVERY_CODES_ENCRYPTION_KEY=generate_encryption_key()):
             assert await read_pending_codes(session) == []
 
     async def test_damaged_codes_read_as_empty(self):

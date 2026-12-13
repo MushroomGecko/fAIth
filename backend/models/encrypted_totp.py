@@ -4,7 +4,7 @@ from django.db import models
 from django_otp.plugins.otp_totp.models import TOTPDevice
 from django_otp.util import random_hex
 
-from backend.utils.encryption import decrypt_totp_key, encrypt_totp_key
+from backend.utils.encryption import decrypt, encrypt
 
 # Size of a new TOTP secret, in bytes. 20 bytes is 160 bits, which is the length of the SHA-1 output that
 # TOTP uses (django_otp's config_url sets the algorithm to SHA1). RFC 6238 says keys SHOULD be the length of the
@@ -22,7 +22,7 @@ def default_encrypted_key():
     Returns:
         str: The encrypted secret, ready to store.
     """
-    return encrypt_totp_key(random_hex(TOTP_SECRET_BYTES))
+    return encrypt(random_hex(TOTP_SECRET_BYTES), "totp")
 
 
 class EncryptedTOTPDevice(TOTPDevice):
@@ -45,4 +45,4 @@ class EncryptedTOTPDevice(TOTPDevice):
         """
         The real secret as a binary string, decrypted from encrypted_key.
         """
-        return unhexlify(decrypt_totp_key(self.encrypted_key).encode())
+        return unhexlify(decrypt(self.encrypted_key, "totp").encode())

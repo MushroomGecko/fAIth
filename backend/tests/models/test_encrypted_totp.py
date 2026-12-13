@@ -12,8 +12,8 @@ from backend.models.encrypted_totp import TOTP_SECRET_BYTES, default_encrypted_k
 from backend.utils.encryption import (
     TOKEN_VERSION,
     InvalidTokenError,
-    decrypt_totp_key,
-    encrypt_totp_key,
+    decrypt,
+    encrypt,
     generate_encryption_key,
 )
 
@@ -37,7 +37,7 @@ class TestEncryptedTOTPDevice(TestCase):
     def _device_with_secret(self, hex_secret=HEX_SECRET):
         """Create a saved device whose encrypted_key holds the given hex secret, encrypted with the current key."""
         return EncryptedTOTPDevice.objects.create(
-            user=self.user, name="Authenticator app", confirmed=True, encrypted_key=encrypt_totp_key(hex_secret)
+            user=self.user, name="Authenticator app", confirmed=True, encrypted_key=encrypt(hex_secret, "totp")
         )
 
     def test_secret_is_stored_encrypted_not_as_plain_hex(self):
@@ -73,7 +73,7 @@ class TestEncryptedTOTPDevice(TestCase):
         """A device created without a secret gets a new one, 20 bytes long, already encrypted."""
         device = EncryptedTOTPDevice(user=self.user, name="Authenticator app", confirmed=False)
 
-        assert len(decrypt_totp_key(device.encrypted_key)) == TOTP_SECRET_BYTES * 2
+        assert len(decrypt(device.encrypted_key, "totp")) == TOTP_SECRET_BYTES * 2
         assert len(device.bin_key) == TOTP_SECRET_BYTES
 
     def test_each_new_device_gets_a_different_secret(self):
@@ -88,7 +88,7 @@ class TestEncryptedTOTPDevice(TestCase):
         token = default_encrypted_key()
 
         assert base64.urlsafe_b64decode(token.encode("ascii"))[:1] == TOKEN_VERSION
-        assert len(decrypt_totp_key(token)) == TOTP_SECRET_BYTES * 2
+        assert len(decrypt(token, "totp")) == TOTP_SECRET_BYTES * 2
 
     def test_code_from_the_stored_secret_verifies(self):
         """A code generated from the decrypted secret is accepted by the device, which uses the same secret."""

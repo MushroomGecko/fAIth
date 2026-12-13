@@ -9,7 +9,7 @@ These values are test-only stubs and must never be used in production.
 import os
 
 os.environ.setdefault("DJANGO_SECRET_KEY", "test-only-secret-key-not-for-production")
-os.environ.setdefault("RECOVERY_CODE_ENCRYPTION_KEY", "wJTODaOVKgVGXU2Ybv6m7fNJ55y_5Mh7MLp15O8dbqs=")
+os.environ.setdefault("RECOVERY_CODES_ENCRYPTION_KEY", "wJTODaOVKgVGXU2Ybv6m7fNJ55y_5Mh7MLp15O8dbqs=")
 os.environ.setdefault("TOTP_ENCRYPTION_KEY", "39B7b5GuvdS0NYJUksTx8XCZwIszRGHzRXNry9oFQo8=")
 os.environ.setdefault("USERNAME_ENCRYPTION_KEY", "Yq8Vd3WkJbQ1sT6nZ0fLxRmH2cUe4aPgK9wNoB7iDjE=")
 os.environ.setdefault("NOTE_ENCRYPTION_KEY", "LMDPUJV-bZ3STP0n2ddQm3BsdQA6PQTQys4d_cPxMJU=")
