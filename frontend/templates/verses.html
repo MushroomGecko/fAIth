@@ -2,12 +2,25 @@
     <div class="mb-2">
         <!-- Always-visible header row: Draw toggle + Collapse toggle -->
         <div class="d-flex flex-wrap align-items-center gap-2">
-            <button id="drawToggleBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn">
-                Draw: Off
-            </button>
-            <button id="drawToolbarToggleBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn" data-bs-toggle="collapse" data-bs-target="#drawToolbarCollapse" aria-expanded="false" aria-controls="drawToolbarCollapse">
-                <i class="bi bi-chevron-down draw-collapse-chevron"></i> Tools
-            </button>
+            {% if user.is_authenticated %}
+                <button id="drawToggleBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn" title="Toggle Draw Mode">
+                    Draw: Off
+                </button>
+                <button id="drawToolbarToggleBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn" data-bs-toggle="collapse" data-bs-target="#drawToolbarCollapse" aria-expanded="false" aria-controls="drawToolbarCollapse" title="Drawing Tools">
+                    <i class="bi bi-chevron-down draw-collapse-chevron"></i> Tools
+                </button>
+            {% else %}
+                <span class="d-inline-block" title="Draw (Sign in required)">
+                    <button id="drawToggleBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn" disabled aria-disabled="true">
+                        Draw: Off
+                    </button>
+                </span>
+                <span class="d-inline-block" title="Drawing Tools (Sign in required)">
+                    <button id="drawToolbarToggleBtn" type="button" class="btn btn-sm btn-secondary draw-toolbar-btn" disabled aria-disabled="true">
+                        <i class="bi bi-chevron-down draw-collapse-chevron"></i> Tools
+                    </button>
+                </span>
+            {% endif %}
         </div>
 
         <!-- Collapsible Drawing Toolbar -->

@@ -559,6 +559,10 @@ function setDrawTool(tool)
 
 function toggleDrawMode()
 {
+    if (versesDrawOverlay.dataset.isAuthenticated !== 'true')
+    {
+        return;
+    }
     drawEnabled = !drawEnabled;
     versesDrawOverlay.style.pointerEvents = drawEnabled ? 'auto' : 'none';
     drawColorPicker.disabled = !drawEnabled;
