@@ -28,10 +28,11 @@ jobs:
     - name: Check Django System
       env:
         DJANGO_SECRET_KEY: "secret_key"
-        RECOVERY_CODE_ENCRYPTION_KEY: "wJTODaOVKgVGXU2Ybv6m7fNJ55y_5Mh7MLp15O8dbqs="
+        RECOVERY_CODES_ENCRYPTION_KEY: "wJTODaOVKgVGXU2Ybv6m7fNJ55y_5Mh7MLp15O8dbqs="
         TOTP_ENCRYPTION_KEY: "39B7b5GuvdS0NYJUksTx8XCZwIszRGHzRXNry9oFQo8="
         USERNAME_ENCRYPTION_KEY: "Yq8Vd3WkJbQ1sT6nZ0fLxRmH2cUe4aPgK9wNoB7iDjE="
         NOTE_ENCRYPTION_KEY: "LMDPUJV-bZ3STP0n2ddQm3BsdQA6PQTQys4d_cPxMJU="
+        DRAWING_ENCRYPTION_KEY: "k8P2vX9mQ4wR7tY1zA6cF0hJ3nL5sU8xB2dG4eK9oM0="
         USERNAME_HMAC_KEY: "ci-only-username-hmac-key-not-for-production"
         POSTGRES_PASSWORD: "password"
         MILVUS_PASSWORD: "password"

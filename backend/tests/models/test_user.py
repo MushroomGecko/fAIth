@@ -8,7 +8,7 @@ from django.db import IntegrityError, transaction
 from django.test import TestCase
 
 from backend.models import User
-from backend.utils.encryption import decrypt_username
+from backend.utils.encryption import decrypt
 from backend.utils.hashing import username_hmac
 
 
@@ -31,7 +31,7 @@ class TestUsernameStorage(TestCase):
         user.refresh_from_db()
 
         assert "Encrypted-Name" not in user.encrypted_username
-        assert decrypt_username(user.encrypted_username) == "Encrypted-Name"
+        assert decrypt(user.encrypted_username, "username") == "Encrypted-Name"
 
     def test_decrypted_username_keeps_letter_case(self):
         """After a reload, decrypted_username gives back the name as the user typed it."""

@@ -19,10 +19,18 @@ MIN_TOKEN_BYTES = len(TOKEN_VERSION) + SALT_BYTES + NONCE_BYTES + TAG_BYTES
 
 # Purpose labels bound into HKDF info and AES-GCM-SIV associated data so a token encrypted for one
 # kind of secret can never decrypt as another, even if two settings accidentally share a key.
-RECOVERY_CODE_PURPOSE = b"recovery_codes"
-TOTP_PURPOSE = b"totp"
-USERNAME_PURPOSE = b"username"
-NOTE_PURPOSE = b"note"
+PURPOSES = {
+    "recovery_codes": "recovery_codes",
+    "totp": "totp",
+    "username": "username",
+    "note": "note",
+    "drawing": "drawing",
+}
+
+SUPPORTED_TEXT_TYPES = [
+    "text",
+    "json",
+]
 
 
 class InvalidTokenError(Exception):
@@ -169,129 +177,63 @@ def _decrypt_text(key_setting, purpose, token):
         raise InvalidTokenError("Decrypted payload is not valid UTF-8.") from error
 
 
-# Recovery codes
-
-
-async def encrypt_recovery_codes(codes):
+# Encryption
+def encrypt(text, purpose, text_type="text"):
     """
-    Encrypt the recovery codes kept in the session during signup and recovery.
+    Encrypt a string or JSON-serializable value using the key and purpose label for that kind of secret.
 
     Parameters:
-        codes (list[str]): The plain-text recovery codes.
+        text (str | Any): The plain text (when text_type="text") or JSON-serializable value (when text_type="json").
+        purpose (str): Key in PURPOSES identifying the secret type (e.g. "note", "username", "totp", "recovery_codes", "drawing").
+        text_type (str): Either "text" (default) or "json".
 
     Returns:
         str: The encrypted token, as text.
     """
-    return _encrypt_text("RECOVERY_CODE_ENCRYPTION_KEY", RECOVERY_CODE_PURPOSE, json.dumps(codes))
+    if text_type not in SUPPORTED_TEXT_TYPES:
+        raise ValueError("Invalid text type.")
+    if purpose not in PURPOSES:
+        raise ValueError("Invalid purpose.")
+    purpose = PURPOSES[purpose]
+
+    key_setting = purpose.upper() + "_ENCRYPTION_KEY"
+    byte_purpose = purpose.encode("utf-8")
+
+    if text_type == "text":
+        return _encrypt_text(key_setting, byte_purpose, text)
+    elif text_type == "json":
+        return _encrypt_text(key_setting, byte_purpose, json.dumps(text))
+    else:
+        raise ValueError("Invalid text type.")
 
 
-async def decrypt_recovery_codes(token):
+def decrypt(token, purpose, text_type="text"):
     """
-    Decrypt the recovery codes kept in the session.
+    Decrypt a token using the key and purpose label for that kind of secret.
 
     Parameters:
-        token (str): The encrypted token from the session.
+        token (str): The encrypted token.
+        purpose (str): Key in PURPOSES identifying the secret type; must match the purpose used during encryption.
+        text_type (str): Either "text" (default) or "json".
 
     Returns:
-        list[str]: The recovery codes.
+        str | Any: The decrypted plain text (when text_type="text") or parsed JSON value (when text_type="json").
 
     Raises:
-        InvalidTokenError: If the token wasn't made with RECOVERY_CODE_ENCRYPTION_KEY.
+        InvalidTokenError: If the token is malformed, tampered with, or wasn't made with that key and purpose.
     """
-    return json.loads(_decrypt_text("RECOVERY_CODE_ENCRYPTION_KEY", RECOVERY_CODE_PURPOSE, token))
+    if text_type not in SUPPORTED_TEXT_TYPES:
+        raise ValueError("Invalid text type.")
+    if purpose not in PURPOSES:
+        raise ValueError("Invalid purpose.")
+    purpose = PURPOSES[purpose]
 
+    key_setting = purpose.upper() + "_ENCRYPTION_KEY"
+    byte_purpose = purpose.encode("utf-8")
 
-# TOTP (authenticator app) secrets
-
-
-def encrypt_totp_key(hex_key):
-    """
-    Encrypt a hex-encoded TOTP secret for storage.
-
-    Parameters:
-        hex_key (str): The plain hex secret.
-
-    Returns:
-        str: The encrypted token, as text.
-    """
-    return _encrypt_text("TOTP_ENCRYPTION_KEY", TOTP_PURPOSE, hex_key)
-
-
-def decrypt_totp_key(token):
-    """
-    Decrypt a stored TOTP secret.
-
-    Parameters:
-        token (str): The encrypted token from the database.
-
-    Returns:
-        str: The plain hex secret.
-
-    Raises:
-        InvalidTokenError: If the token wasn't made with TOTP_ENCRYPTION_KEY.
-    """
-    return _decrypt_text("TOTP_ENCRYPTION_KEY", TOTP_PURPOSE, token)
-
-
-# Usernames
-
-
-def encrypt_username(username):
-    """
-    Encrypt a username for storage in encrypted_username.
-
-    Parameters:
-        username (str): The username, already NFKC-normalized by User.set_username().
-
-    Returns:
-        str: The encrypted token, as text.
-    """
-    return _encrypt_text("USERNAME_ENCRYPTION_KEY", USERNAME_PURPOSE, username)
-
-
-def decrypt_username(token):
-    """
-    Decrypt a username stored in encrypted_username.
-
-    Parameters:
-        token (str): The encrypted token from the database.
-
-    Returns:
-        str: The username as it was stored, which is the NFKC-normalized name.
-
-    Raises:
-        InvalidTokenError: If the token wasn't made with USERNAME_ENCRYPTION_KEY.
-    """
-    return _decrypt_text("USERNAME_ENCRYPTION_KEY", USERNAME_PURPOSE, token)
-
-
-# Notes
-
-
-def encrypt_note(note_text):
-    """
-    Encrypt the text of a note for storage in Note.encrypted_note.
-
-    Parameters:
-        note_text (str): The note as the user wrote it.
-
-    Returns:
-        str: The encrypted token, as text.
-    """
-    return _encrypt_text("NOTE_ENCRYPTION_KEY", NOTE_PURPOSE, note_text)
-
-
-def decrypt_note(token):
-    """
-    Decrypt the text of a note stored in Note.encrypted_note.
-
-    Parameters:
-        token (str): The encrypted token from the database.
-
-    Returns:
-        str: The note as the user wrote it.
-
-    Raises:
-        InvalidTokenError: If the token wasn't made with NOTE_ENCRYPTION_KEY.
-    """
-    return _decrypt_text("NOTE_ENCRYPTION_KEY", NOTE_PURPOSE, token)
+    if text_type == "text":
+        return _decrypt_text(key_setting, byte_purpose, token)
+    elif text_type == "json":
+        return json.loads(_decrypt_text(key_setting, byte_purpose, token))
+    else:
+        raise ValueError("Invalid text type.")

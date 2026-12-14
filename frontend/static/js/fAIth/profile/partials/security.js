@@ -7,9 +7,8 @@ window.addEventListener("pagehide", function () {
         return;
     }
 
-    var csrfInput = document.querySelector("input[name=csrfmiddlewaretoken]");
     var body = new URLSearchParams();
-    body.append("csrfmiddlewaretoken", csrfInput ? csrfInput.value : "");
+    body.append("csrfmiddlewaretoken", getCsrfToken());
 
     // keepalive lets the request finish even while the page is unloading.
     fetch(setupCode.dataset.cancelUrl, {

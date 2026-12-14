@@ -1,0 +1,48 @@
+/* Circular color picker for the verse drawing toolbar */
+.draw-color-picker {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 2px solid #dee2e6;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    background: transparent;
+}
+
+.draw-color-picker::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.draw-color-picker::-webkit-color-swatch {
+    border: none;
+    border-radius: 50%;
+}
+
+.draw-color-picker::-moz-color-swatch {
+    border: none;
+    border-radius: 50%;
+}
+
+.draw-color-picker:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.draw-size-input {
+    width: 3rem;
+    flex: 0 0 auto;
+}
+
+.draw-toolbar-btn {
+    width: 5.5rem;
+}
+
+.draw-collapse-chevron {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+[aria-expanded="false"] .draw-collapse-chevron {
+    transform: rotate(-90deg);
+}

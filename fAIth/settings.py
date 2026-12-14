@@ -72,10 +72,10 @@ def _load_encryption_key(env_name):
 
 # 256-bit key that encrypts the recovery codes kept in the session during signup and recovery.
 # Generate with: python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
-RECOVERY_CODE_ENCRYPTION_KEY = _load_encryption_key("RECOVERY_CODE_ENCRYPTION_KEY")
+RECOVERY_CODES_ENCRYPTION_KEY = _load_encryption_key("RECOVERY_CODES_ENCRYPTION_KEY")
 
 # 256-bit key that encrypts each TOTP (authenticator app) secret before it is stored. Kept separate from
-# RECOVERY_CODE_ENCRYPTION_KEY so either one can be rotated without breaking the other.
+# RECOVERY_CODES_ENCRYPTION_KEY so either one can be rotated without breaking the other.
 # Generate with: python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
 TOTP_ENCRYPTION_KEY = _load_encryption_key("TOTP_ENCRYPTION_KEY")
 
@@ -88,6 +88,11 @@ USERNAME_ENCRYPTION_KEY = _load_encryption_key("USERNAME_ENCRYPTION_KEY")
 # other keys so it can be rotated on its own.
 # Generate with: python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
 NOTE_ENCRYPTION_KEY = _load_encryption_key("NOTE_ENCRYPTION_KEY")
+
+# 256-bit key that encrypts each chapter's Konva drawing JSON before it is stored in Drawing.encrypted_drawing. Kept
+# separate from the other keys so it can be rotated on its own.
+# Generate with: python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
+DRAWING_ENCRYPTION_KEY = _load_encryption_key("DRAWING_ENCRYPTION_KEY")
 
 # Secret key for the HMAC that stores each username in User.username, so lookups work without storing the name.
 # Keep it separate from DJANGO_SECRET_KEY: changing that key would otherwise break every username lookup.

@@ -74,6 +74,17 @@ def make_note(user, book, chapter, collection_name, verses_numbers, note_text):
     )
 
 
+def make_drawing(user, book, chapter, collection_name, drawing_data):
+    """Build a stand-in for a Drawing row so full_view can be tested without touching the database."""
+    return SimpleNamespace(
+        user=user,
+        book=book,
+        chapter=chapter,
+        collection_name=collection_name,
+        decrypted_drawing=drawing_data,
+    )
+
+
 class FakeNoteQuerySet:
     """Stands in for a Django QuerySet of notes. Supports order_by() and async iteration."""
 
@@ -91,14 +102,31 @@ class FakeNoteQuerySet:
             yield note
 
 
-async def get_full_view_context(request, all_notes, book, chapter, version):
-    """Call full_view with Note.objects returning all_notes, and return the context passed to async_render."""
+class FakeDrawingQuerySet:
+    """Stands in for a Django QuerySet of drawings. Supports afirst()."""
+
+    def __init__(self, drawings):
+        self._drawings = drawings
+
+    async def afirst(self):
+        return self._drawings[0] if self._drawings else None
+
+
+async def get_full_view_context(request, all_notes, book, chapter, version, all_drawings=None):
+    """Call full_view with Note.objects and Drawing.objects mocked, and return the context passed to async_render."""
+    drawings = all_drawings or []
 
     def filter_notes(**lookups):
         matching = [
             note for note in all_notes if all(getattr(note, field) == value for field, value in lookups.items())
         ]
         return FakeNoteQuerySet(matching)
+
+    def filter_drawings(**lookups):
+        matching = [
+            drawing for drawing in drawings if all(getattr(drawing, field) == value for field, value in lookups.items())
+        ]
+        return FakeDrawingQuerySet(matching)
 
     with (
         patch.multiple(
@@ -114,8 +142,10 @@ async def get_full_view_context(request, all_notes, book, chapter, version):
             create=True,
         ),
         patch("frontend.views.main_site.Note") as mock_note_model,
+        patch("frontend.views.main_site.Drawing") as mock_drawing_model,
     ):
         mock_note_model.objects.filter.side_effect = filter_notes
+        mock_drawing_model.objects.filter.side_effect = filter_drawings
         with patch("frontend.views.main_site.async_render", new_callable=AsyncMock) as mock_render:
             mock_render.return_value = HttpResponse("ok")
             await main_site.full_view(request, book, chapter, version)
@@ -725,6 +755,40 @@ class TestFullView(SimpleTestCase):
         context = await get_full_view_context(add_auser(HttpRequest()), all_notes, "Genesis", 1, "bsb")
 
         assert context["notes"] == []
+
+    @pytest.mark.asyncio
+    async def test_full_view_drawing_only_loads_this_users_drawing_for_this_book_chapter_and_version(self):
+        """Only the signed-in user's drawing for the requested book, chapter, and version is loaded."""
+        reset_globals("[]", "bsb", "Genesis", "1")
+        user = SimpleNamespace(username="drawing-view-user", is_authenticated=True)
+        other_user = SimpleNamespace(username="other-drawing-user", is_authenticated=True)
+        expected_layer = {"className": "Layer", "attrs": {}, "children": []}
+        all_drawings = [
+            make_drawing(other_user, "Genesis", 1, "bsb", {"className": "Layer", "attrs": {"y": -1}, "children": []}),
+            make_drawing(user, "Genesis", 2, "bsb", {"className": "Layer", "attrs": {"y": -2}, "children": []}),
+            make_drawing(user, "Genesis", 1, "kjv", {"className": "Layer", "attrs": {"y": -3}, "children": []}),
+            make_drawing(user, "Genesis", 1, "bsb", expected_layer),
+        ]
+
+        context = await get_full_view_context(
+            add_auser(HttpRequest(), user), [], "Genesis", 1, "bsb", all_drawings=all_drawings
+        )
+
+        assert context["drawing"] is not None
+        assert context["drawing"].decrypted_drawing == expected_layer
+
+    @pytest.mark.asyncio
+    async def test_full_view_anonymous_user_gets_no_drawing(self):
+        """A signed-out visitor gets no drawing, even when one exists for the chapter."""
+        reset_globals("[]", "bsb", "Genesis", "1")
+        user = SimpleNamespace(username="drawing-view-user")
+        all_drawings = [make_drawing(user, "Genesis", 1, "bsb", {"className": "Layer", "attrs": {}, "children": []})]
+
+        context = await get_full_view_context(
+            add_auser(HttpRequest()), [], "Genesis", 1, "bsb", all_drawings=all_drawings
+        )
+
+        assert context["drawing"] is None
 
 
 GENESIS_1_VERSES = {"16": "For God so loved the world", "17": "For he gave his only Son"}

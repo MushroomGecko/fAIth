@@ -19,7 +19,7 @@ from backend.utils.authentication import (
     unconfirmed_totp_by_device_id,
     users_matching_username,
 )
-from backend.utils.encryption import InvalidTokenError, decrypt_recovery_codes, encrypt_recovery_codes
+from backend.utils.encryption import InvalidTokenError, decrypt, encrypt
 from backend.utils.login import get_next_url
 
 # Session keys for the signup enrollment that is waiting for the user to confirm their authenticator app.
@@ -167,7 +167,7 @@ async def store_pending_device(session, device_id, codes):
     """
     # Store the pending device, and the codes encrypted, so the enrollment page still works after a page reload.
     await session.aset(PENDING_DEVICE_SESSION_KEY, device_id)
-    await session.aset(PENDING_CODES_SESSION_KEY, await encrypt_recovery_codes(codes))
+    await session.aset(PENDING_CODES_SESSION_KEY, encrypt(codes, "recovery_codes", text_type="json"))
 
 
 async def read_pending_device_id(session):
@@ -197,7 +197,7 @@ async def read_pending_codes(session):
     if not token:
         return []
     try:
-        return await decrypt_recovery_codes(token)
+        return decrypt(token, "recovery_codes", text_type="json")
     except InvalidTokenError:
         # The key was changed, or the stored value was damaged. The codes can't be read, so treat them as gone.
         return []

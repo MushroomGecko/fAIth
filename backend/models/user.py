@@ -5,7 +5,7 @@ from django.contrib.auth.models import UserManager as DjangoUserManager
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from backend.utils.encryption import decrypt_username, encrypt_username
+from backend.utils.encryption import decrypt, encrypt
 from backend.utils.hashing import username_hmac
 
 
@@ -112,7 +112,7 @@ class User(AbstractUser):
         """
         username = self.normalize_username(username)
         self.username = username_hmac(username)
-        self.encrypted_username = encrypt_username(username)
+        self.encrypted_username = encrypt(username, "username")
 
     @property
     def decrypted_username(self):
@@ -129,7 +129,7 @@ class User(AbstractUser):
         """
         if not self.encrypted_username:
             return ""
-        return decrypt_username(self.encrypted_username)
+        return decrypt(self.encrypted_username, "username")
 
     def save(self, *args, **kwargs):
         """
