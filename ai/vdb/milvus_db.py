@@ -357,7 +357,9 @@ class VectorDatabaseBuilder:
 
                         # Build data records with embeddings
                         data = []
-                        for verse_number, verse_text, verse_embedding in zip(verse_numbers, verse_texts, verse_embeddings):
+                        for verse_number, verse_text, verse_embedding in zip(
+                            verse_numbers, verse_texts, verse_embeddings
+                        ):
                             record = {
                                 "verse_text": verse_text,
                                 "version": collection_name,

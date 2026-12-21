@@ -99,7 +99,15 @@ class TestStringifyVdbResults(SimpleTestCase):
     async def test_stringify_vdb_results_single_result(self):
         """Test stringifying a single vector database result."""
         vdb_results = [
-            {"entity": {"verse_text": "In the beginning", "book": "Genesis", "chapter": "1", "verse_number": "1", "version": "KJV"}}
+            {
+                "entity": {
+                    "verse_text": "In the beginning",
+                    "book": "Genesis",
+                    "chapter": "1",
+                    "verse_number": "1",
+                    "version": "KJV",
+                }
+            }
         ]
 
         result = await stringify_vdb_results(vdb_results)
@@ -137,7 +145,9 @@ class TestStringifyVdbResults(SimpleTestCase):
 
     async def test_stringify_vdb_results_with_missing_fields(self):
         """Test stringifying results with missing optional fields."""
-        vdb_results = [{"entity": {"verse_text": "Test verse", "book": "", "chapter": "", "verse_number": "", "version": ""}}]
+        vdb_results = [
+            {"entity": {"verse_text": "Test verse", "book": "", "chapter": "", "verse_number": "", "version": ""}}
+        ]
 
         result = await stringify_vdb_results(vdb_results)
 

@@ -529,7 +529,9 @@ def set_all_verses():
                             for verse_number, verse_text in json_data.items():
                                 try:
                                     # Numeric keys are verse numbers; format as "1) verse_text"
-                                    ALL_VERSES[version][book][chapter][verse_number] = f"{int(verse_number)}) {verse_text}"
+                                    ALL_VERSES[version][book][chapter][verse_number] = (
+                                        f"{int(verse_number)}) {verse_text}"
+                                    )
                                 except Exception:
                                     # Non-numeric keys (e.g., header_1, header_2) are section headers
                                     ALL_VERSES[version][book][chapter][verse_number] = (

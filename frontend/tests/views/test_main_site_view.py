@@ -17,13 +17,22 @@ def reset_globals(enabled_versions, default_version, default_book, default_chapt
 
     # Reset the globals to their default values
     bible_globals.BIBLE_DATA_ROOT = None
+    bible_globals.BIBLE_VERSIONS_ROOT = None
+    bible_globals.CROSS_REFERENCES_ROOT = None
     bible_globals.DEFAULT_VERSION = ""
     bible_globals.DEFAULT_BOOK = ""
     bible_globals.DEFAULT_CHAPTER = ""
     bible_globals.VERSION_SELECTION = []
     bible_globals.IN_ORDER_BOOKS = []
+    bible_globals.IN_ORDER_BOOKS_INDEXED = {}
+    bible_globals.IN_ORDER_BOOKS_INDEXED_REVERSED = {}
     bible_globals.CHAPTER_SELECTION = {}
+    bible_globals.CHAPTER_SELECTION_INDEXED = {}
+    bible_globals.CHAPTER_SELECTION_INDEXED_REVERSED = {}
     bible_globals.ALL_VERSES = {}
+    bible_globals.ALL_VERSES_INDEXED = {}
+    bible_globals.ALL_VERSES_INDEXED_REVERSED = {}
+    bible_globals.CROSS_REFERENCES = {}
 
     # Set the environment variables
     os.environ["ENABLED_VERSIONS"] = enabled_versions
@@ -33,6 +42,7 @@ def reset_globals(enabled_versions, default_version, default_book, default_chapt
 
     # Initialize all globals
     bible_globals.set_bible_data_root()
+    bible_globals.set_bible_versions_root()
     bible_globals.set_version_selection()
     bible_globals.set_default_version()
     bible_globals.set_in_order_books()
@@ -131,7 +141,7 @@ async def get_full_view_context(request, all_notes, book, chapter, version, all_
     with (
         patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -179,7 +189,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -259,7 +269,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -339,7 +349,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -421,7 +431,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -482,7 +492,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -543,7 +553,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -604,7 +614,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -665,7 +675,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,

@@ -1,4 +1,5 @@
 import os
+import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -15,14 +16,22 @@ def reset_bible_globals():
 
     # Reset the globals to their default values
     bible_globals.BIBLE_DATA_ROOT = None
+    bible_globals.BIBLE_VERSIONS_ROOT = None
+    bible_globals.CROSS_REFERENCES_ROOT = None
     bible_globals.DEFAULT_VERSION = ""
     bible_globals.DEFAULT_BOOK = ""
     bible_globals.DEFAULT_CHAPTER = ""
     bible_globals.VERSION_SELECTION = []
     bible_globals.IN_ORDER_BOOKS = []
     bible_globals.IN_ORDER_BOOKS_INDEXED = {}
+    bible_globals.IN_ORDER_BOOKS_INDEXED_REVERSED = {}
     bible_globals.CHAPTER_SELECTION = {}
+    bible_globals.CHAPTER_SELECTION_INDEXED = {}
+    bible_globals.CHAPTER_SELECTION_INDEXED_REVERSED = {}
     bible_globals.ALL_VERSES = {}
+    bible_globals.ALL_VERSES_INDEXED = {}
+    bible_globals.ALL_VERSES_INDEXED_REVERSED = {}
+    bible_globals.CROSS_REFERENCES = {}
 
 
 class FailingObject:
@@ -41,7 +50,7 @@ class TestSetBibleDataRoot(SimpleTestCase):
     def test_set_bible_data_success(self):
         reset_bible_globals()
         bible_globals.set_bible_data_root()
-        expected_path = self.ROOT_DIR.joinpath("fAIth", "bible_data", "bible_versions")
+        expected_path = self.ROOT_DIR.joinpath("fAIth", "bible_data")
         # Should set the global variable to the expected path
         assert bible_globals.BIBLE_DATA_ROOT == expected_path
 
@@ -76,6 +85,44 @@ class TestSetBibleDataRoot(SimpleTestCase):
                 bible_globals.set_bible_data_root()
 
 
+class TestSetCrossReferencesRoot(SimpleTestCase):
+    """Tests for set_cross_references_root function."""
+
+    ROOT_DIR = Path(__file__).resolve().parents[2]
+
+    # Success tests
+    def test_set_cross_references_root_success(self):
+        reset_bible_globals()
+        bible_globals.set_bible_data_root()
+        bible_globals.set_cross_references_root()
+        expected_path = self.ROOT_DIR.joinpath("fAIth", "bible_data", "cross_references")
+        # Should set the global variable to the expected path
+        assert bible_globals.CROSS_REFERENCES_ROOT == expected_path
+
+    def test_set_cross_references_root_wrong_endpoint(self):
+        reset_bible_globals()
+        bible_globals.set_bible_data_root()
+        bible_globals.set_cross_references_root()
+        wrong_path = self.ROOT_DIR.joinpath("fAIth", "bible_data", "this_is_wrong")
+        # Should not set the global variable to the wrong endpoint
+        assert bible_globals.CROSS_REFERENCES_ROOT != wrong_path
+
+    # Error tests
+    def test_set_cross_references_root_dependency_bible_data_root_not_set(self):
+        """Test that set_cross_references_root fails when BIBLE_DATA_ROOT is not set."""
+        reset_bible_globals()
+        # BIBLE_DATA_ROOT is empty by default after reset_bible_globals()
+        with pytest.raises(ValueError):
+            bible_globals.set_cross_references_root()
+
+    def test_set_cross_references_root_error_thrown(self):
+        """Test that set_cross_references_root raises ValueError when an error occurs."""
+        reset_bible_globals()
+        bible_globals.BIBLE_DATA_ROOT = FailingObject()
+        with pytest.raises(ValueError):
+            bible_globals.set_cross_references_root()
+
+
 class TestSetVersionSelection(SimpleTestCase):
     """Tests for set_version_selection function."""
 
@@ -91,7 +138,7 @@ class TestSetVersionSelection(SimpleTestCase):
     def test_set_version_selection_all_versions_found(self):
         reset_bible_globals()
         mock_versions = [self.create_mock_version("bsb"), self.create_mock_version("web")]
-        with patch.object(bible_globals, "BIBLE_DATA_ROOT") as mock_root:
+        with patch.object(bible_globals, "BIBLE_VERSIONS_ROOT") as mock_root:
             mock_root.iterdir.return_value = mock_versions
             bible_globals.set_version_selection()
             # Should include all versions
@@ -103,7 +150,7 @@ class TestSetVersionSelection(SimpleTestCase):
     def test_set_version_selection_one_version_only(self):
         reset_bible_globals()
         mock_versions = [self.create_mock_version("bsb"), self.create_mock_version("web")]
-        with patch.object(bible_globals, "BIBLE_DATA_ROOT") as mock_root:
+        with patch.object(bible_globals, "BIBLE_VERSIONS_ROOT") as mock_root:
             mock_root.iterdir.return_value = mock_versions
             bible_globals.set_version_selection()
             # Should include only the version that is found
@@ -115,7 +162,7 @@ class TestSetVersionSelection(SimpleTestCase):
     def test_set_version_selection_one_version_not_found(self):
         reset_bible_globals()
         mock_versions = [self.create_mock_version("bsb"), self.create_mock_version("web")]
-        with patch.object(bible_globals, "BIBLE_DATA_ROOT") as mock_root:
+        with patch.object(bible_globals, "BIBLE_VERSIONS_ROOT") as mock_root:
             mock_root.iterdir.return_value = mock_versions
             bible_globals.set_version_selection()
             # Should include only the version that is found
@@ -127,7 +174,7 @@ class TestSetVersionSelection(SimpleTestCase):
     def test_set_version_selection_no_versions_found(self):
         reset_bible_globals()
         mock_versions = [self.create_mock_version("bsb"), self.create_mock_version("web")]
-        with patch.object(bible_globals, "BIBLE_DATA_ROOT") as mock_root:
+        with patch.object(bible_globals, "BIBLE_VERSIONS_ROOT") as mock_root:
             mock_root.iterdir.return_value = mock_versions
             bible_globals.set_version_selection()
             # Should fallback to all available versions
@@ -139,7 +186,7 @@ class TestSetVersionSelection(SimpleTestCase):
     def test_set_version_selection_no_selected_versions(self):
         reset_bible_globals()
         mock_versions = [self.create_mock_version("bsb"), self.create_mock_version("web")]
-        with patch.object(bible_globals, "BIBLE_DATA_ROOT") as mock_root:
+        with patch.object(bible_globals, "BIBLE_VERSIONS_ROOT") as mock_root:
             mock_root.iterdir.return_value = mock_versions
             bible_globals.set_version_selection()
             # Should include all available versions
@@ -151,15 +198,15 @@ class TestSetVersionSelection(SimpleTestCase):
     def test_set_version_selection_error_thrown(self):
         """Test that set_version_selection raises ValueError when an error occurs."""
         reset_bible_globals()
-        bible_globals.BIBLE_DATA_ROOT = FailingObject()
+        bible_globals.BIBLE_VERSIONS_ROOT = FailingObject()
         # Should catch and throw an error
         with pytest.raises(ValueError):
             bible_globals.set_version_selection()
 
-    def test_set_version_selection_dependency_bible_data_root_not_set(self):
-        """Test that set_version_selection fails when BIBLE_DATA_ROOT is not set."""
+    def test_set_version_selection_dependency_bible_versions_root_not_set(self):
+        """Test that set_version_selection fails when BIBLE_VERSIONS_ROOT is not set."""
         reset_bible_globals()
-        # BIBLE_DATA_ROOT is empty by default after reset_bible_globals()
+        # BIBLE_VERSIONS_ROOT is empty by default after reset_bible_globals()
         with pytest.raises(ValueError):
             bible_globals.set_version_selection()
 
@@ -328,6 +375,22 @@ class TestSetInOrderBooks(SimpleTestCase):
         assert bible_globals.IN_ORDER_BOOKS_INDEXED["Revelation"] == 65
         assert list(bible_globals.IN_ORDER_BOOKS_INDEXED) == bible_globals.IN_ORDER_BOOKS
 
+    def test_set_in_order_books_populates_reversed_indexed_mapping(self):
+        """Test that each zero-based canonical position maps back to its book name."""
+        reset_bible_globals()
+
+        bible_globals.set_in_order_books()
+
+        assert len(bible_globals.IN_ORDER_BOOKS_INDEXED_REVERSED) == 66
+        assert bible_globals.IN_ORDER_BOOKS_INDEXED_REVERSED[0] == "Genesis"
+        assert bible_globals.IN_ORDER_BOOKS_INDEXED_REVERSED[1] == "Exodus"
+        assert bible_globals.IN_ORDER_BOOKS_INDEXED_REVERSED[39] == "Matthew"
+        assert bible_globals.IN_ORDER_BOOKS_INDEXED_REVERSED[42] == "John"
+        assert bible_globals.IN_ORDER_BOOKS_INDEXED_REVERSED[65] == "Revelation"
+        assert bible_globals.IN_ORDER_BOOKS_INDEXED_REVERSED == {
+            index: book for book, index in bible_globals.IN_ORDER_BOOKS_INDEXED.items()
+        }
+
 
 class TestSetDefaultBook(SimpleTestCase):
     """Tests for set_default_book function."""
@@ -445,6 +508,7 @@ class TestSetChapterSelection(SimpleTestCase):
         """Test that set_chapter_selection sets the global variable to the chapter selection."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         bible_globals.set_in_order_books()
@@ -457,6 +521,7 @@ class TestSetChapterSelection(SimpleTestCase):
         """Test that set_chapter_selection fails if the chapters are off by one."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         bible_globals.set_in_order_books()
@@ -470,6 +535,7 @@ class TestSetChapterSelection(SimpleTestCase):
         """Test that set_chapter_selection sets the global variable to the chapter selection."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         bible_globals.set_in_order_books()
@@ -484,6 +550,7 @@ class TestSetChapterSelection(SimpleTestCase):
         """Test that set_chapter_selection fails if the chapters are off by one."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         bible_globals.set_in_order_books()
@@ -493,6 +560,44 @@ class TestSetChapterSelection(SimpleTestCase):
         # Should fail because the chapters are off by one
         for book in self.books_with_chapters:
             assert bible_globals.CHAPTER_SELECTION[book] != self.books_with_chapters[book] - 1
+
+    def test_set_chapter_selection_populates_indexed_mapping(self):
+        """Test that each (book, chapter) maps to its zero-based reading-order position."""
+        reset_bible_globals()
+        bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
+        bible_globals.set_version_selection()
+        bible_globals.set_default_version()
+        bible_globals.set_in_order_books()
+        bible_globals.set_chapter_selection()
+
+        total_chapters = sum(self.books_with_chapters.values())
+        assert len(bible_globals.CHAPTER_SELECTION_INDEXED) == total_chapters
+        assert bible_globals.CHAPTER_SELECTION_INDEXED[("Genesis", 1)] == 0
+        assert bible_globals.CHAPTER_SELECTION_INDEXED[("Genesis", 50)] == 49
+        assert bible_globals.CHAPTER_SELECTION_INDEXED[("Exodus", 1)] == 50
+        assert bible_globals.CHAPTER_SELECTION_INDEXED[("Revelation", 22)] == total_chapters - 1
+        assert list(bible_globals.CHAPTER_SELECTION_INDEXED.values()) == list(range(total_chapters))
+
+    def test_set_chapter_selection_populates_reversed_indexed_mapping(self):
+        """Test that each zero-based chapter position maps back to its (book, chapter)."""
+        reset_bible_globals()
+        bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
+        bible_globals.set_version_selection()
+        bible_globals.set_default_version()
+        bible_globals.set_in_order_books()
+        bible_globals.set_chapter_selection()
+
+        total_chapters = sum(self.books_with_chapters.values())
+        assert len(bible_globals.CHAPTER_SELECTION_INDEXED_REVERSED) == total_chapters
+        assert bible_globals.CHAPTER_SELECTION_INDEXED_REVERSED[0] == ("Genesis", 1)
+        assert bible_globals.CHAPTER_SELECTION_INDEXED_REVERSED[49] == ("Genesis", 50)
+        assert bible_globals.CHAPTER_SELECTION_INDEXED_REVERSED[50] == ("Exodus", 1)
+        assert bible_globals.CHAPTER_SELECTION_INDEXED_REVERSED[total_chapters - 1] == ("Revelation", 22)
+        assert bible_globals.CHAPTER_SELECTION_INDEXED_REVERSED == {
+            index: key for key, index in bible_globals.CHAPTER_SELECTION_INDEXED.items()
+        }
 
     # Dependency tests
     def test_set_chapter_selection_dependency_bible_data_root_not_set(self):
@@ -506,6 +611,7 @@ class TestSetChapterSelection(SimpleTestCase):
         """Test that set_chapter_selection fails when DEFAULT_VERSION is not set."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         # DEFAULT_VERSION is empty by default after reset_bible_globals()
         with pytest.raises(ValueError):
             bible_globals.set_chapter_selection()
@@ -514,6 +620,7 @@ class TestSetChapterSelection(SimpleTestCase):
         """Test that set_chapter_selection fails when IN_ORDER_BOOKS is not set."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         # IN_ORDER_BOOKS is empty by default after reset_bible_globals()
@@ -525,11 +632,12 @@ class TestSetChapterSelection(SimpleTestCase):
         """Test that set_chapter_selection throws an error when an error occurs."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         bible_globals.set_in_order_books()
-        # Make BIBLE_DATA_ROOT raise an error when accessed
-        bible_globals.BIBLE_DATA_ROOT = FailingObject()
+        # Make BIBLE_VERSIONS_ROOT raise an error when accessed
+        bible_globals.BIBLE_VERSIONS_ROOT = FailingObject()
         with pytest.raises(ValueError):
             bible_globals.set_chapter_selection()
 
@@ -537,6 +645,7 @@ class TestSetChapterSelection(SimpleTestCase):
         """Test that set_chapter_selection fails when the version directory doesn't exist."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         bible_globals.set_in_order_books()
@@ -624,6 +733,7 @@ class TestSetDefaultChapter(SimpleTestCase):
         """Test that set_default_chapter sets the global variable to the first chapter."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.DEFAULT_VERSION = "bsb"
         bible_globals.set_in_order_books()
@@ -637,6 +747,7 @@ class TestSetDefaultChapter(SimpleTestCase):
         """Test that set_default_chapter sets the global variable to the last chapter."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.DEFAULT_VERSION = "bsb"
         bible_globals.set_in_order_books()
@@ -652,6 +763,7 @@ class TestSetDefaultChapter(SimpleTestCase):
         """Test that set_default_chapter fails if the chapter is not in the range."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.DEFAULT_VERSION = "bsb"
         bible_globals.set_in_order_books()
@@ -667,6 +779,7 @@ class TestSetDefaultChapter(SimpleTestCase):
         """Test that set_default_chapter sets the global variable to the first chapter."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.DEFAULT_VERSION = "web"
         bible_globals.set_in_order_books()
@@ -680,6 +793,7 @@ class TestSetDefaultChapter(SimpleTestCase):
         """Test that set_default_chapter sets the global variable to the last chapter."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.DEFAULT_VERSION = "web"
         bible_globals.set_in_order_books()
@@ -695,6 +809,7 @@ class TestSetDefaultChapter(SimpleTestCase):
         """Test that set_default_chapter fails if the chapter is not in the range."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.DEFAULT_VERSION = "web"
         bible_globals.set_in_order_books()
@@ -710,6 +825,7 @@ class TestSetDefaultChapter(SimpleTestCase):
         """Test that set_default_chapter throws an error when an error occurs."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         bible_globals.set_in_order_books()
@@ -725,6 +841,7 @@ class TestSetDefaultChapter(SimpleTestCase):
         """Test that set_default_chapter fails if the book is not in CHAPTER_SELECTION."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.DEFAULT_VERSION = "bsb"
         bible_globals.set_in_order_books()
@@ -743,6 +860,7 @@ class TestSetAllVerses(SimpleTestCase):
         """Test that set_all_verses loads all verses correctly."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         bible_globals.set_in_order_books()
@@ -761,27 +879,76 @@ class TestSetAllVerses(SimpleTestCase):
                     )
                     assert isinstance(bible_globals.ALL_VERSES[version][book][chapter], dict)
 
+    def test_set_all_verses_populates_indexed_mapping(self):
+        """Test that each version's (book, chapter, verse_number) maps to its zero-based reading-order position."""
+        reset_bible_globals()
+        bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
+        bible_globals.set_version_selection()
+        bible_globals.set_default_version()
+        bible_globals.set_in_order_books()
+        bible_globals.set_chapter_selection()
+        bible_globals.set_all_verses()
+
+        assert set(bible_globals.ALL_VERSES_INDEXED.keys()) == set(bible_globals.VERSION_SELECTION)
+        for version in bible_globals.VERSION_SELECTION:
+            version_index = bible_globals.ALL_VERSES_INDEXED[version]
+            expected_count = sum(
+                1
+                for book in bible_globals.IN_ORDER_BOOKS
+                for chapter in range(1, bible_globals.CHAPTER_SELECTION[book] + 1)
+                for key in bible_globals.ALL_VERSES[version][book][chapter]
+                if key.isdigit()
+            )
+            assert len(version_index) == expected_count
+            assert version_index[("Genesis", 1, 1)] == 0
+            assert version_index[("Genesis", 1, 2)] == 1
+            assert version_index[("Revelation", 22, 21)] == expected_count - 1
+            assert list(version_index.values()) == list(range(expected_count))
+
+    def test_set_all_verses_populates_reversed_indexed_mapping(self):
+        """Test that each version's zero-based verse position maps back to its (book, chapter, verse_number)."""
+        reset_bible_globals()
+        bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
+        bible_globals.set_version_selection()
+        bible_globals.set_default_version()
+        bible_globals.set_in_order_books()
+        bible_globals.set_chapter_selection()
+        bible_globals.set_all_verses()
+
+        assert set(bible_globals.ALL_VERSES_INDEXED_REVERSED.keys()) == set(bible_globals.VERSION_SELECTION)
+        for version in bible_globals.VERSION_SELECTION:
+            version_index = bible_globals.ALL_VERSES_INDEXED[version]
+            reversed_index = bible_globals.ALL_VERSES_INDEXED_REVERSED[version]
+            assert len(reversed_index) == len(version_index)
+            assert reversed_index[0] == ("Genesis", 1, 1)
+            assert reversed_index[1] == ("Genesis", 1, 2)
+            assert reversed_index[len(version_index) - 1] == ("Revelation", 22, 21)
+            assert reversed_index == {index: key for key, index in version_index.items()}
+
     # Error tests
     def test_set_all_verses_error_thrown(self):
         """Test that set_all_verses raises ValueError when an error occurs."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         bible_globals.set_in_order_books()
         bible_globals.set_chapter_selection()
-        # Make BIBLE_DATA_ROOT raise an error when accessed
-        bible_globals.BIBLE_DATA_ROOT = FailingObject()
+        # Make BIBLE_VERSIONS_ROOT raise an error when accessed
+        bible_globals.BIBLE_VERSIONS_ROOT = FailingObject()
         with pytest.raises(ValueError):
             bible_globals.set_all_verses()
 
-    def test_set_all_verses_dependency_bible_data_root_not_set(self):
-        """Test that set_all_verses fails when BIBLE_DATA_ROOT is not set."""
+    def test_set_all_verses_dependency_bible_versions_root_not_set(self):
+        """Test that set_all_verses fails when BIBLE_VERSIONS_ROOT is not set."""
         reset_bible_globals()
         bible_globals.VERSION_SELECTION = ["bsb", "web"]
         bible_globals.set_in_order_books()
         bible_globals.CHAPTER_SELECTION = {"Genesis": 50}
-        # BIBLE_DATA_ROOT is empty by default after reset_bible_globals()
+        # BIBLE_VERSIONS_ROOT is empty by default after reset_bible_globals()
         with pytest.raises(ValueError):
             bible_globals.set_all_verses()
 
@@ -789,6 +956,7 @@ class TestSetAllVerses(SimpleTestCase):
         """Test that set_all_verses fails when VERSION_SELECTION is not set."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.set_in_order_books()
         bible_globals.CHAPTER_SELECTION = {"Genesis": 50}
         # VERSION_SELECTION is empty by default after reset_bible_globals()
@@ -799,6 +967,7 @@ class TestSetAllVerses(SimpleTestCase):
         """Test that set_all_verses fails when IN_ORDER_BOOKS is not set."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.VERSION_SELECTION = ["bsb", "web"]
         bible_globals.CHAPTER_SELECTION = {"Genesis": 50}
         # IN_ORDER_BOOKS is empty by default after reset_bible_globals()
@@ -809,11 +978,118 @@ class TestSetAllVerses(SimpleTestCase):
         """Test that set_all_verses fails when CHAPTER_SELECTION is not set."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
         bible_globals.VERSION_SELECTION = ["bsb", "web"]
         bible_globals.set_in_order_books()
         # CHAPTER_SELECTION is empty by default after reset_bible_globals()
         with pytest.raises(ValueError):
             bible_globals.set_all_verses()
+
+
+class TestSetCrossReferences(SimpleTestCase):
+    """Tests for set_cross_references function."""
+
+    # Success tests
+    def test_set_cross_references_success(self):
+        """Test that set_cross_references loads all cross-references correctly."""
+        reset_bible_globals()
+        bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
+        bible_globals.set_cross_references_root()
+        bible_globals.set_version_selection()
+        bible_globals.set_default_version()
+        bible_globals.set_in_order_books()
+        bible_globals.set_chapter_selection()
+        bible_globals.set_cross_references()
+
+        # Verify every canonical book and chapter is present with a dict
+        assert len(bible_globals.CROSS_REFERENCES) == len(bible_globals.IN_ORDER_BOOKS)
+        total_populated_chapters = 0
+        for book in bible_globals.IN_ORDER_BOOKS:
+            assert book in bible_globals.CROSS_REFERENCES, f"Missing book {book}"
+            assert len(bible_globals.CROSS_REFERENCES[book]) == bible_globals.CHAPTER_SELECTION[book], (
+                f"Unexpected chapter count for {book}"
+            )
+            for chapter in range(1, bible_globals.CHAPTER_SELECTION[book] + 1):
+                chapter_refs = bible_globals.CROSS_REFERENCES[book][chapter]
+                assert isinstance(chapter_refs, dict)
+                if chapter_refs:
+                    total_populated_chapters += 1
+
+        assert total_populated_chapters > 0
+        # Verify the loaded structure for a known verse (Genesis 1:1)
+        genesis_1_1_refs = bible_globals.CROSS_REFERENCES["Genesis"][1]["1"]
+        assert isinstance(genesis_1_1_refs, list)
+        assert len(genesis_1_1_refs) > 0
+        first_ref = genesis_1_1_refs[0]
+        assert "to_verses" in first_ref
+        assert "votes" in first_ref
+        assert len(first_ref["to_verses"]) > 0
+        assert set(first_ref["to_verses"][0].keys()) == {"book", "chapter", "verse_number"}
+
+    def test_set_cross_references_missing_chapter_file_loads_empty_dict(self):
+        """Test that chapters without a cross-reference JSON file are loaded as empty dicts."""
+        reset_bible_globals()
+        with tempfile.TemporaryDirectory() as temp_dir:
+            bible_globals.CROSS_REFERENCES_ROOT = Path(temp_dir)
+            bible_globals.IN_ORDER_BOOKS = ["Genesis"]
+            bible_globals.CHAPTER_SELECTION = {"Genesis": 1}
+            bible_globals.set_cross_references()
+            assert bible_globals.CROSS_REFERENCES == {"Genesis": {1: {}}}
+
+    # Error tests
+    def test_set_cross_references_error_thrown(self):
+        """Test that set_cross_references raises ValueError when an error occurs."""
+        reset_bible_globals()
+        bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
+        bible_globals.set_cross_references_root()
+        bible_globals.set_version_selection()
+        bible_globals.set_default_version()
+        bible_globals.set_in_order_books()
+        bible_globals.set_chapter_selection()
+        # Make CROSS_REFERENCES_ROOT raise an error when accessed
+        bible_globals.CROSS_REFERENCES_ROOT = FailingObject()
+        with pytest.raises(ValueError):
+            bible_globals.set_cross_references()
+
+    def test_set_cross_references_dependency_cross_references_root_not_set(self):
+        """Test that set_cross_references fails when CROSS_REFERENCES_ROOT is not set."""
+        reset_bible_globals()
+        bible_globals.set_in_order_books()
+        bible_globals.CHAPTER_SELECTION = {"Genesis": 50}
+        # CROSS_REFERENCES_ROOT is empty by default after reset_bible_globals()
+        with pytest.raises(ValueError):
+            bible_globals.set_cross_references()
+
+    def test_set_cross_references_dependency_cross_references_root_does_not_exist(self):
+        """Test that set_cross_references fails when CROSS_REFERENCES_ROOT does not exist."""
+        reset_bible_globals()
+        bible_globals.CROSS_REFERENCES_ROOT = Path("/nonexistent/path/to/cross_references")
+        bible_globals.set_in_order_books()
+        bible_globals.CHAPTER_SELECTION = {"Genesis": 50}
+        with pytest.raises(ValueError):
+            bible_globals.set_cross_references()
+
+    def test_set_cross_references_dependency_in_order_books_not_set(self):
+        """Test that set_cross_references fails when IN_ORDER_BOOKS is not set."""
+        reset_bible_globals()
+        bible_globals.set_bible_data_root()
+        bible_globals.set_cross_references_root()
+        bible_globals.CHAPTER_SELECTION = {"Genesis": 50}
+        # IN_ORDER_BOOKS is empty by default after reset_bible_globals()
+        with pytest.raises(ValueError):
+            bible_globals.set_cross_references()
+
+    def test_set_cross_references_dependency_chapter_selection_not_set(self):
+        """Test that set_cross_references fails when CHAPTER_SELECTION is not set."""
+        reset_bible_globals()
+        bible_globals.set_bible_data_root()
+        bible_globals.set_cross_references_root()
+        bible_globals.set_in_order_books()
+        # CHAPTER_SELECTION is empty by default after reset_bible_globals()
+        with pytest.raises(ValueError):
+            bible_globals.set_cross_references()
 
 
 class TestCheckGlobals(SimpleTestCase):
@@ -824,6 +1100,8 @@ class TestCheckGlobals(SimpleTestCase):
         """Test that check_globals succeeds when all globals are set."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
+        bible_globals.set_cross_references_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         bible_globals.set_in_order_books()
@@ -831,6 +1109,7 @@ class TestCheckGlobals(SimpleTestCase):
         bible_globals.set_chapter_selection()
         bible_globals.set_default_chapter()
         bible_globals.set_all_verses()
+        bible_globals.set_cross_references()
         bible_globals.check_globals()
 
     # Error tests
@@ -838,6 +1117,8 @@ class TestCheckGlobals(SimpleTestCase):
         """Test that check_globals raises ValueError when an error occurs."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
+        bible_globals.set_cross_references_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         bible_globals.set_in_order_books()
@@ -845,6 +1126,7 @@ class TestCheckGlobals(SimpleTestCase):
         bible_globals.set_chapter_selection()
         bible_globals.set_default_chapter()
         bible_globals.set_all_verses()
+        bible_globals.set_cross_references()
         # Make BIBLE_DATA_ROOT raise an error when accessed
         bible_globals.BIBLE_DATA_ROOT = FailingObject()
         with pytest.raises(ValueError):
@@ -934,10 +1216,27 @@ class TestCheckGlobals(SimpleTestCase):
         with pytest.raises(ValueError):
             bible_globals.check_globals()
 
+    def test_check_globals_dependency_cross_references_not_set(self):
+        """Test that check_globals fails when CROSS_REFERENCES is not set."""
+        reset_bible_globals()
+        bible_globals.set_bible_data_root()
+        bible_globals.VERSION_SELECTION = ["bsb", "web"]
+        bible_globals.DEFAULT_VERSION = "bsb"
+        bible_globals.set_in_order_books()
+        bible_globals.DEFAULT_BOOK = "Genesis"
+        bible_globals.CHAPTER_SELECTION = {"Genesis": 50}
+        bible_globals.DEFAULT_CHAPTER = 1
+        bible_globals.ALL_VERSES = {"bsb": {"Genesis": {1: {"1": "1) In the beginning"}}}}
+        # CROSS_REFERENCES is empty by default after reset_bible_globals()
+        with pytest.raises(ValueError):
+            bible_globals.check_globals()
+
     def test_check_globals_dependency_all_required(self):
         """Test that check_globals succeeds when all dependencies are met."""
         reset_bible_globals()
         bible_globals.set_bible_data_root()
+        bible_globals.set_bible_versions_root()
+        bible_globals.set_cross_references_root()
         bible_globals.set_version_selection()
         bible_globals.set_default_version()
         bible_globals.set_in_order_books()
@@ -945,5 +1244,6 @@ class TestCheckGlobals(SimpleTestCase):
         bible_globals.set_chapter_selection()
         bible_globals.set_default_chapter()
         bible_globals.set_all_verses()
+        bible_globals.set_cross_references()
         # Should succeed with all dependencies set
         bible_globals.check_globals()
