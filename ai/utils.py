@@ -9,7 +9,14 @@ import markdown
 import wn
 from django.http import HttpRequest
 
-from fAIth.bible_globals import BIBLE_VERSIONS_ROOT
+from fAIth.bible_globals import (
+    ALL_VERSES,
+    ALL_VERSES_INDEXED,
+    ALL_VERSES_INDEXED_REVERSED,
+    BIBLE_VERSIONS_ROOT,
+    CROSS_REFERENCES,
+    MAX_CROSS_REFERENCES,
+)
 
 # Set up logging
 logger = logging.getLogger(__name__)
@@ -111,6 +118,162 @@ async def ripgrep_bible(query: str, collection_name: str) -> list[dict[str, Any]
     except Exception as e:
         logger.error(f"Error searching Bible: {e}")
         return []
+
+
+async def extract_verses_range(
+    version: str,
+    starting_book: str,
+    starting_chapter: int,
+    starting_verse: int,
+    ending_book: str,
+    ending_chapter: int,
+    ending_verse: int,
+) -> list[dict[str, Any]]:
+    """
+    Extract all verses from a starting verse through an ending verse, inclusive.
+
+    If the ending verse comes before the starting verse, the range wraps past Revelation back to Genesis.
+
+    Parameters:
+        version (str): The Bible version to read from (case-insensitive).
+        starting_book (str): The book of the first verse.
+        starting_chapter (int): The chapter of the first verse.
+        starting_verse (int): The verse number of the first verse.
+        ending_book (str): The book of the last verse.
+        ending_chapter (int): The chapter of the last verse.
+        ending_verse (int): The verse number of the last verse.
+
+    Returns:
+        list[dict[str, Any]]: One dict per verse with keys "version", "book", "chapter", "verse", and "text".
+            Empty if the version is unknown or either endpoint verse does not exist in that version.
+    """
+    # Normalize the version name so it matches the keys in ALL_VERSES_INDEXED.
+    version = version.lower()
+    if version not in ALL_VERSES_INDEXED:
+        logger.warning(f"Unknown Bible version: {version}.")
+        return []
+
+    # Each version has its own verse index, because some versions omit verses.
+    version_index = ALL_VERSES_INDEXED[version]
+
+    # Build the (book, chapter, verse) keys for both endpoints. Chapter and verse are cast to int in case they arrive as strings.
+    starting_key = (starting_book, int(starting_chapter), int(starting_verse))
+    ending_key = (ending_book, int(ending_chapter), int(ending_verse))
+
+    # Both endpoints must exist in this version. Otherwise there is no valid range to return.
+    if starting_key not in version_index or ending_key not in version_index:
+        logger.warning(f"Verse range {starting_key} to {ending_key} includes a verse that does not exist in {version}.")
+        return []
+
+    # Look up each endpoint's position in the verse order for this version.
+    starting_index = version_index[starting_key]
+    ending_index = version_index[ending_key]
+    total_verses = len(version_index)
+
+    # Number of steps from the starting index to the ending index. The modulo wraps past the last verse back to 0.
+    steps = (ending_index - starting_index) % total_verses
+    verses = []
+
+    # Walk forward from the starting index, one verse at a time, through the ending index.
+    for offset in range(steps + 1):
+        # Convert the current position back to (book, chapter, verse). The modulo wraps past Revelation to Genesis.
+        book, chapter, verse = ALL_VERSES_INDEXED_REVERSED[version][(starting_index + offset) % total_verses]
+        verses.append(
+            {
+                "version": version,
+                "book": book,
+                "chapter": chapter,
+                "verse": verse,
+                "text": ALL_VERSES[version][book][chapter][str(verse)],
+            }
+        )
+    return verses
+
+
+async def cross_reference_query(version: str, book: str, chapter: int, verse: int) -> dict[str, Any]:
+    """
+    Search the cross-references for a book, chapter, and verse.
+
+    Parameters:
+        version (str): The Bible version to read verse text from (case-insensitive).
+        book (str): The book of the verse to look up.
+        chapter (int): The chapter of the verse to look up.
+        verse (int): The verse number to look up.
+
+    Returns:
+        dict[str, Any]: Maps each cross-reference's name (e.g. "John 3:16" or "Genesis 1:1 to Genesis 1:3")
+            to its content. A single verse maps to a dict with keys "version", "book", "chapter", "verse", and "text".
+            A range maps to a list of verse dicts from extract_verses_range(). Empty if the version is unknown
+            or the verse has no cross-references.
+    """
+    # Normalize the version name so it matches the keys in ALL_VERSES_INDEXED.
+    version = version.lower()
+    if version not in ALL_VERSES_INDEXED:
+        logger.warning(f"Unknown Bible version: {version}.")
+        return {}
+
+    # CROSS_REFERENCES verse keys are strings, matching the JSON files. Return early if the verse has no entry.
+    if book not in CROSS_REFERENCES or chapter not in CROSS_REFERENCES[book]:
+        return {}
+    if str(verse) not in CROSS_REFERENCES[book][chapter]:
+        return {}
+
+    # Cap the number of cross-references so one verse cannot return an unbounded amount of text.
+    cross_references = CROSS_REFERENCES[book][chapter][str(verse)]
+    if len(cross_references) > MAX_CROSS_REFERENCES:
+        cross_references = cross_references[:MAX_CROSS_REFERENCES]
+
+    # Used below to check whether each cross-referenced verse exists in this version.
+    version_index = ALL_VERSES_INDEXED[version]
+    cross_references_dict = {}
+    for cross_reference in cross_references:
+        # Each entry's to_verses is either one verse or a two-verse range. Skip entries with no target.
+        to_verses = cross_reference["to_verses"]
+        if not to_verses:
+            continue
+
+        if len(to_verses) == 1:
+            # A single verse. Skip it if this version does not have it.
+            verse = to_verses[0]
+            verse_key = (verse["book"], verse["chapter"], verse["verse"])
+            if verse_key not in version_index:
+                logger.warning(f"Verse {verse_key} does not exist in {version}.")
+                continue
+
+            verse_name = f"{verse['book']} {verse['chapter']}:{verse['verse']}"
+            cross_references_dict[verse_name] = {
+                "version": version,
+                "book": verse["book"],
+                "chapter": verse["chapter"],
+                "verse": verse["verse"],
+                "text": ALL_VERSES[version][verse["book"]][verse["chapter"]][str(verse["verse"])],
+            }
+        else:
+            # A range of two verses. Unpack the start and end. Skip it if either end is missing from this version.
+            first, last = to_verses
+            first_key = (first["book"], first["chapter"], first["verse"])
+            last_key = (last["book"], last["chapter"], last["verse"])
+            if first_key not in version_index:
+                logger.warning(f"Verse {first_key} does not exist in {version}.")
+                continue
+            if last_key not in version_index:
+                logger.warning(f"Verse {last_key} does not exist in {version}.")
+                continue
+
+            first_name = f"{first['book']} {first['chapter']}:{first['verse']}"
+            last_name = f"{last['book']} {last['chapter']}:{last['verse']}"
+            # Expand the range into its verses. extract_verses_range() handles wrapping past Revelation.
+            cross_references_dict[f"{first_name} to {last_name}"] = await extract_verses_range(
+                version,
+                first["book"],
+                first["chapter"],
+                first["verse"],
+                last["book"],
+                last["chapter"],
+                last["verse"],
+            )
+
+    return cross_references_dict
 
 
 async def definition_query(word: str, request: HttpRequest) -> str:

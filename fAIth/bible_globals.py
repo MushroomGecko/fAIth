@@ -59,17 +59,36 @@ VERSION_SELECTION = []
 # All 66 Bible books in canonical order (OT: 39, NT: 27). Set by set_in_order_books().
 # Format: list of str (e.g., ["Genesis", "Exodus", ..., "Revelation"])
 IN_ORDER_BOOKS = []
+# Maps each book name to its position in IN_ORDER_BOOKS (0-based). Set by set_in_order_books().
+# Format: dict[str, int] (e.g., {"Genesis": 0, "Exodus": 1, "Revelation": 65})
 IN_ORDER_BOOKS_INDEXED = {}
+# Reverse of IN_ORDER_BOOKS_INDEXED: maps each position back to its book name. Built in the same loop as the forward dict.
+# Format: dict[int, str] (e.g., {0: "Genesis", 1: "Exodus", 65: "Revelation"})
+IN_ORDER_BOOKS_INDEXED_REVERSED = {}
 
 # Maps book names to their chapter counts by scanning DEFAULT_VERSION directory. Set by set_chapter_selection().
 # Format: dict[str, int] (e.g., {"Genesis": 50, "Exodus": 40, "Matthew": 28})
 CHAPTER_SELECTION = {}
+# Maps each (book, chapter) to that chapter's position in reading order across the whole Bible (0-based).
+# Set by set_chapter_selection(), alongside CHAPTER_SELECTION.
+# Format: dict[tuple[str, int], int] (e.g., {("Genesis", 1): 0, ("Genesis", 50): 49, ("Exodus", 1): 50})
+CHAPTER_SELECTION_INDEXED = {}
+# Reverse of CHAPTER_SELECTION_INDEXED: maps each chapter position back to its (book, chapter). Built in the same loop as the forward dict.
+# Format: dict[int, tuple[str, int]] (e.g., {0: ("Genesis", 1), 49: ("Genesis", 50), 50: ("Exodus", 1)})
+CHAPTER_SELECTION_INDEXED_REVERSED = {}
 
 # Nested structure of all Bible verses by version, book, chapter, and verse number. Set by set_all_verses().
 # Format: dict[version][book][chapter][verse_num] = verse_text
 # Verse formatting: numeric keys become "{verse_num}) {text}", non-numeric keys (headers) become '<span class="header">{text}</span>'
 # Example: ALL_VERSES["bsb"]["Genesis"][1]["1"] = "1) In the beginning God created the heavens and the earth."
 ALL_VERSES = {}
+# Maps each version's (book, chapter, verse_num) to that verse's position in reading order for that version.
+# Indexes start at 0 for each version, since versions can omit different verses. Set by set_all_verses().
+# Format: dict[version][(book, chapter, verse_num)] = index (e.g., ALL_VERSES_INDEXED["bsb"][("Genesis", 1, 1)] = 0)
+ALL_VERSES_INDEXED = {}
+# Reverse of ALL_VERSES_INDEXED: maps each version's position back to its (book, chapter, verse_num). Built in the same loop as the forward dict.
+# Format: dict[version][index] = (book, chapter, verse_num) (e.g., ALL_VERSES_INDEXED_REVERSED["bsb"][0] = ("Genesis", 1, 1))
+ALL_VERSES_INDEXED_REVERSED = {}
 
 # Cross-references by book, chapter, and verse number (shared by all versions). Set by set_cross_references().
 # Format: dict[book][chapter][verse_num] = list of cross-references
@@ -236,7 +255,7 @@ def set_in_order_books():
     Raises:
         None: This function always succeeds.
     """
-    global IN_ORDER_BOOKS, IN_ORDER_BOOKS_INDEXED
+    global IN_ORDER_BOOKS, IN_ORDER_BOOKS_INDEXED, IN_ORDER_BOOKS_INDEXED_REVERSED
     logger.info("Setting Bible books in order.")
     IN_ORDER_BOOKS = [
         "Genesis",
@@ -306,7 +325,11 @@ def set_in_order_books():
         "Jude",
         "Revelation",
     ]
-    IN_ORDER_BOOKS_INDEXED = {book: index for index, book in enumerate(IN_ORDER_BOOKS)}
+    IN_ORDER_BOOKS_INDEXED = {}
+    IN_ORDER_BOOKS_INDEXED_REVERSED = {}
+    for index, book in enumerate(IN_ORDER_BOOKS):
+        IN_ORDER_BOOKS_INDEXED[book] = index
+        IN_ORDER_BOOKS_INDEXED_REVERSED[index] = book
     logger.info("Bible books successfully set in order.")
 
 
@@ -358,7 +381,7 @@ def set_chapter_selection():
     Raises:
         ValueError: If dependencies are not met or files are missing.
     """
-    global CHAPTER_SELECTION
+    global CHAPTER_SELECTION, CHAPTER_SELECTION_INDEXED, CHAPTER_SELECTION_INDEXED_REVERSED
     logger.info("Setting number of chapters in each book.")
     try:
         # Verify all dependencies are initialized
@@ -392,6 +415,16 @@ def set_chapter_selection():
             else:
                 logger.error(f"Book directory not found at {book_path}. 'CHAPTER_SELECTION' cannot be set.")
                 raise ValueError(f"Book directory not found at {book_path}. 'CHAPTER_SELECTION' cannot be set.")
+
+        # Index every chapter in reading order: (book, chapter) -> index, counting from 0 across all books.
+        CHAPTER_SELECTION_INDEXED = {}
+        CHAPTER_SELECTION_INDEXED_REVERSED = {}
+        index = 0
+        for book in IN_ORDER_BOOKS:
+            for chapter in range(1, CHAPTER_SELECTION[book] + 1):
+                CHAPTER_SELECTION_INDEXED[(book, chapter)] = index
+                CHAPTER_SELECTION_INDEXED_REVERSED[index] = (book, chapter)
+                index += 1
     except ValueError:
         raise
     except Exception as e:
@@ -455,13 +488,16 @@ def set_all_verses():
     For each chapter file, numeric keys are formatted as verse numbers ("1) text"),
     while non-numeric keys (headers) are wrapped in HTML span tags.
 
+    Also builds ALL_VERSES_INDEXED[version][(book, chapter, verse_num)] = index, where index is the verse's
+    position in reading order for that version.
+
     Dependencies:
         BIBLE_DATA_ROOT, VERSION_SELECTION, IN_ORDER_BOOKS, and CHAPTER_SELECTION must be set first.
 
     Raises:
         ValueError: If dependencies are not met or files are missing.
     """
-    global ALL_VERSES
+    global ALL_VERSES, ALL_VERSES_INDEXED, ALL_VERSES_INDEXED_REVERSED
     logger.info("Setting verses for each version, book, and chapter.")
     try:
         # Verify all dependencies are initialized
@@ -506,6 +542,18 @@ def set_all_verses():
                         raise ValueError(
                             f"File not found at {file_path}. 'ALL_VERSES' cannot be set for {book} {chapter} in the {version} version."
                         )
+
+            # Index every verse this version has in reading order: (book, chapter, verse_num) -> index.
+            # Indexes start at 0 for each version, since versions can omit different verses.
+            ALL_VERSES_INDEXED[version] = {}
+            ALL_VERSES_INDEXED_REVERSED[version] = {}
+            index = 0
+            for book in IN_ORDER_BOOKS:
+                for chapter in range(1, CHAPTER_SELECTION[book] + 1):
+                    for verse_num in sorted(int(key) for key in ALL_VERSES[version][book][chapter] if key.isdigit()):
+                        ALL_VERSES_INDEXED[version][(book, chapter, verse_num)] = index
+                        ALL_VERSES_INDEXED_REVERSED[version][index] = (book, chapter, verse_num)
+                        index += 1
     except ValueError:
         raise
     except Exception as e:
