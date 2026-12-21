@@ -1,0 +1,6526 @@
+{
+    "1": [
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 28
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Micah",
+                    "chapter": 2,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 2,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 22,
+                    "verse_number": 66
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 23,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 3
+                },
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Proverbs",
+                    "chapter": 4,
+                    "verse_number": 16
+                },
+                {
+                    "book": "Proverbs",
+                    "chapter": 4,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 5,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 19,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 1
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Judges",
+                    "chapter": 16,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 4,
+                    "verse_number": 24
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 4,
+                    "verse_number": 28
+                }
+            ],
+            "votes": "0"
+        }
+    ],
+    "2": [
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 20,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 3,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Timothy",
+                    "chapter": 6,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 13,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 21,
+                    "verse_number": 33
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 22,
+                    "verse_number": 25
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 22,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 24,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 4,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 9,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 20,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 12,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 18,
+                    "verse_number": 32
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 18,
+                    "verse_number": 33
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 3,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Timothy",
+                    "chapter": 2,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 28,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 22,
+                    "verse_number": 29
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 13,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "3": [
+        {
+            "to_verses": [
+                {
+                    "book": "2 Corinthians",
+                    "chapter": 7,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 20,
+                    "verse_number": 15
+                },
+                {
+                    "book": "Job",
+                    "chapter": 20,
+                    "verse_number": 29
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 22,
+                    "verse_number": 47
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 22,
+                    "verse_number": 48
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 14
+                },
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 20,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 14,
+                    "verse_number": 10
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 14,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 13,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 14,
+                    "verse_number": 43
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 14,
+                    "verse_number": 46
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 22,
+                    "verse_number": 2
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 22,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 13,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 47
+                },
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 50
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "4": [
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 15,
+                    "verse_number": 30
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 15,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Jonah",
+                    "chapter": 1,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Jeremiah",
+                    "chapter": 26,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Romans",
+                    "chapter": 3,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 18,
+                    "verse_number": 15
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 18,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 23
+                },
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 25
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 47
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 7,
+                    "verse_number": 26
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 13,
+                    "verse_number": 28
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Exodus",
+                    "chapter": 9,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 16,
+                    "verse_number": 25
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 16,
+                    "verse_number": 26
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 28,
+                    "verse_number": 16
+                },
+                {
+                    "book": "1 Samuel",
+                    "chapter": 28,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Peter",
+                    "chapter": 1,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 54
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 42,
+                    "verse_number": 21
+                },
+                {
+                    "book": "Genesis",
+                    "chapter": 42,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Exodus",
+                    "chapter": 12,
+                    "verse_number": 31
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 41
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 16,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Titus",
+                    "chapter": 1,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Kings",
+                    "chapter": 21,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 John",
+                    "chapter": 3,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Exodus",
+                    "chapter": 10,
+                    "verse_number": 16
+                },
+                {
+                    "book": "Exodus",
+                    "chapter": 10,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Timothy",
+                    "chapter": 4,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Kings",
+                    "chapter": 24,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Revelation",
+                    "chapter": 11,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 13,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "5": [
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 1,
+                    "verse_number": 18
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 1,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Samuel",
+                    "chapter": 17,
+                    "verse_number": 23
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 7,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 2,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Kings",
+                    "chapter": 16,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 1,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 55,
+                    "verse_number": 23
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 31,
+                    "verse_number": 4
+                },
+                {
+                    "book": "1 Samuel",
+                    "chapter": 31,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 1,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Judges",
+                    "chapter": 9,
+                    "verse_number": 54
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "6": [
+        {
+            "to_verses": [
+                {
+                    "book": "Deuteronomy",
+                    "chapter": 23,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 6,
+                    "verse_number": 7
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 6,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 61,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 23,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 28
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "8": [
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 1,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 28,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Chronicles",
+                    "chapter": 5,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Judges",
+                    "chapter": 1,
+                    "verse_number": 26
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Deuteronomy",
+                    "chapter": 34,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Joshua",
+                    "chapter": 4,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "9": [
+        {
+            "to_verses": [
+                {
+                    "book": "Zechariah",
+                    "chapter": 11,
+                    "verse_number": 12
+                },
+                {
+                    "book": "Zechariah",
+                    "chapter": 11,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "43"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Leviticus",
+                    "chapter": 27,
+                    "verse_number": 2
+                },
+                {
+                    "book": "Leviticus",
+                    "chapter": 27,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 1,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "-1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Exodus",
+                    "chapter": 21,
+                    "verse_number": 32
+                }
+            ],
+            "votes": "-1"
+        }
+    ],
+    "10": [
+        {
+            "to_verses": [
+                {
+                    "book": "Zechariah",
+                    "chapter": 11,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "8"
+        }
+    ],
+    "11": [
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 2
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 2
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 25
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 29
+                },
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 38
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 14,
+                    "verse_number": 62
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 64
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 2,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Timothy",
+                    "chapter": 6,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 10,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 10,
+                    "verse_number": 25
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "12": [
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 63
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 9
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Peter",
+                    "chapter": 2,
+                    "verse_number": 23
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 3
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 8,
+                    "verse_number": 32
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 38,
+                    "verse_number": 13
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 38,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "13": [
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 62
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 22,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 35
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "14": [
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 8,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Corinthians",
+                    "chapter": 4,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 71,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Zechariah",
+                    "chapter": 3,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "15": [
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 38
+                },
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 40
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 6
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 25,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 24,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "16": [
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 18
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Romans",
+                    "chapter": 1,
+                    "verse_number": 32
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 3,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 40
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 25
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "17": [
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Kings",
+                    "chapter": 18,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Joshua",
+                    "chapter": 24,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 9
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 21
+                },
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 1,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "18": [
+        {
+            "to_verses": [
+                {
+                    "book": "Proverbs",
+                    "chapter": 27,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "9"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 5,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 7,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 37,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 13,
+                    "verse_number": 45
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "James",
+                    "chapter": 4,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 26,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Ecclesiastes",
+                    "chapter": 4,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 106,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 18,
+                    "verse_number": 7
+                },
+                {
+                    "book": "1 Samuel",
+                    "chapter": 18,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "19": [
+        {
+            "to_verses": [
+                {
+                    "book": "Zechariah",
+                    "chapter": 9,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 33,
+                    "verse_number": 14
+                },
+                {
+                    "book": "Job",
+                    "chapter": 33,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Peter",
+                    "chapter": 2,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 20,
+                    "verse_number": 3
+                },
+                {
+                    "book": "Genesis",
+                    "chapter": 20,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Proverbs",
+                    "chapter": 29,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 31,
+                    "verse_number": 29
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Numbers",
+                    "chapter": 12,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 47
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 1,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 31,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 41
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 2,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 2,
+                    "verse_number": 12
+                },
+                {
+                    "book": "Matthew",
+                    "chapter": 2,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 2,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 John",
+                    "chapter": 2,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "20": [
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 3,
+                    "verse_number": 14
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 3,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 15
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 40
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 18
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 14,
+                    "verse_number": 18
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 14,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 19,
+                    "verse_number": 23
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 19,
+                    "verse_number": 29
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "22": [
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 14
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 2
+                },
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 12
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 13,
+                    "verse_number": 38
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 49,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 14,
+                    "verse_number": 55
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 1,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 20
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Zechariah",
+                    "chapter": 11,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 8
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 31,
+                    "verse_number": 31
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "23": [
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 7,
+                    "verse_number": 57
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 37,
+                    "verse_number": 18
+                },
+                {
+                    "book": "Genesis",
+                    "chapter": 37,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 23,
+                    "verse_number": 12
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 23,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 17,
+                    "verse_number": 5
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 17,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 23,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 22,
+                    "verse_number": 22
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 22,
+                    "verse_number": 23
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 19,
+                    "verse_number": 3
+                },
+                {
+                    "book": "1 Samuel",
+                    "chapter": 19,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 20,
+                    "verse_number": 31
+                },
+                {
+                    "book": "1 Samuel",
+                    "chapter": 20,
+                    "verse_number": 33
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 21,
+                    "verse_number": 38
+                },
+                {
+                    "book": "Matthew",
+                    "chapter": 21,
+                    "verse_number": 39
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 21,
+                    "verse_number": 28
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 21,
+                    "verse_number": 31
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 22,
+                    "verse_number": 14
+                },
+                {
+                    "book": "1 Samuel",
+                    "chapter": 22,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "24": [
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Corinthians",
+                    "chapter": 5,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 26,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Peter",
+                    "chapter": 3,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 9,
+                    "verse_number": 30
+                },
+                {
+                    "book": "Job",
+                    "chapter": 9,
+                    "verse_number": 31
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Deuteronomy",
+                    "chapter": 21,
+                    "verse_number": 6
+                },
+                {
+                    "book": "Deuteronomy",
+                    "chapter": 21,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Jeremiah",
+                    "chapter": 2,
+                    "verse_number": 35
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 54
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 3,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Jeremiah",
+                    "chapter": 2,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "25": [
+        {
+            "to_verses": [
+                {
+                    "book": "Joshua",
+                    "chapter": 2,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "10"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 5,
+                    "verse_number": 28
+                }
+            ],
+            "votes": "9"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 7,
+                    "verse_number": 52
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Deuteronomy",
+                    "chapter": 19,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Thessalonians",
+                    "chapter": 2,
+                    "verse_number": 15
+                },
+                {
+                    "book": "1 Thessalonians",
+                    "chapter": 2,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Numbers",
+                    "chapter": 35,
+                    "verse_number": 33
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 23,
+                    "verse_number": 30
+                },
+                {
+                    "book": "Matthew",
+                    "chapter": 23,
+                    "verse_number": 37
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 10,
+                    "verse_number": 28
+                },
+                {
+                    "book": "Hebrews",
+                    "chapter": 10,
+                    "verse_number": 30
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Kings",
+                    "chapter": 2,
+                    "verse_number": 32
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 109,
+                    "verse_number": 12
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 109,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Samuel",
+                    "chapter": 1,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Ezekiel",
+                    "chapter": 24,
+                    "verse_number": 7
+                },
+                {
+                    "book": "Ezekiel",
+                    "chapter": 24,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Ezekiel",
+                    "chapter": 18,
+                    "verse_number": 14
+                },
+                {
+                    "book": "Ezekiel",
+                    "chapter": 18,
+                    "verse_number": 32
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Samuel",
+                    "chapter": 3,
+                    "verse_number": 28
+                },
+                {
+                    "book": "2 Samuel",
+                    "chapter": 3,
+                    "verse_number": 29
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Kings",
+                    "chapter": 24,
+                    "verse_number": 3
+                },
+                {
+                    "book": "2 Kings",
+                    "chapter": 24,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Exodus",
+                    "chapter": 20,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Deuteronomy",
+                    "chapter": 19,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Ezekiel",
+                    "chapter": 22,
+                    "verse_number": 2
+                },
+                {
+                    "book": "Ezekiel",
+                    "chapter": 22,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 21,
+                    "verse_number": 44
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "26": [
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "9"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 50,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Peter",
+                    "chapter": 2,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 10,
+                    "verse_number": 34
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 24
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 25
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 20,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 18,
+                    "verse_number": 32
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 18,
+                    "verse_number": 33
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "27": [
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 33
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 28
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 10,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 23,
+                    "verse_number": 35
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 16
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 8
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 18,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 27,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "28": [
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 2
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "6"
+        }
+    ],
+    "29": [
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 20,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 2
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 69,
+                    "verse_number": 19
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 69,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Jeremiah",
+                    "chapter": 20,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 12,
+                    "verse_number": 2
+                },
+                {
+                    "book": "Hebrews",
+                    "chapter": 12,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 49,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 36
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 37
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 37
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 49
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 35,
+                    "verse_number": 15
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 35,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 69,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "30": [
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 50,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 67
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 18,
+                    "verse_number": 32
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 18,
+                    "verse_number": 33
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 52,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 30,
+                    "verse_number": 8
+                },
+                {
+                    "book": "Job",
+                    "chapter": 30,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Micah",
+                    "chapter": 5,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 49,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "31": [
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Kings",
+                    "chapter": 21,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 7,
+                    "verse_number": 58
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 13,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Kings",
+                    "chapter": 21,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 21,
+                    "verse_number": 39
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 20,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Numbers",
+                    "chapter": 15,
+                    "verse_number": 35
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "32": [
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "10"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 16,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 26
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 2,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 6,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 13,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 11,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Leviticus",
+                    "chapter": 4,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Kings",
+                    "chapter": 21,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 13,
+                    "verse_number": 11
+                },
+                {
+                    "book": "Hebrews",
+                    "chapter": 13,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Kings",
+                    "chapter": 21,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Numbers",
+                    "chapter": 15,
+                    "verse_number": 35
+                },
+                {
+                    "book": "Numbers",
+                    "chapter": 15,
+                    "verse_number": 36
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Leviticus",
+                    "chapter": 4,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Leviticus",
+                    "chapter": 4,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 7,
+                    "verse_number": 58
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "33": [
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 22
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 32
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 17
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 34
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 44
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 23
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 27
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 38
+                }
+            ],
+            "votes": "0"
+        }
+    ],
+    "34": [
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 69,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "13"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 23
+                }
+            ],
+            "votes": "10"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 48
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 28
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 30
+                }
+            ],
+            "votes": "6"
+        }
+    ],
+    "35": [
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "27"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 24
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 32
+                }
+            ],
+            "votes": "9"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 23
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 4,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 34
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 20,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 20,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 20,
+                    "verse_number": 25
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "36": [
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 54
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 44
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 39
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "37": [
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 19
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 26
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 38
+                }
+            ],
+            "votes": "5"
+        }
+    ],
+    "38": [
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 39
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 43
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 31
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 35
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 44
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 22,
+                    "verse_number": 37
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 32
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 33
+                }
+            ],
+            "votes": "5"
+        }
+    ],
+    "39": [
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 109,
+                    "verse_number": 25
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Lamentations",
+                    "chapter": 1,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 29
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 30
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 109,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 16,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 35,
+                    "verse_number": 15
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 35,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 69,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Peter",
+                    "chapter": 2,
+                    "verse_number": 22
+                },
+                {
+                    "book": "1 Peter",
+                    "chapter": 2,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 6
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Lamentations",
+                    "chapter": 2,
+                    "verse_number": 15
+                },
+                {
+                    "book": "Lamentations",
+                    "chapter": 2,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 35
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 39
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 69,
+                    "verse_number": 7
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 69,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 31,
+                    "verse_number": 11
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 31,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "40": [
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 61
+                }
+            ],
+            "votes": "9"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 4,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 4,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 2,
+                    "verse_number": 19
+                },
+                {
+                    "book": "John",
+                    "chapter": 2,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Revelation",
+                    "chapter": 11,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 16,
+                    "verse_number": 31
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 63
+                },
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 64
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 14,
+                    "verse_number": 29
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 14,
+                    "verse_number": 30
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 37,
+                    "verse_number": 19
+                },
+                {
+                    "book": "Genesis",
+                    "chapter": 37,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 16,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 42
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 54
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "41": [
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 35,
+                    "verse_number": 26
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 18,
+                    "verse_number": 32
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 31
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 32
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 35
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Zechariah",
+                    "chapter": 11,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 49,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 13,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 12
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 28,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 22,
+                    "verse_number": 52
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "42": [
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 1,
+                    "verse_number": 49
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 37
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 2,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 4,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 9,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 19,
+                    "verse_number": 38
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 12,
+                    "verse_number": 47
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 12,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "43": [
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "15"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 10,
+                    "verse_number": 36
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 3,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 36,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 14,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 5,
+                    "verse_number": 17
+                },
+                {
+                    "book": "John",
+                    "chapter": 5,
+                    "verse_number": 25
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 10,
+                    "verse_number": 30
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 37,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 71,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 36,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 3,
+                    "verse_number": 16
+                },
+                {
+                    "book": "John",
+                    "chapter": 3,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 40
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 42,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "44": [
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 32
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 39
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 43
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 38
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 35,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Job",
+                    "chapter": 30,
+                    "verse_number": 7
+                },
+                {
+                    "book": "Job",
+                    "chapter": 30,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "45": [
+        {
+            "to_verses": [
+                {
+                    "book": "Amos",
+                    "chapter": 8,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "15"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 33
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 34
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 50,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 44
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 45
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Revelation",
+                    "chapter": 9,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 25
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Revelation",
+                    "chapter": 8,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "46": [
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "83"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 5,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "53"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "44"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 34
+                }
+            ],
+            "votes": "41"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 28
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 30
+                }
+            ],
+            "votes": "25"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 71,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "25"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 46
+                }
+            ],
+            "votes": "22"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Lamentations",
+                    "chapter": 1,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "20"
+        }
+    ],
+    "47": [
+        {
+            "to_verses": [
+                {
+                    "book": "Malachi",
+                    "chapter": 4,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 35
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 36
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 11,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "48": [
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 69,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 34
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 29
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 30
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 36
+                }
+            ],
+            "votes": "4"
+        }
+    ],
+    "50": [
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 30
+                }
+            ],
+            "votes": "9"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 9
+                },
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 14
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 22,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 46
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 20,
+                    "verse_number": 28
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 9,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 37
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 10,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 10,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 2,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Daniel",
+                    "chapter": 9,
+                    "verse_number": 26
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "51": [
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 10,
+                    "verse_number": 19
+                },
+                {
+                    "book": "Hebrews",
+                    "chapter": 10,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "21"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 38
+                }
+            ],
+            "votes": "17"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 6,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "12"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 45
+                }
+            ],
+            "votes": "11"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Revelation",
+                    "chapter": 11,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Exodus",
+                    "chapter": 26,
+                    "verse_number": 31
+                },
+                {
+                    "book": "Exodus",
+                    "chapter": 26,
+                    "verse_number": 37
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 54
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 25,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 28,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Ephesians",
+                    "chapter": 2,
+                    "verse_number": 13
+                },
+                {
+                    "book": "Ephesians",
+                    "chapter": 2,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Revelation",
+                    "chapter": 11,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Habakkuk",
+                    "chapter": 3,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 9,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hebrews",
+                    "chapter": 12,
+                    "verse_number": 25
+                },
+                {
+                    "book": "Hebrews",
+                    "chapter": 12,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Chronicles",
+                    "chapter": 3,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Leviticus",
+                    "chapter": 21,
+                    "verse_number": 23
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Leviticus",
+                    "chapter": 16,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Leviticus",
+                    "chapter": 16,
+                    "verse_number": 12
+                },
+                {
+                    "book": "Leviticus",
+                    "chapter": 16,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 18,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Micah",
+                    "chapter": 1,
+                    "verse_number": 3
+                },
+                {
+                    "book": "Micah",
+                    "chapter": 1,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Habakkuk",
+                    "chapter": 3,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 18,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Exodus",
+                    "chapter": 40,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Nahum",
+                    "chapter": 1,
+                    "verse_number": 3
+                },
+                {
+                    "book": "Nahum",
+                    "chapter": 1,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "52": [
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 26,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "24"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Thessalonians",
+                    "chapter": 4,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "22"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 5,
+                    "verse_number": 25
+                },
+                {
+                    "book": "John",
+                    "chapter": 5,
+                    "verse_number": 29
+                }
+            ],
+            "votes": "20"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Corinthians",
+                    "chapter": 15,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "20"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Daniel",
+                    "chapter": 12,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "19"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 25,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "15"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Thessalonians",
+                    "chapter": 5,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "13"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Hosea",
+                    "chapter": 13,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "11"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Corinthians",
+                    "chapter": 15,
+                    "verse_number": 51
+                }
+            ],
+            "votes": "10"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Corinthians",
+                    "chapter": 11,
+                    "verse_number": 30
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 7,
+                    "verse_number": 60
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "53": [
+        {
+            "to_verses": [
+                {
+                    "book": "Revelation",
+                    "chapter": 21,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "0"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Revelation",
+                    "chapter": 11,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "-1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Daniel",
+                    "chapter": 9,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "-1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 48,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "-1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Revelation",
+                    "chapter": 22,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "-2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 4,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "-2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Nehemiah",
+                    "chapter": 11,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "-4"
+        }
+    ],
+    "54": [
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 36
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 39
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 43
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 47
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 49
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Romans",
+                    "chapter": 1,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 27,
+                    "verse_number": 43
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Revelation",
+                    "chapter": 11,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 23,
+                    "verse_number": 23
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 27,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 8,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 4,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 21,
+                    "verse_number": 32
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 23,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Kings",
+                    "chapter": 1,
+                    "verse_number": 13
+                },
+                {
+                    "book": "2 Kings",
+                    "chapter": 1,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 10,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 40
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 63
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 16,
+                    "verse_number": 29
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 16,
+                    "verse_number": 30
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 2,
+                    "verse_number": 37
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 22,
+                    "verse_number": 70
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "55": [
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 8,
+                    "verse_number": 2
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 8,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 25
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 48
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 49
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 27
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 28
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "56": [
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 25
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 16,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 28,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 47
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 16,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 20,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 13,
+                    "verse_number": 55
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 61
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 20,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 24,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 20,
+                    "verse_number": 20
+                },
+                {
+                    "book": "Matthew",
+                    "chapter": 20,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 40
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 41
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "57": [
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 38
+                },
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 42
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 42
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 47
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 50
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 56
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 1,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "-2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 7,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "-4"
+        }
+    ],
+    "58": [
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 52
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 53
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 44
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 46
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "60": [
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 53,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 28,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 66
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 16,
+                    "verse_number": 3
+                },
+                {
+                    "book": "Mark",
+                    "chapter": 16,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 24,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 20,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "61": [
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 56
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 28,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "62": [
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 15,
+                    "verse_number": 42
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 42
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 4,
+                    "verse_number": 27
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 4,
+                    "verse_number": 28
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 54
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 56
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 2,
+                    "verse_number": 1
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 2,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 1
+                },
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 19,
+                    "verse_number": 31
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "63": [
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 9,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 16,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 8,
+                    "verse_number": 31
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 18,
+                    "verse_number": 33
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 2,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Mark",
+                    "chapter": 10,
+                    "verse_number": 34
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 17,
+                    "verse_number": 23
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 26,
+                    "verse_number": 61
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 24,
+                    "verse_number": 6
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 24,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 23,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Corinthians",
+                    "chapter": 6,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 7,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 20,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "John",
+                    "chapter": 7,
+                    "verse_number": 47
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "64": [
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 28,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 12,
+                    "verse_number": 45
+                }
+            ],
+            "votes": "-4"
+        }
+    ],
+    "65": [
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 66
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 28,
+                    "verse_number": 11
+                },
+                {
+                    "book": "Matthew",
+                    "chapter": 28,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Proverbs",
+                    "chapter": 21,
+                    "verse_number": 30
+                }
+            ],
+            "votes": "1"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 76,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "66": [
+        {
+            "to_verses": [
+                {
+                    "book": "Daniel",
+                    "chapter": 6,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "9"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Timothy",
+                    "chapter": 2,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 27,
+                    "verse_number": 60
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 28,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 28,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "1"
+        }
+    ]
+}

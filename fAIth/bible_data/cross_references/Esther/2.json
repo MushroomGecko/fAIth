@@ -1,0 +1,1571 @@
+{
+    "1": [
+        {
+            "to_verses": [
+                {
+                    "book": "Daniel",
+                    "chapter": 6,
+                    "verse_number": 14
+                },
+                {
+                    "book": "Daniel",
+                    "chapter": 6,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 7,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 12
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "4"
+        }
+    ],
+    "2": [
+        {
+            "to_verses": [
+                {
+                    "book": "1 Kings",
+                    "chapter": 1,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 12,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 6,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "3": [
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 1
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 12
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 8
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 3,
+                    "verse_number": 18
+                },
+                {
+                    "book": "Isaiah",
+                    "chapter": 3,
+                    "verse_number": 23
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "4": [
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 14,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "9"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 20,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 3,
+                    "verse_number": 9
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 3,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 22,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Samuel",
+                    "chapter": 17,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Samuel",
+                    "chapter": 13,
+                    "verse_number": 4
+                },
+                {
+                    "book": "2 Samuel",
+                    "chapter": 13,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Samuel",
+                    "chapter": 16,
+                    "verse_number": 21
+                },
+                {
+                    "book": "2 Samuel",
+                    "chapter": 16,
+                    "verse_number": 23
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "5": [
+        {
+            "to_verses": [
+                {
+                    "book": "2 Samuel",
+                    "chapter": 16,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 3,
+                    "verse_number": 2
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 3,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 10,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 9,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 5,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "4"
+        }
+    ],
+    "6": [
+        {
+            "to_verses": [
+                {
+                    "book": "2 Kings",
+                    "chapter": 24,
+                    "verse_number": 14
+                },
+                {
+                    "book": "2 Kings",
+                    "chapter": 24,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Jeremiah",
+                    "chapter": 24,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Chronicles",
+                    "chapter": 36,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Kings",
+                    "chapter": 24,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Jeremiah",
+                    "chapter": 22,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Chronicles",
+                    "chapter": 36,
+                    "verse_number": 9
+                },
+                {
+                    "book": "2 Chronicles",
+                    "chapter": 36,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Jeremiah",
+                    "chapter": 22,
+                    "verse_number": 28
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "7": [
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Corinthians",
+                    "chapter": 6,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Ephesians",
+                    "chapter": 6,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Jeremiah",
+                    "chapter": 32,
+                    "verse_number": 7
+                },
+                {
+                    "book": "Jeremiah",
+                    "chapter": 32,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 John",
+                    "chapter": 3,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 48,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Daniel",
+                    "chapter": 1,
+                    "verse_number": 6
+                },
+                {
+                    "book": "Daniel",
+                    "chapter": 1,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "8": [
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 15
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "9": [
+        {
+            "to_verses": [
+                {
+                    "book": "Proverbs",
+                    "chapter": 16,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "10"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 39,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "10"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 12
+                }
+            ],
+            "votes": "9"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "9"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Daniel",
+                    "chapter": 1,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Ezra",
+                    "chapter": 7,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 106,
+                    "verse_number": 46
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 7,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Kings",
+                    "chapter": 8,
+                    "verse_number": 50
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Nehemiah",
+                    "chapter": 2,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "1"
+        }
+    ],
+    "10": [
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "9"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 10,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 3,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Ephesians",
+                    "chapter": 6,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 4,
+                    "verse_number": 13
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 4,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 7,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "4"
+        }
+    ],
+    "11": [
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 37,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 17,
+                    "verse_number": 18
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 15,
+                    "verse_number": 36
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 13
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "12": [
+        {
+            "to_verses": [
+                {
+                    "book": "1 Thessalonians",
+                    "chapter": 4,
+                    "verse_number": 4
+                },
+                {
+                    "book": "1 Thessalonians",
+                    "chapter": 4,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Proverbs",
+                    "chapter": 7,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 57,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Song of Solomon",
+                    "chapter": 3,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 7,
+                    "verse_number": 37
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 7,
+                    "verse_number": 38
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "14": [
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 4,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 34,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Deuteronomy",
+                    "chapter": 21,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 45,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 62,
+                    "verse_number": 4
+                },
+                {
+                    "book": "Isaiah",
+                    "chapter": 62,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "2"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Isaiah",
+                    "chapter": 43,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "2"
+        }
+    ],
+    "15": [
+        {
+            "to_verses": [
+                {
+                    "book": "Song of Solomon",
+                    "chapter": 6,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "8"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "7"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 7,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 9,
+                    "verse_number": 29
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 7
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Song of Solomon",
+                    "chapter": 8,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "16": [
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 8,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Ezra",
+                    "chapter": 7,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "17": [
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 113,
+                    "verse_number": 7
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 113,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "14"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 1,
+                    "verse_number": 48
+                },
+                {
+                    "book": "Luke",
+                    "chapter": 1,
+                    "verse_number": 52
+                }
+            ],
+            "votes": "12"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Ezekiel",
+                    "chapter": 17,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "12"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 2,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "11"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 75,
+                    "verse_number": 6
+                },
+                {
+                    "book": "Psalms",
+                    "chapter": 75,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "11"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "10"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 4,
+                    "verse_number": 14
+                }
+            ],
+            "votes": "8"
+        }
+    ],
+    "18": [
+        {
+            "to_verses": [
+                {
+                    "book": "Luke",
+                    "chapter": 14,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Nehemiah",
+                    "chapter": 8,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Matthew",
+                    "chapter": 22,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 3
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 5
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 29,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Judges",
+                    "chapter": 14,
+                    "verse_number": 10
+                },
+                {
+                    "book": "Judges",
+                    "chapter": 14,
+                    "verse_number": 17
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Samuel",
+                    "chapter": 25,
+                    "verse_number": 8
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Song of Solomon",
+                    "chapter": 3,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 1,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 9,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Revelation",
+                    "chapter": 11,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Revelation",
+                    "chapter": 19,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Song of Solomon",
+                    "chapter": 5,
+                    "verse_number": 1
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "19": [
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 21
+                }
+            ],
+            "votes": "6"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 3
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "5"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 3,
+                    "verse_number": 2
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 3,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 5,
+                    "verse_number": 13
+                }
+            ],
+            "votes": "4"
+        }
+    ],
+    "20": [
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Ephesians",
+                    "chapter": 6,
+                    "verse_number": 1
+                },
+                {
+                    "book": "Ephesians",
+                    "chapter": 6,
+                    "verse_number": 3
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 2,
+                    "verse_number": 7
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "21": [
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 6,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "10"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Kings",
+                    "chapter": 21,
+                    "verse_number": 23
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Kings",
+                    "chapter": 16,
+                    "verse_number": 9
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Kings",
+                    "chapter": 12,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Psalms",
+                    "chapter": 144,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Kings",
+                    "chapter": 9,
+                    "verse_number": 22
+                },
+                {
+                    "book": "2 Kings",
+                    "chapter": 9,
+                    "verse_number": 24
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Samuel",
+                    "chapter": 4,
+                    "verse_number": 5
+                },
+                {
+                    "book": "2 Samuel",
+                    "chapter": 4,
+                    "verse_number": 6
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "2 Samuel",
+                    "chapter": 16,
+                    "verse_number": 11
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "1 Kings",
+                    "chapter": 15,
+                    "verse_number": 25
+                },
+                {
+                    "book": "1 Kings",
+                    "chapter": 15,
+                    "verse_number": 27
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "22": [
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 6,
+                    "verse_number": 1
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 6,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Acts",
+                    "chapter": 23,
+                    "verse_number": 12
+                },
+                {
+                    "book": "Acts",
+                    "chapter": 23,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Romans",
+                    "chapter": 11,
+                    "verse_number": 33
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Philippians",
+                    "chapter": 2,
+                    "verse_number": 4
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Ecclesiastes",
+                    "chapter": 10,
+                    "verse_number": 20
+                }
+            ],
+            "votes": "3"
+        }
+    ],
+    "23": [
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 10,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 40,
+                    "verse_number": 19
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Genesis",
+                    "chapter": 40,
+                    "verse_number": 22
+                }
+            ],
+            "votes": "4"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 5,
+                    "verse_number": 14
+                },
+                {
+                    "book": "Esther",
+                    "chapter": 6,
+                    "verse_number": 2
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Deuteronomy",
+                    "chapter": 21,
+                    "verse_number": 22
+                },
+                {
+                    "book": "Deuteronomy",
+                    "chapter": 21,
+                    "verse_number": 23
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Malachi",
+                    "chapter": 3,
+                    "verse_number": 16
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Esther",
+                    "chapter": 7,
+                    "verse_number": 10
+                }
+            ],
+            "votes": "3"
+        },
+        {
+            "to_verses": [
+                {
+                    "book": "Joshua",
+                    "chapter": 8,
+                    "verse_number": 29
+                }
+            ],
+            "votes": "3"
+        }
+    ]
+}
