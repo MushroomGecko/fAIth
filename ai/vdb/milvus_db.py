@@ -330,7 +330,7 @@ class VectorDatabaseBuilder:
             for book in bible_globals.IN_ORDER_BOOKS:
                 for chapter in range(1, bible_globals.CHAPTER_SELECTION[book] + 1):
                     # Load chapter JSON file
-                    path = bible_globals.BIBLE_DATA_ROOT.joinpath(collection_name, book, f"{chapter}.json")
+                    path = bible_globals.BIBLE_VERSIONS_ROOT.joinpath(collection_name, book, f"{chapter}.json")
                     if not path.exists():
                         logger.error(f"Bible data file not found: {path}")
                         continue

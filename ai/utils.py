@@ -9,7 +9,7 @@ import markdown
 import wn
 from django.http import HttpRequest
 
-from fAIth.bible_globals import BIBLE_DATA_ROOT
+from fAIth.bible_globals import BIBLE_VERSIONS_ROOT
 
 # Set up logging
 logger = logging.getLogger(__name__)
@@ -51,7 +51,7 @@ async def ripgrep_bible(query: str, collection_name: str) -> list[dict[str, Any]
     """
     try:
         # Restrict the search to the selected Bible translation directory.
-        search_path = BIBLE_DATA_ROOT / collection_name
+        search_path = BIBLE_VERSIONS_ROOT / collection_name
 
         # Run ripgrep asynchronously so the search does not block the event loop.
         process = await asyncio.create_subprocess_exec(

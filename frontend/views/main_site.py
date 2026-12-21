@@ -7,7 +7,7 @@ from backend.models.drawing import Drawing
 from backend.models.note import Note
 from fAIth.bible_globals import (
     ALL_VERSES,
-    BIBLE_DATA_ROOT,
+    BIBLE_VERSIONS_ROOT,
     CHAPTER_SELECTION,
     DEFAULT_BOOK,
     DEFAULT_CHAPTER,
@@ -75,7 +75,7 @@ async def full_view(request, book, chapter, version):
             return await async_redirect("full_view", args=[book, chapter, DEFAULT_VERSION])
 
         # Get the file path
-        file_path = BIBLE_DATA_ROOT.joinpath(processed_version, book, f"{chapter}.json")
+        file_path = BIBLE_VERSIONS_ROOT.joinpath(processed_version, book, f"{chapter}.json")
 
         # Check if the file exists
         file_exists = await asyncio.to_thread(file_path.exists)
