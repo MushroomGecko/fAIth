@@ -14,7 +14,7 @@ Global Variables:
     VERSION_SELECTION (list): Available Bible versions.
     IN_ORDER_BOOKS (list): All 66 Bible books in canonical order.
     CHAPTER_SELECTION (dict): Maps book names to chapter counts.
-    ALL_VERSES (dict): Complete nested dict of all verses: {version: {book: {chapter: {verse_num: verse_text}}}}.
+    ALL_VERSES (dict): Complete nested dict of all verses: {version: {book: {chapter: {verse_number: verse_text}}}}.
 """
 
 import json
@@ -78,20 +78,20 @@ CHAPTER_SELECTION_INDEXED = {}
 CHAPTER_SELECTION_INDEXED_REVERSED = {}
 
 # Nested structure of all Bible verses by version, book, chapter, and verse number. Set by set_all_verses().
-# Format: dict[version][book][chapter][verse_num] = verse_text
-# Verse formatting: numeric keys become "{verse_num}) {text}", non-numeric keys (headers) become '<span class="header">{text}</span>'
+# Format: dict[version][book][chapter][verse_number] = verse_text
+# Verse formatting: numeric keys become "{verse_number}) {verse_text}", non-numeric keys (headers) become '<span class="header">{verse_text}</span>'
 # Example: ALL_VERSES["bsb"]["Genesis"][1]["1"] = "1) In the beginning God created the heavens and the earth."
 ALL_VERSES = {}
-# Maps each version's (book, chapter, verse_num) to that verse's position in reading order for that version.
+# Maps each version's (book, chapter, verse_number) to that verse's position in reading order for that version.
 # Indexes start at 0 for each version, since versions can omit different verses. Set by set_all_verses().
-# Format: dict[version][(book, chapter, verse_num)] = index (e.g., ALL_VERSES_INDEXED["bsb"][("Genesis", 1, 1)] = 0)
+# Format: dict[version][(book, chapter, verse_number)] = index (e.g., ALL_VERSES_INDEXED["bsb"][("Genesis", 1, 1)] = 0)
 ALL_VERSES_INDEXED = {}
-# Reverse of ALL_VERSES_INDEXED: maps each version's position back to its (book, chapter, verse_num). Built in the same loop as the forward dict.
-# Format: dict[version][index] = (book, chapter, verse_num) (e.g., ALL_VERSES_INDEXED_REVERSED["bsb"][0] = ("Genesis", 1, 1))
+# Reverse of ALL_VERSES_INDEXED: maps each version's position back to its (book, chapter, verse_number). Built in the same loop as the forward dict.
+# Format: dict[version][index] = (book, chapter, verse_number) (e.g., ALL_VERSES_INDEXED_REVERSED["bsb"][0] = ("Genesis", 1, 1))
 ALL_VERSES_INDEXED_REVERSED = {}
 
 # Cross-references by book, chapter, and verse number (shared by all versions). Set by set_cross_references().
-# Format: dict[book][chapter][verse_num] = list of cross-references
+# Format: dict[book][chapter][verse_number] = list of cross-references
 CROSS_REFERENCES = {}
 
 
@@ -484,11 +484,11 @@ def set_all_verses():
     """
     Load all Bible verses from JSON files into memory.
 
-    Builds a nested dictionary structure: ALL_VERSES[version][book][chapter][verse_num] = verse_text
-    For each chapter file, numeric keys are formatted as verse numbers ("1) text"),
+    Builds a nested dictionary structure: ALL_VERSES[version][book][chapter][verse_number] = verse_text
+    For each chapter file, numeric keys are formatted as verse numbers ("1) verse_text"),
     while non-numeric keys (headers) are wrapped in HTML span tags.
 
-    Also builds ALL_VERSES_INDEXED[version][(book, chapter, verse_num)] = index, where index is the verse's
+    Also builds ALL_VERSES_INDEXED[version][(book, chapter, verse_number)] = index, where index is the verse's
     position in reading order for that version.
 
     Dependencies:
@@ -526,13 +526,13 @@ def set_all_verses():
                     if file_path.exists():
                         with file_path.open("r", encoding="utf-8") as file:
                             json_data = json.load(file)
-                            for verse_num, verse_text in json_data.items():
+                            for verse_number, verse_text in json_data.items():
                                 try:
-                                    # Numeric keys are verse numbers; format as "1) text"
-                                    ALL_VERSES[version][book][chapter][verse_num] = f"{int(verse_num)}) {verse_text}"
+                                    # Numeric keys are verse numbers; format as "1) verse_text"
+                                    ALL_VERSES[version][book][chapter][verse_number] = f"{int(verse_number)}) {verse_text}"
                                 except Exception:
                                     # Non-numeric keys (e.g., header_1, header_2) are section headers
-                                    ALL_VERSES[version][book][chapter][verse_num] = (
+                                    ALL_VERSES[version][book][chapter][verse_number] = (
                                         f'<span class="header">{verse_text}</span>'
                                     )
                     else:
@@ -543,16 +543,16 @@ def set_all_verses():
                             f"File not found at {file_path}. 'ALL_VERSES' cannot be set for {book} {chapter} in the {version} version."
                         )
 
-            # Index every verse this version has in reading order: (book, chapter, verse_num) -> index.
+            # Index every verse this version has in reading order: (book, chapter, verse_number) -> index.
             # Indexes start at 0 for each version, since versions can omit different verses.
             ALL_VERSES_INDEXED[version] = {}
             ALL_VERSES_INDEXED_REVERSED[version] = {}
             index = 0
             for book in IN_ORDER_BOOKS:
                 for chapter in range(1, CHAPTER_SELECTION[book] + 1):
-                    for verse_num in sorted(int(key) for key in ALL_VERSES[version][book][chapter] if key.isdigit()):
-                        ALL_VERSES_INDEXED[version][(book, chapter, verse_num)] = index
-                        ALL_VERSES_INDEXED_REVERSED[version][index] = (book, chapter, verse_num)
+                    for verse_number in sorted(int(key) for key in ALL_VERSES[version][book][chapter] if key.isdigit()):
+                        ALL_VERSES_INDEXED[version][(book, chapter, verse_number)] = index
+                        ALL_VERSES_INDEXED_REVERSED[version][index] = (book, chapter, verse_number)
                         index += 1
     except ValueError:
         raise
@@ -566,7 +566,7 @@ def set_cross_references():
     """
     Load all cross-references from JSON files into memory.
 
-    Builds a nested dictionary structure: CROSS_REFERENCES[book][chapter][verse_num] = list of cross-references.
+    Builds a nested dictionary structure: CROSS_REFERENCES[book][chapter][verse_number] = list of cross-references.
     Cross-references are the same for every Bible version (only the translations differ), so they are stored
     once, read from {CROSS_REFERENCES_ROOT}/{book}/{chapter}.json. Chapters with no cross-references have no file
     and are loaded as an empty dict.
@@ -591,7 +591,7 @@ def set_cross_references():
             logger.error("'CHAPTER_SELECTION' is not set. Cannot set 'CROSS_REFERENCES'.")
             raise ValueError("'CHAPTER_SELECTION' is not set. Cannot set 'CROSS_REFERENCES'.")
 
-        # Load the shared data once: shared[book][chapter][verse_num] = list of cross-references
+        # Load the shared data once: shared[book][chapter][verse_number] = list of cross-references
         shared_cross_references = {}
         for book in IN_ORDER_BOOKS:
             shared_cross_references[book] = {}

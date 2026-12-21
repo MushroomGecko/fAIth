@@ -810,10 +810,10 @@ class TestFullViewHighlights(SimpleTestCase):
         verses_patch.start()
         self.addCleanup(verses_patch.stop)
 
-    def _note(self, user, beginning, end, color, created_at, verse="16"):
+    def _note(self, user, beginning, end, color, created_at, verse_number="16"):
         """Build a stand-in note with one highlight in the given verse."""
-        note = make_note(user, "Genesis", 1, "bsb", [int(verse)], "a note")
-        note.highlight_coordinates = {verse: {"beginning": beginning, "end": end}}
+        note = make_note(user, "Genesis", 1, "bsb", [int(verse_number)], "a note")
+        note.highlight_coordinates = {verse_number: {"beginning": beginning, "end": end}}
         note.highlight_color = color
         note.created_at = created_at
         return note
@@ -860,7 +860,7 @@ class TestFullViewHighlights(SimpleTestCase):
     @pytest.mark.asyncio
     async def test_only_the_highlighted_verse_changes(self):
         """Verses with no highlight keep their original text."""
-        verses = await self._verses([self._note(self.user, 4, 7, "#FFFF00", EARLIER, verse="16")])
+        verses = await self._verses([self._note(self.user, 4, 7, "#FFFF00", EARLIER, verse_number="16")])
 
         assert verses["17"] == GENESIS_1_VERSES["17"]
 

@@ -72,7 +72,7 @@ async def search(request, payload: SearchInputSerializer = Form(...)):
             key=lambda result: (
                 IN_ORDER_BOOKS_INDEXED.get(result["book"], len(IN_ORDER_BOOKS_INDEXED)),
                 result["chapter"],
-                result["verse"],
+                result["verse_number"],
             )
         )
     except Exception as e:
@@ -83,7 +83,7 @@ async def search(request, payload: SearchInputSerializer = Form(...)):
     try:
         vector_results_parsed = "\n".join(
             [
-                f"- {result['text']} ({result['book']} {result['chapter']}:{result['verse']})\n"
+                f"- {result['verse_text']} ({result['book']} {result['chapter']}:{result['verse_number']})\n"
                 for result in vector_results
             ]
         )
@@ -105,7 +105,7 @@ async def search(request, payload: SearchInputSerializer = Form(...)):
             key=lambda result: (
                 IN_ORDER_BOOKS_INDEXED.get(result["book"], len(IN_ORDER_BOOKS_INDEXED)),
                 result["chapter"],
-                result["verse"],
+                result["verse_number"],
             )
         )
     except Exception as e:
@@ -116,7 +116,7 @@ async def search(request, payload: SearchInputSerializer = Form(...)):
     try:
         direct_results_parsed = "\n".join(
             [
-                f"- {result['text']} ({result['book']} {result['chapter']}:{result['verse']})\n"
+                f"- {result['verse_text']} ({result['book']} {result['chapter']}:{result['verse_number']})\n"
                 for result in direct_results
             ]
         )

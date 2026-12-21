@@ -93,7 +93,7 @@ def extract_verses(verse: str, type: Literal["from", "to"] = "from") -> dict | l
     """
     Parse a verse reference string from cross_references.txt into structured verse data.
 
-    Verse references look like "Gen.1.1" (book.chapter.verse). A "to" field can
+    Verse references look like "Gen.1.1" (book.chapter.verse_number). A "to" field can
     also be a range such as "Col.1.16-Col.1.17", which is split on "-" into
     multiple verses. The "from" field is always a single verse.
 
@@ -113,7 +113,7 @@ def extract_verses(verse: str, type: Literal["from", "to"] = "from") -> dict | l
 
     def extract_verse(verse_part: str) -> dict | None:
         """
-        Parse a single "Book.chapter.verse" reference.
+        Parse a single "Book.chapter.verse_number" reference.
 
         Args:
             verse_part: One verse reference, e.g. "Gen.1.1".
@@ -122,7 +122,7 @@ def extract_verses(verse: str, type: Literal["from", "to"] = "from") -> dict | l
             A dict with keys "book", "chapter", and "verse_number",
             or None if the string does not have exactly three dot-separated parts.
         """
-        # A valid reference has three dot-separated parts: book, chapter, verse.
+        # A valid reference has three dot-separated parts: book, chapter, verse_number.
         split_part = verse_part.split(".")
         if len(split_part) == 3:
             book = verse_translation_map[split_part[0]]
@@ -175,7 +175,7 @@ def generate(input_file: str, output_dir: Path) -> None:
 
     The first line of the input file is a header; the text after "#" in that line
     is saved as metadata. Every other line is grouped by its From Verse
-    (book, chapter, verse). Each chapter is then written to
+    (book, chapter, verse_number). Each chapter is then written to
     `output_dir/<Book>/<chapter>.json`, with each verse's cross-references sorted
     by votes, highest first. The metadata is written to `output_dir/metadata.txt`.
 

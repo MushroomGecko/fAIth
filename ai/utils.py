@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import os
 from pathlib import Path
 from typing import Any
 
@@ -15,11 +16,13 @@ from fAIth.bible_globals import (
     ALL_VERSES_INDEXED_REVERSED,
     BIBLE_VERSIONS_ROOT,
     CROSS_REFERENCES,
-    MAX_CROSS_REFERENCES,
 )
 
 # Set up logging
 logger = logging.getLogger(__name__)
+
+# The maximum number of cross-references to return for each verse.
+MAX_CROSS_REFERENCES = int(str(os.getenv("MAX_CROSS_REFERENCES", 10)).strip())
 
 
 async def async_read_file(file_path: str | Path, encoding: str = "utf-8") -> str | None:
@@ -99,7 +102,7 @@ async def ripgrep_bible(query: str, collection_name: str) -> list[dict[str, Any]
 
             # Convert: '"15": "Verse text"' into a one-item dictionary
             verse_data = json.loads("{" + content + "}")
-            verse, text = next(iter(verse_data.items()))
+            verse_number, verse_text = next(iter(verse_data.items()))
 
             # Skip non-verse JSON entries, such as chapter headings.
             try:
@@ -107,8 +110,8 @@ async def ripgrep_bible(query: str, collection_name: str) -> list[dict[str, Any]
                     {
                         "book": path.parent.name,
                         "chapter": int(path.stem),
-                        "verse": int(verse),
-                        "text": text,
+                        "verse_number": int(verse_number),
+                        "verse_text": verse_text,
                     }
                 )
             except ValueError:
@@ -122,12 +125,8 @@ async def ripgrep_bible(query: str, collection_name: str) -> list[dict[str, Any]
 
 async def extract_verses_range(
     version: str,
-    starting_book: str,
-    starting_chapter: int,
-    starting_verse: int,
-    ending_book: str,
-    ending_chapter: int,
-    ending_verse: int,
+    starting_verse: dict[str, Any],
+    ending_verse: dict[str, Any],
 ) -> list[dict[str, Any]]:
     """
     Extract all verses from a starting verse through an ending verse, inclusive.
@@ -136,15 +135,11 @@ async def extract_verses_range(
 
     Parameters:
         version (str): The Bible version to read from (case-insensitive).
-        starting_book (str): The book of the first verse.
-        starting_chapter (int): The chapter of the first verse.
-        starting_verse (int): The verse number of the first verse.
-        ending_book (str): The book of the last verse.
-        ending_chapter (int): The chapter of the last verse.
-        ending_verse (int): The verse number of the last verse.
+        starting_verse (dict[str, Any]): The address of the first verse, with keys "book", "chapter", and "verse_number".
+        ending_verse (dict[str, Any]): The address of the last verse, with keys "book", "chapter", and "verse_number".
 
     Returns:
-        list[dict[str, Any]]: One dict per verse with keys "version", "book", "chapter", "verse", and "text".
+        list[dict[str, Any]]: One dict per verse with keys "version", "book", "chapter", "verse_number", and "verse_text".
             Empty if the version is unknown or either endpoint verse does not exist in that version.
     """
     # Normalize the version name so it matches the keys in ALL_VERSES_INDEXED.
@@ -156,9 +151,9 @@ async def extract_verses_range(
     # Each version has its own verse index, because some versions omit verses.
     version_index = ALL_VERSES_INDEXED[version]
 
-    # Build the (book, chapter, verse) keys for both endpoints. Chapter and verse are cast to int in case they arrive as strings.
-    starting_key = (starting_book, int(starting_chapter), int(starting_verse))
-    ending_key = (ending_book, int(ending_chapter), int(ending_verse))
+    # Build the (book, chapter, verse_number) keys for both endpoints. Chapter and verse number are cast to int in case they arrive as strings.
+    starting_key = (starting_verse["book"], int(starting_verse["chapter"]), int(starting_verse["verse_number"]))
+    ending_key = (ending_verse["book"], int(ending_verse["chapter"]), int(ending_verse["verse_number"]))
 
     # Both endpoints must exist in this version. Otherwise there is no valid range to return.
     if starting_key not in version_index or ending_key not in version_index:
@@ -176,33 +171,33 @@ async def extract_verses_range(
 
     # Walk forward from the starting index, one verse at a time, through the ending index.
     for offset in range(steps + 1):
-        # Convert the current position back to (book, chapter, verse). The modulo wraps past Revelation to Genesis.
-        book, chapter, verse = ALL_VERSES_INDEXED_REVERSED[version][(starting_index + offset) % total_verses]
+        # Convert the current position back to (book, chapter, verse_number). The modulo wraps past Revelation to Genesis.
+        book, chapter, verse_number = ALL_VERSES_INDEXED_REVERSED[version][(starting_index + offset) % total_verses]
         verses.append(
             {
                 "version": version,
                 "book": book,
                 "chapter": chapter,
-                "verse": verse,
-                "text": ALL_VERSES[version][book][chapter][str(verse)],
+                "verse_number": verse_number,
+                "verse_text": ALL_VERSES[version][book][chapter][str(verse_number)],
             }
         )
     return verses
 
 
-async def cross_reference_query(version: str, book: str, chapter: int, verse: int) -> dict[str, Any]:
+async def cross_reference_query(version: str, book: str, chapter: int, verse_number: int) -> dict[str, Any]:
     """
-    Search the cross-references for a book, chapter, and verse.
+    Search the cross-references for a book, chapter, and verse number.
 
     Parameters:
         version (str): The Bible version to read verse text from (case-insensitive).
         book (str): The book of the verse to look up.
         chapter (int): The chapter of the verse to look up.
-        verse (int): The verse number to look up.
+        verse_number (int): The verse number to look up.
 
     Returns:
         dict[str, Any]: Maps each cross-reference's name (e.g. "John 3:16" or "Genesis 1:1 to Genesis 1:3")
-            to its content. A single verse maps to a dict with keys "version", "book", "chapter", "verse", and "text".
+            to its content. A single verse maps to a dict with keys "version", "book", "chapter", "verse_number", and "verse_text".
             A range maps to a list of verse dicts from extract_verses_range(). Empty if the version is unknown
             or the verse has no cross-references.
     """
@@ -215,11 +210,11 @@ async def cross_reference_query(version: str, book: str, chapter: int, verse: in
     # CROSS_REFERENCES verse keys are strings, matching the JSON files. Return early if the verse has no entry.
     if book not in CROSS_REFERENCES or chapter not in CROSS_REFERENCES[book]:
         return {}
-    if str(verse) not in CROSS_REFERENCES[book][chapter]:
+    if str(verse_number) not in CROSS_REFERENCES[book][chapter]:
         return {}
 
     # Cap the number of cross-references so one verse cannot return an unbounded amount of text.
-    cross_references = CROSS_REFERENCES[book][chapter][str(verse)]
+    cross_references = CROSS_REFERENCES[book][chapter][str(verse_number)]
     if len(cross_references) > MAX_CROSS_REFERENCES:
         cross_references = cross_references[:MAX_CROSS_REFERENCES]
 
@@ -234,25 +229,26 @@ async def cross_reference_query(version: str, book: str, chapter: int, verse: in
 
         if len(to_verses) == 1:
             # A single verse. Skip it if this version does not have it.
+            # The JSON stores each verse address as book, chapter, and verse_number.
             verse = to_verses[0]
-            verse_key = (verse["book"], verse["chapter"], verse["verse"])
+            verse_key = (verse["book"], verse["chapter"], verse["verse_number"])
             if verse_key not in version_index:
                 logger.warning(f"Verse {verse_key} does not exist in {version}.")
                 continue
 
-            verse_name = f"{verse['book']} {verse['chapter']}:{verse['verse']}"
+            verse_name = f"{verse['book']} {verse['chapter']}:{verse['verse_number']}"
             cross_references_dict[verse_name] = {
                 "version": version,
                 "book": verse["book"],
                 "chapter": verse["chapter"],
-                "verse": verse["verse"],
-                "text": ALL_VERSES[version][verse["book"]][verse["chapter"]][str(verse["verse"])],
+                "verse_number": verse["verse_number"],
+                "verse_text": ALL_VERSES[version][verse["book"]][verse["chapter"]][str(verse["verse_number"])],
             }
         else:
             # A range of two verses. Unpack the start and end. Skip it if either end is missing from this version.
-            first, last = to_verses
-            first_key = (first["book"], first["chapter"], first["verse"])
-            last_key = (last["book"], last["chapter"], last["verse"])
+            first_verse, last_verse = to_verses
+            first_key = (first_verse["book"], first_verse["chapter"], first_verse["verse_number"])
+            last_key = (last_verse["book"], last_verse["chapter"], last_verse["verse_number"])
             if first_key not in version_index:
                 logger.warning(f"Verse {first_key} does not exist in {version}.")
                 continue
@@ -260,17 +256,13 @@ async def cross_reference_query(version: str, book: str, chapter: int, verse: in
                 logger.warning(f"Verse {last_key} does not exist in {version}.")
                 continue
 
-            first_name = f"{first['book']} {first['chapter']}:{first['verse']}"
-            last_name = f"{last['book']} {last['chapter']}:{last['verse']}"
+            first_name = f"{first_verse['book']} {first_verse['chapter']}:{first_verse['verse_number']}"
+            last_name = f"{last_verse['book']} {last_verse['chapter']}:{last_verse['verse_number']}"
             # Expand the range into its verses. extract_verses_range() handles wrapping past Revelation.
             cross_references_dict[f"{first_name} to {last_name}"] = await extract_verses_range(
                 version,
-                first["book"],
-                first["chapter"],
-                first["verse"],
-                last["book"],
-                last["chapter"],
-                last["verse"],
+                first_verse,
+                last_verse,
             )
 
     return cross_references_dict
@@ -397,15 +389,15 @@ async def definition_query(word: str, request: HttpRequest) -> str:
 
 async def unify_vdb_results(vdb_results: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """
-    Unify vector database search results by deduplicating entries with identical text content.
+    Unify vector database search results by deduplicating entries with identical verse text.
 
-    Removes duplicate results that contain the same text, preserving the first occurrence
-    of each unique text. This is useful when combining results from multiple searches
+    Removes duplicate results that contain the same verse text, preserving the first occurrence
+    of each unique verse text. This is useful when combining results from multiple searches
     where the same passage may be retrieved multiple times.
 
     Parameters:
         vdb_results (list[dict[str, Any]]): Search results from Milvus vector database.
-            Expected format: [{"entity": {"text": "...", "book": "...", ...}}, ...]
+            Expected format: [{"entity": {"verse_text": "...", "book": "...", ...}}, ...]
 
     Returns:
         list[dict[str, Any]]: Unified search results with duplicates removed, or empty list if invalid or error occurs.
@@ -413,15 +405,15 @@ async def unify_vdb_results(vdb_results: list[dict[str, Any]]) -> list[dict[str,
 
     if isinstance(vdb_results, list):
         try:
-            seen_texts = set()
+            seen_verse_texts = set()
             unified_results = []
             for result in vdb_results:
                 entity = result.get("entity", {})
                 if entity:
-                    text = entity.get("text", "")
-                    # Only add results with unique text content
-                    if text and text not in seen_texts:
-                        seen_texts.add(text)
+                    verse_text = entity.get("verse_text", "")
+                    # Only add results with unique verse text
+                    if verse_text and verse_text not in seen_verse_texts:
+                        seen_verse_texts.add(verse_text)
                         unified_results.append(result)
             return unified_results
         except Exception as e:
@@ -436,14 +428,14 @@ async def stringify_vdb_results(vdb_results: list[dict[str, Any]]) -> str:
     """
     Format vector database search results into a human-readable string.
 
-    Extracts text and metadata from each result and formats them as:
-    "{text} ({book} {chapter}:{verse} {version})"
+    Extracts verse text and metadata from each result and formats them as:
+    "{verse_text} ({book} {chapter}:{verse_number} {version})"
 
     Each result is joined with newlines for readability.
 
     Parameters:
         vdb_results (list[dict[str, Any]]): Search results from Milvus vector database.
-            Expected format: [{"entity": {"text": "...", "book": "...", ...}}, ...]
+            Expected format: [{"entity": {"verse_text": "...", "book": "...", ...}}, ...]
 
     Returns:
         str: Formatted result string, or "No results found" if invalid or empty.
@@ -455,13 +447,13 @@ async def stringify_vdb_results(vdb_results: list[dict[str, Any]]) -> str:
                 entity = result.get("entity", {})
                 if entity:
                     # Extract metadata from result
-                    text = entity.get("text", "")
+                    verse_text = entity.get("verse_text", "")
                     book = entity.get("book", "")
                     chapter = entity.get("chapter", "")
-                    verse = entity.get("verse", "")
+                    verse_number = entity.get("verse_number", "")
                     version = entity.get("version", "")
-                    # Format as "text (book chapter:verse version)"
-                    result_string = f"{text} ({book} {chapter}:{verse} {version})"
+                    # Format as "verse_text (book chapter:verse_number version)"
+                    result_string = f"{verse_text} ({book} {chapter}:{verse_number} {version})"
                     result_strings.append(result_string)
             return "\n".join(result_strings)
         except Exception as e:

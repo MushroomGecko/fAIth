@@ -99,7 +99,7 @@ class TestStringifyVdbResults(SimpleTestCase):
     async def test_stringify_vdb_results_single_result(self):
         """Test stringifying a single vector database result."""
         vdb_results = [
-            {"entity": {"text": "In the beginning", "book": "Genesis", "chapter": "1", "verse": "1", "version": "KJV"}}
+            {"entity": {"verse_text": "In the beginning", "book": "Genesis", "chapter": "1", "verse_number": "1", "version": "KJV"}}
         ]
 
         result = await stringify_vdb_results(vdb_results)
@@ -111,19 +111,19 @@ class TestStringifyVdbResults(SimpleTestCase):
         vdb_results = [
             {
                 "entity": {
-                    "text": "In the beginning God created the heavens and the earth.",
+                    "verse_text": "In the beginning God created the heavens and the earth.",
                     "book": "Genesis",
                     "chapter": "1",
-                    "verse": "1",
+                    "verse_number": "1",
                     "version": "BSB",
                 }
             },
             {
                 "entity": {
-                    "text": "The earth was formless and empty.",
+                    "verse_text": "The earth was formless and empty.",
                     "book": "Genesis",
                     "chapter": "1",
-                    "verse": "2",
+                    "verse_number": "2",
                     "version": "WEB",
                 }
             },
@@ -137,7 +137,7 @@ class TestStringifyVdbResults(SimpleTestCase):
 
     async def test_stringify_vdb_results_with_missing_fields(self):
         """Test stringifying results with missing optional fields."""
-        vdb_results = [{"entity": {"text": "Test verse", "book": "", "chapter": "", "verse": "", "version": ""}}]
+        vdb_results = [{"entity": {"verse_text": "Test verse", "book": "", "chapter": "", "verse_number": "", "version": ""}}]
 
         result = await stringify_vdb_results(vdb_results)
 
@@ -182,10 +182,10 @@ class TestStringifyVdbResults(SimpleTestCase):
         vdb_results = [
             {
                 "entity": {
-                    "text": "In the beginning, God created the heavens and the earth. The earth was formless and empty. (Genesis 1:1-2)",
+                    "verse_text": "In the beginning, God created the heavens and the earth. The earth was formless and empty. (Genesis 1:1-2)",
                     "book": "Genesis",
                     "chapter": "1",
-                    "verse": "1-2",
+                    "verse_number": "1-2",
                     "version": "WEB",
                 }
             }

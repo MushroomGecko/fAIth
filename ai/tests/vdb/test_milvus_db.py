@@ -1001,14 +1001,14 @@ class TestVectorDatabaseQuerierSearch(SimpleTestCase):
                 mock_embedding_class.return_value = mock_embedding
 
                 mock_async_client = AsyncMock()
-                mock_async_client.hybrid_search.return_value = [[{"text": "result"}]]
+                mock_async_client.hybrid_search.return_value = [[{"verse_text": "result"}]]
 
                 querier = VectorDatabaseQuerier()
                 querier.async_client = mock_async_client
 
                 result = await querier.search("bsb", "God", limit=5)
 
-                assert result == [{"text": "result"}]
+                assert result == [{"verse_text": "result"}]
                 mock_async_client.hybrid_search.assert_called_once()
 
     @pytest.mark.asyncio
@@ -1031,14 +1031,14 @@ class TestVectorDatabaseQuerierSearch(SimpleTestCase):
                 mock_embedding_class.return_value = mock_embedding
 
                 mock_async_client = AsyncMock()
-                mock_async_client.search.return_value = [[{"text": "result"}]]
+                mock_async_client.search.return_value = [[{"verse_text": "result"}]]
 
                 querier = VectorDatabaseQuerier()
                 querier.async_client = mock_async_client
 
                 result = await querier.search("bsb", "God", limit=5)
 
-                assert result == [{"text": "result"}]
+                assert result == [{"verse_text": "result"}]
                 mock_async_client.search.assert_called_once()
 
     @pytest.mark.asyncio
@@ -1060,14 +1060,14 @@ class TestVectorDatabaseQuerierSearch(SimpleTestCase):
                 mock_embedding_class.return_value = mock_embedding
 
                 mock_async_client = AsyncMock()
-                mock_async_client.search.return_value = [[{"text": "result"}]]
+                mock_async_client.search.return_value = [[{"verse_text": "result"}]]
 
                 querier = VectorDatabaseQuerier()
                 querier.async_client = mock_async_client
 
                 result = await querier.search("bsb", "God", limit=5)
 
-                assert result == [{"text": "result"}]
+                assert result == [{"verse_text": "result"}]
                 mock_async_client.search.assert_called_once()
 
 

@@ -242,11 +242,11 @@ class VectorDatabaseBuilder:
                 fields=[
                     FieldSchema(name="id", dtype=DataType.INT64, is_primary=True),
                     FieldSchema(name="sparse_embedding", dtype=DataType.SPARSE_FLOAT_VECTOR),
-                    FieldSchema(name="text", dtype=DataType.VARCHAR, max_length=2048, enable_analyzer=True),
+                    FieldSchema(name="verse_text", dtype=DataType.VARCHAR, max_length=2048, enable_analyzer=True),
                     FieldSchema(name="version", dtype=DataType.VARCHAR, max_length=8),
                     FieldSchema(name="book", dtype=DataType.VARCHAR, max_length=32),
                     FieldSchema(name="chapter", dtype=DataType.INT16),
-                    FieldSchema(name="verse", dtype=DataType.INT16),
+                    FieldSchema(name="verse_number", dtype=DataType.INT16),
                 ],
                 auto_id=True,
             )
@@ -258,11 +258,11 @@ class VectorDatabaseBuilder:
                     FieldSchema(
                         name="dense_embedding", dtype=DataType.FLOAT_VECTOR, dim=self.embedding_engine.embedding_size()
                     ),
-                    FieldSchema(name="text", dtype=DataType.VARCHAR, max_length=2048, enable_analyzer=True),
+                    FieldSchema(name="verse_text", dtype=DataType.VARCHAR, max_length=2048, enable_analyzer=True),
                     FieldSchema(name="version", dtype=DataType.VARCHAR, max_length=8),
                     FieldSchema(name="book", dtype=DataType.VARCHAR, max_length=32),
                     FieldSchema(name="chapter", dtype=DataType.INT16),
-                    FieldSchema(name="verse", dtype=DataType.INT16),
+                    FieldSchema(name="verse_number", dtype=DataType.INT16),
                 ],
                 auto_id=True,
             )
@@ -275,11 +275,11 @@ class VectorDatabaseBuilder:
                         name="dense_embedding", dtype=DataType.FLOAT_VECTOR, dim=self.embedding_engine.embedding_size()
                     ),
                     FieldSchema(name="sparse_embedding", dtype=DataType.SPARSE_FLOAT_VECTOR),
-                    FieldSchema(name="text", dtype=DataType.VARCHAR, max_length=2048, enable_analyzer=True),
+                    FieldSchema(name="verse_text", dtype=DataType.VARCHAR, max_length=2048, enable_analyzer=True),
                     FieldSchema(name="version", dtype=DataType.VARCHAR, max_length=8),
                     FieldSchema(name="book", dtype=DataType.VARCHAR, max_length=32),
                     FieldSchema(name="chapter", dtype=DataType.INT16),
-                    FieldSchema(name="verse", dtype=DataType.INT16),
+                    FieldSchema(name="verse_number", dtype=DataType.INT16),
                 ],
                 auto_id=True,
             )
@@ -289,10 +289,10 @@ class VectorDatabaseBuilder:
 
         # Add sparse (BM25) index if using sparse or hybrid mode
         if self.database_type == "sparse" or self.database_type == "hybrid":
-            # BM25 function generates sparse embeddings from text field
+            # BM25 function generates sparse embeddings from the verse_text field
             bm25_function = Function(
-                name="text_bm25_emb",
-                input_field_names=["text"],
+                name="verse_text_bm25_emb",
+                input_field_names=["verse_text"],
                 output_field_names=["sparse_embedding"],
                 function_type=FunctionType.BM25,
             )
@@ -341,16 +341,14 @@ class VectorDatabaseBuilder:
                         json_data = json.load(file)
 
                         # Extract verse data, skipping headers
-                        for verse in json_data.keys():
-                            if "header_" in verse:
+                        for verse_number in json_data.keys():
+                            if "header_" in verse_number:
                                 continue
-                            verse_numbers.append(int(verse))
-                            verse_clean_text = json_data[verse]
+                            verse_numbers.append(int(verse_number))
+                            verse_text = json_data[verse_number]
                             # Remove HTML tags for cleaner storage (e.g., <span class="wj">...</span>)
-                            verse_clean_text = (
-                                verse_clean_text.replace('<span class="wj">', "").replace("</span>", "").strip()
-                            )
-                            verse_texts.append(verse_clean_text)
+                            verse_text = verse_text.replace('<span class="wj">', "").replace("</span>", "").strip()
+                            verse_texts.append(verse_text)
 
                         # Generate embeddings for all verses
                         verse_embeddings = self.embedding_engine.embed(
@@ -359,15 +357,13 @@ class VectorDatabaseBuilder:
 
                         # Build data records with embeddings
                         data = []
-                        for verse_number, verse_text, verse_embedding in zip(
-                            verse_numbers, verse_texts, verse_embeddings
-                        ):
+                        for verse_number, verse_text, verse_embedding in zip(verse_numbers, verse_texts, verse_embeddings):
                             record = {
-                                "text": verse_text,
+                                "verse_text": verse_text,
                                 "version": collection_name,
                                 "book": book,
                                 "chapter": chapter,
-                                "verse": verse_number,
+                                "verse_number": verse_number,
                             }
                             # Include appropriate embedding(s) based on database type
                             if self.database_type == "dense" or self.database_type == "hybrid":
@@ -514,7 +510,7 @@ class VectorDatabaseQuerier:
         """
         Search for verses asynchronously using the configured search strategy.
 
-        For sparse: Uses BM25 keyword matching on text field.
+        For sparse: Uses BM25 keyword matching on verse_text field.
         For dense: Uses HNSW index for semantic similarity search.
         For hybrid: Combines both with weighted rank fusion (BM25 and HNSW).
 
@@ -524,7 +520,7 @@ class VectorDatabaseQuerier:
             limit (int): Maximum number of results to return (default: 10).
 
         Returns:
-            list: Search results with entity metadata (text, book, chapter, verse, version).
+            list: Search results with entity metadata (verse_text, book, chapter, verse_number, version).
 
         Raises:
             Exception: If the search fails.
@@ -561,7 +557,7 @@ class VectorDatabaseQuerier:
                 anns_field="sparse_embedding",
                 limit=limit,
                 search_params=sparse_search_params,
-                output_fields=["version", "book", "chapter", "verse", "text"],
+                output_fields=["version", "book", "chapter", "verse_number", "verse_text"],
             )
             return sparse_results[0]
 
@@ -573,7 +569,7 @@ class VectorDatabaseQuerier:
                 anns_field="dense_embedding",
                 limit=limit,
                 search_params=dense_search_params,
-                output_fields=["version", "book", "chapter", "verse", "text"],
+                output_fields=["version", "book", "chapter", "verse_number", "verse_text"],
             )
             return dense_results[0]
 
@@ -585,7 +581,7 @@ class VectorDatabaseQuerier:
                 reqs=request_types,
                 ranker=WeightedRanker(self.sparse_weight, self.dense_weight),
                 limit=limit,
-                output_fields=["version", "book", "chapter", "verse", "text"],
+                output_fields=["version", "book", "chapter", "verse_number", "verse_text"],
             )
             return hybrid_results[0]
 

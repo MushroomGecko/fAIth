@@ -53,11 +53,11 @@ class TestSearchView(SimpleTestCase):
         request = self._build_request()
         payload = self._build_payload()
         request.state["milvus_db"].search.return_value = [
-            {"book": "John", "chapter": 3, "verse": 16, "text": "God so loved"},
+            {"book": "John", "chapter": 3, "verse_number": 16, "verse_text": "God so loved"},
         ]
         mock_ripgrep, mock_clean, mock_render = self._patch_dependencies(
             direct_results=[
-                {"book": "Romans", "chapter": 5, "verse": 8, "text": "God demonstrates love"},
+                {"book": "Romans", "chapter": 5, "verse_number": 8, "verse_text": "God demonstrates love"},
             ]
         )
 
@@ -86,21 +86,21 @@ class TestSearchView(SimpleTestCase):
         request.state["milvus_db"].search.assert_awaited_once_with(collection_name="bsb", query="love", limit=7)
 
     def test_search_sorts_and_formats_both_result_sets(self):
-        """Results are ordered by canonical book order, chapter, and verse."""
+        """Results are ordered by canonical book order, chapter, and verse_number."""
         request = self._build_request()
         payload = self._build_payload(query="faith")
         request.state["milvus_db"].search.return_value = [
-            {"book": "Romans", "chapter": 5, "verse": 8, "text": "vector Romans"},
-            {"book": "Genesis", "chapter": 2, "verse": 1, "text": "vector Genesis 2"},
-            {"book": "Genesis", "chapter": 1, "verse": 2, "text": "vector Genesis 1:2"},
-            {"book": "Genesis", "chapter": 1, "verse": 1, "text": "vector Genesis 1:1"},
+            {"book": "Romans", "chapter": 5, "verse_number": 8, "verse_text": "vector Romans"},
+            {"book": "Genesis", "chapter": 2, "verse_number": 1, "verse_text": "vector Genesis 2"},
+            {"book": "Genesis", "chapter": 1, "verse_number": 2, "verse_text": "vector Genesis 1:2"},
+            {"book": "Genesis", "chapter": 1, "verse_number": 1, "verse_text": "vector Genesis 1:1"},
         ]
         _, mock_clean, _ = self._patch_dependencies(
             direct_results=[
-                {"book": "John", "chapter": 3, "verse": 16, "text": "direct John"},
-                {"book": "Exodus", "chapter": 2, "verse": 1, "text": "direct Exodus 2"},
-                {"book": "Exodus", "chapter": 1, "verse": 2, "text": "direct Exodus 1:2"},
-                {"book": "Exodus", "chapter": 1, "verse": 1, "text": "direct Exodus 1:1"},
+                {"book": "John", "chapter": 3, "verse_number": 16, "verse_text": "direct John"},
+                {"book": "Exodus", "chapter": 2, "verse_number": 1, "verse_text": "direct Exodus 2"},
+                {"book": "Exodus", "chapter": 1, "verse_number": 2, "verse_text": "direct Exodus 1:2"},
+                {"book": "Exodus", "chapter": 1, "verse_number": 1, "verse_text": "direct Exodus 1:1"},
             ]
         )
 

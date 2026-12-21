@@ -137,14 +137,16 @@ async def full_view(request, book, chapter, version):
         # Oldest first, so a newer highlight on top of an older one is the one shown
         for note in sorted(notes, key=lambda note: note.created_at):
             if note.highlight_coordinates and note.highlight_color:
-                for verse_num, offsets in note.highlight_coordinates.items():
-                    highlights_by_verse[verse_num].append((offsets["beginning"], offsets["end"], note.highlight_color))
+                for verse_number, offsets in note.highlight_coordinates.items():
+                    highlights_by_verse[verse_number].append(
+                        (offsets["beginning"], offsets["end"], note.highlight_color)
+                    )
         # Only verses with highlights are changed. With no highlights, the shared dict is used as-is.
         if highlights_by_verse:
             verses = dict(verses)
-            for verse_num, highlights in highlights_by_verse.items():
-                if verse_num in verses:
-                    verses[verse_num] = apply_highlights(verses[verse_num], highlights)
+            for verse_number, highlights in highlights_by_verse.items():
+                if verse_number in verses:
+                    verses[verse_number] = apply_highlights(verses[verse_number], highlights)
 
         # Load the signed-in user's drawing for this version, book, and chapter
         user = await request.auser()
