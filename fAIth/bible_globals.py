@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 # Global configuration variables - must be initialized in order
 
 # Path to the root directory containing Bible data files. Set by set_bible_data_root().
-# Format: pathlib.Path object pointing to {Django BASE_DIR}/fAIth/bible_data
+# Format: pathlib.Path object pointing to {Django BASE_DIR}/fAIth/bible_data/bible_versions
 BIBLE_DATA_ROOT = None
 
 # The default Bible version to display. Set by set_default_version().
@@ -67,14 +67,14 @@ def set_bible_data_root():
     Set the root directory for Bible data files.
 
     This is the first function that must be called during initialization.
-    It sets BIBLE_DATA_ROOT to {Django BASE_DIR}/fAIth/bible_data.
+    It sets BIBLE_DATA_ROOT to {Django BASE_DIR}/fAIth/bible_data/bible_versions.
 
     Raises:
         ValueError: If the directory cannot be set.
     """
     global BIBLE_DATA_ROOT
     try:
-        BIBLE_DATA_ROOT = settings.BASE_DIR.joinpath("fAIth", "bible_data")
+        BIBLE_DATA_ROOT = settings.BASE_DIR.joinpath("fAIth", "bible_data", "bible_versions")
     except Exception as e:
         logger.error(f"Error: {e}. 'BIBLE_DATA_ROOT' cannot be set.")
         raise ValueError(f"Error: {e}. 'BIBLE_DATA_ROOT' cannot be set.")

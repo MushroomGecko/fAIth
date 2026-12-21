@@ -41,7 +41,7 @@ class TestSetBibleDataRoot(SimpleTestCase):
     def test_set_bible_data_success(self):
         reset_bible_globals()
         bible_globals.set_bible_data_root()
-        expected_path = self.ROOT_DIR.joinpath("fAIth", "bible_data")
+        expected_path = self.ROOT_DIR.joinpath("fAIth", "bible_data", "bible_versions")
         # Should set the global variable to the expected path
         assert bible_globals.BIBLE_DATA_ROOT == expected_path
 

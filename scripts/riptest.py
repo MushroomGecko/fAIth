@@ -4,7 +4,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
-BIBLE_DATA_ROOT = Path("fAIth") / "bible_data"
+BIBLE_DATA_ROOT = Path("fAIth") / "bible_data" / "bible_versions"
 
 logger = logging.getLogger(__name__)
 
