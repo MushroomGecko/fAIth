@@ -114,10 +114,13 @@ ALLOWED_HOSTS = json.loads(str(os.getenv("DJANGO_ALLOWED_HOSTS") or '["127.0.0.1
 # HTTPS settings. Turn these on only once the site is served over HTTPS, because they break plain-HTTP access.
 # DJANGO_HTTPS = True assumes a TLS-terminating proxy in front of the app that sets X-Forwarded-Proto.
 DJANGO_HTTPS = derive_boolean_from_string(os.getenv("DJANGO_HTTPS", "False"))
+# Restrict the session cookie to HTTPS connections when DJANGO_HTTPS is enabled.
 SESSION_COOKIE_SECURE = DJANGO_HTTPS
+# Restrict the CSRF cookie to HTTPS connections when DJANGO_HTTPS is enabled.
 CSRF_COOKIE_SECURE = DJANGO_HTTPS
 # Friendly page for failed CSRF checks (see frontend/views/errors.py)
 CSRF_FAILURE_VIEW = "frontend.views.errors.csrf_failure"
+# Redirect all plain HTTP requests to HTTPS when DJANGO_HTTPS is enabled.
 SECURE_SSL_REDIRECT = DJANGO_HTTPS
 # Start with a short HSTS window, then raise it once HTTPS is confirmed to work.
 SECURE_HSTS_SECONDS = 3600 if DJANGO_HTTPS else 0
@@ -157,8 +160,11 @@ SEARXNG_IMAGE_LIMIT = int(str(os.getenv("SEARXNG_IMAGE_LIMIT", 10)).strip())
 # ---------- WORDNET CONFIG ---------- #
 # Github: https://github.com/goodmami/wn
 # Documentation: https://wn.readthedocs.io/en/latest/
+# WordNet lexicon version to download and enable (e.g., "oewn:2025"). Leave empty to disable WordNet.
 WORDNET_DOWNLOAD_VERSION = os.getenv("WORDNET_DOWNLOAD_VERSION", "").strip()
+# Directory where WordNet stores downloaded lexicon data. Uses wn's default if empty.
 WN_DATA_DIR = os.getenv("WN_DATA_DIR", "").strip()
+# Flipped to True below once WORDNET_DOWNLOAD_VERSION is downloaded or found.
 WORDNET_ENABLED = False
 
 # definition_query runs WordNet lookups in a worker thread via asyncio.to_thread.
@@ -224,8 +230,9 @@ MILVUS_PASSWORD = os.getenv("MILVUS_PASSWORD")
 
 # Database type: "sparse" (BM25 lexical search only), "dense" (vector search only), or "hybrid" (both)
 DATABASE_TYPE = str(os.getenv("DATABASE_TYPE") or "hybrid").strip().lower()
-# How much influence vector search and lexical search have on hybrid results. Only used when DATABASE_TYPE is "hybrid".
+# Weight given to dense (vector) search results during hybrid search. Only used when DATABASE_TYPE is "hybrid".
 DENSE_WEIGHT = float(str(os.getenv("DENSE_WEIGHT") or 0.8).strip())
+# Weight given to sparse (BM25 lexical) search results during hybrid search. Only used when DATABASE_TYPE is "hybrid".
 SPARSE_WEIGHT = float(str(os.getenv("SPARSE_WEIGHT") or 0.2).strip())
 # The number of results to request from Milvus for each search.
 MILVUS_SEARCH_LIMIT = int(str(os.getenv("MILVUS_SEARCH_LIMIT", 10)).strip())
