@@ -1,7 +1,7 @@
 import logging
-import os
 
 import numpy as np
+from django.conf import settings
 from openai import AsyncOpenAI, OpenAI
 
 # Set up logging
@@ -37,21 +37,21 @@ class Embedding:
             ValueError: If EMBEDDING_MODEL_ID is not set.
         """
         # Load and validate embedding model configuration
-        self.model_name = str(os.getenv("EMBEDDING_MODEL_ID") or "Qwen/Qwen3-Embedding-0.6B").strip()
+        self.model_name = settings.EMBEDDING_MODEL_ID
         if not self.model_name:
             logger.error("Embedding model ID is not set")
             raise ValueError("Embedding model ID is not set")
         logger.info(f"Embedding model ID: {self.model_name}")
 
         # Use pre-computed embedding URL from docker-compose or environment
-        base_url = str(os.getenv("BASE_EMBEDDING_URL") or "").strip()
+        base_url = settings.BASE_EMBEDDING_URL
         if not base_url:
             logger.error("Base embedding URL is not set")
             raise ValueError("Base embedding URL is not set")
         logger.info(f"Base embedding URL: {base_url}")
 
         # Validate embedding API key
-        api_key = str(os.getenv("EMBEDDING_API_KEY") or "").strip()
+        api_key = settings.EMBEDDING_API_KEY
         if not api_key:
             logger.warning("Embedding API key is not set")
 
@@ -60,10 +60,10 @@ class Embedding:
         self.async_client = AsyncOpenAI(base_url=base_url, api_key=api_key)
 
         # Load optional prompt templates for specialized embeddings
-        self.query_template = str(os.getenv("EMBEDDING_MODEL_QUERY_PROMPT") or "").strip()
+        self.query_template = settings.EMBEDDING_MODEL_QUERY_PROMPT
         if not self.query_template:
             logger.warning("Embedding query template is not set")
-        self.document_template = str(os.getenv("EMBEDDING_MODEL_DOCUMENT_PROMPT") or "").strip()
+        self.document_template = settings.EMBEDDING_MODEL_DOCUMENT_PROMPT
         if not self.document_template:
             logger.warning("Embedding document template is not set")
 

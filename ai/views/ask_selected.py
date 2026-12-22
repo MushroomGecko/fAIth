@@ -1,7 +1,7 @@
 import logging
-import os
 from pathlib import Path
 
+from django.conf import settings
 from django.http import HttpResponse
 from django.template.loader import render_to_string
 from django.utils.safestring import mark_safe
@@ -10,7 +10,15 @@ from ninja import Form, Router
 
 from ai.serializers.ask_selected import AskSelectedInputSerializer
 from ai.serializers.server_text_response import ServerTextResponseSerializer
-from ai.utils import async_read_file, clean_llm_output, stringify_vdb_results, unify_vdb_results
+from ai.utils import (
+    async_read_file,
+    clean_llm_output,
+    cross_references_query,
+    get_verse_numbers,
+    stringify_cross_reference_results,
+    stringify_vdb_results,
+    unify_vdb_results,
+)
 from fAIth.api_tags import APITags
 
 # Set up logging
@@ -20,7 +28,7 @@ logger = logging.getLogger(__name__)
 router = Router()
 
 # Configuration constants
-MILVUS_SEARCH_LIMIT = int(str(os.getenv("MILVUS_SEARCH_LIMIT", 10)).strip())
+MILVUS_SEARCH_LIMIT = settings.MILVUS_SEARCH_LIMIT
 RAW_PROMPTS_DIRECTORY = Path("ai", "llm", "prompts")
 
 
@@ -89,6 +97,31 @@ async def ask_selected(request, payload: AskSelectedInputSerializer = Form(...))
         return HttpResponse(f"Error unifying vector database results: {e}", status=500, content_type="text/html")
     logger.info(f"Unified results:\n{stringified_unified_results}")
 
+    # Get cross-references for the selected text
+    try:
+        verse_numbers = await get_verse_numbers(verses_text)
+        if verse_numbers:
+            cross_references = await cross_references_query(
+                version=collection_name,
+                starting_verse={
+                    "book": book,
+                    "chapter": chapter,
+                    "verse_number": min(verse_numbers),
+                },
+                ending_verse={
+                    "book": book,
+                    "chapter": chapter,
+                    "verse_number": max(verse_numbers),
+                },
+            )
+        else:
+            cross_references = []
+        stringified_cross_references = await stringify_cross_reference_results(cross_references)
+    except Exception as e:
+        logger.error(f"Error getting cross-references: {e}")
+        return HttpResponse(f"Error getting cross-references: {e}", status=500, content_type="text/html")
+    logger.info(f"Cross-references:\n{stringified_cross_references}")
+
     # Load system and user prompts from files and format with context
     try:
         system_prompt = await async_read_file(RAW_PROMPTS_DIRECTORY.joinpath(file_directory, "system.md"))
@@ -100,7 +133,8 @@ async def ask_selected(request, payload: AskSelectedInputSerializer = Form(...))
             book=book,
             chapter=chapter,
             collection_name=collection_name,
-            context=stringified_unified_results,
+            vdb_context=stringified_unified_results,
+            cross_references_context=stringified_cross_references,
         )
     except Exception as e:
         logger.error(f"Error formatting user prompt: {e}")

@@ -1,7 +1,6 @@
-import json
 import logging
-import os
 
+from django.conf import settings
 from openai import AsyncOpenAI
 
 # Set up logging
@@ -33,26 +32,26 @@ class Completions:
             ValueError: If LLM_MODEL_ID is not set.
         """
         # Load and validate LLM model configuration
-        self.model_name = str(os.getenv("LLM_MODEL_ID") or "unsloth/Qwen3.5-4B-GGUF:Q4_K_M").strip()
+        self.model_name = settings.LLM_MODEL_ID
         if not self.model_name:
             logger.error("LLM model ID is not set")
             raise ValueError("LLM model ID is not set")
         logger.info(f"LLM model ID: {self.model_name}")
 
         # Load optional model-specific parameters (e.g., temperature, top_p, enable_thinking, etc.)
-        self.model_arguments = json.loads(str(os.getenv("LLM_MODEL_ARGUMENTS") or "{}").strip())
+        self.model_arguments = settings.LLM_MODEL_ARGUMENTS
         if not self.model_arguments:
             logger.warning("LLM model arguments are not set")
         logger.info(f"LLM model arguments: {self.model_arguments}")
 
         # Use pre-computed LLM URL from docker-compose or environment
-        base_url = str(os.getenv("BASE_LLM_URL") or "").strip()
+        base_url = settings.BASE_LLM_URL
         if not base_url:
             logger.error("Base LLM URL is not set")
             raise ValueError("Base LLM URL is not set")
         logger.info(f"Base LLM URL: {base_url}")
 
-        api_key = str(os.getenv("LLM_API_KEY") or "").strip()
+        api_key = settings.LLM_API_KEY
         if not api_key:
             logger.warning("LLM API key is not set")
 

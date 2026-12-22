@@ -2,18 +2,9 @@ from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, override_settings
 
 from ai.vdb.milvus_db import VectorDatabaseBuilder, VectorDatabaseQuerier
-
-
-def create_mock_getenv(**env_vars):
-    """Create a mock getenv function with predefined environment variables."""
-
-    def mock_getenv(key, default=None):
-        return env_vars.get(key, default)
-
-    return mock_getenv
 
 
 class TestVectorDatabaseBuilderInit(SimpleTestCase):
@@ -30,8 +21,7 @@ class TestVectorDatabaseBuilderInit(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient"):
                     builder = VectorDatabaseBuilder()
@@ -52,8 +42,7 @@ class TestVectorDatabaseBuilderInit(SimpleTestCase):
             "DATABASE_TYPE": "sparse",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient"):
                     builder = VectorDatabaseBuilder()
@@ -70,8 +59,7 @@ class TestVectorDatabaseBuilderInit(SimpleTestCase):
             "DATABASE_TYPE": "dense",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient"):
                     builder = VectorDatabaseBuilder()
@@ -88,8 +76,7 @@ class TestVectorDatabaseBuilderInit(SimpleTestCase):
             "DATABASE_TYPE": "dense",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient"):
                     builder = VectorDatabaseBuilder()
@@ -108,8 +95,7 @@ class TestVectorDatabaseBuilderInit(SimpleTestCase):
             "DATABASE_TYPE": "invalid_type",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.logger") as mock_logger:
                     with pytest.raises(ValueError, match="Invalid database type"):
@@ -127,8 +113,7 @@ class TestVectorDatabaseBuilderInit(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     VectorDatabaseBuilder()
@@ -146,8 +131,7 @@ class TestVectorDatabaseBuilderInit(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding") as mock_embedding_class:
                 with patch("ai.vdb.milvus_db.MilvusClient"):
                     builder = VectorDatabaseBuilder()
@@ -165,8 +149,7 @@ class TestVectorDatabaseBuilderInit(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient"):
                     with pytest.raises(
@@ -190,8 +173,7 @@ class TestLoadDatabase(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     mock_client = MagicMock()
@@ -213,8 +195,7 @@ class TestLoadDatabase(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     mock_client = MagicMock()
@@ -240,8 +221,7 @@ class TestLoadOrCreateDatabase(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     with patch("ai.vdb.milvus_db.logger") as mock_logger:
@@ -267,8 +247,7 @@ class TestLoadOrCreateDatabase(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -295,8 +274,7 @@ class TestLoadOrCreateDatabase(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -321,8 +299,7 @@ class TestLoadOrCreateDatabase(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -350,8 +327,7 @@ class TestVectorDatabaseBuilderEdgeCases(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient"):
                     builder = VectorDatabaseBuilder()
@@ -372,8 +348,7 @@ class TestVectorDatabaseBuilderEdgeCases(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient"):
                     builder = VectorDatabaseBuilder()
@@ -394,8 +369,7 @@ class TestVectorDatabaseBuilderEdgeCases(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient"):
                     with patch("ai.vdb.milvus_db.logger") as mock_logger:
@@ -418,8 +392,7 @@ class TestVectorDatabaseBuilderEdgeCases(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -444,8 +417,7 @@ class TestVectorDatabaseBuilderEdgeCases(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -477,8 +449,7 @@ class TestVectorDatabaseBuilderEdgeCases(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient"):
                     builder = VectorDatabaseBuilder()
@@ -498,8 +469,7 @@ class TestVectorDatabaseBuilderEdgeCases(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient"):
                     builder = VectorDatabaseBuilder()
@@ -523,8 +493,7 @@ class TestListCollectionsInDatabase(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     mock_client = MagicMock()
@@ -549,8 +518,7 @@ class TestListCollectionsInDatabase(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -577,8 +545,7 @@ class TestDropCollection(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     mock_client = MagicMock()
@@ -619,8 +586,7 @@ class TestDropCollection(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     with patch("ai.vdb.milvus_db.logger") as mock_logger:
@@ -652,8 +618,7 @@ class TestCreateCollections(SimpleTestCase):
             "EMBEDDING_MODEL_ID": "test-model",
         }
         version_selection = ["web", "bsb"]
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding") as mock_embedding:
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -686,8 +651,7 @@ class TestCreateCollections(SimpleTestCase):
             "EMBEDDING_MODEL_ID": "test-model",
         }
         version_selection = ["web", "bsb"]
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding") as mock_embedding:
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -720,8 +684,7 @@ class TestCreateCollections(SimpleTestCase):
             "EMBEDDING_MODEL_ID": "test-model",
         }
         version_selection = ["web", "bsb"]
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -748,8 +711,7 @@ class TestClose(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     mock_client = MagicMock()
@@ -771,8 +733,7 @@ class TestClose(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.MilvusClient") as mock_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -799,8 +760,7 @@ class TestVectorDatabaseQuerierInit(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 querier = VectorDatabaseQuerier()
                 assert querier.milvus_url == "http://milvus:19530"
@@ -819,8 +779,7 @@ class TestVectorDatabaseQuerierInit(SimpleTestCase):
             "DATABASE_TYPE": "bad_type",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.logger"):
                     with pytest.raises(ValueError, match="Invalid database type"):
@@ -842,8 +801,7 @@ class TestVectorDatabaseQuerierLoadDatabaseAndCollections(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.AsyncMilvusClient") as mock_async_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -873,8 +831,7 @@ class TestVectorDatabaseQuerierLoadDatabaseAndCollections(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.AsyncMilvusClient") as mock_async_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -902,8 +859,7 @@ class TestVectorDatabaseQuerierLoadDatabaseAndCollections(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.AsyncMilvusClient") as mock_async_client_class:
                     with patch("ai.vdb.milvus_db.logger"):
@@ -935,8 +891,7 @@ class TestVectorDatabaseQuerierListCollections(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 mock_collections = ["web", "bsb"]
                 mock_async_client = AsyncMock()
@@ -962,8 +917,7 @@ class TestVectorDatabaseQuerierListCollections(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 with patch("ai.vdb.milvus_db.logger"):
                     mock_async_client = AsyncMock()
@@ -990,25 +944,24 @@ class TestVectorDatabaseQuerierSearch(SimpleTestCase):
             "MILVUS_PASSWORD": "admin",
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
-            "SPARSE_WEIGHT": "0.2",
-            "DENSE_WEIGHT": "0.8",
+            "SPARSE_WEIGHT": 0.2,
+            "DENSE_WEIGHT": 0.8,
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding") as mock_embedding_class:
                 mock_embedding = AsyncMock()
                 mock_embedding.async_embed.return_value = [[0.1, 0.2, 0.3]]
                 mock_embedding_class.return_value = mock_embedding
 
                 mock_async_client = AsyncMock()
-                mock_async_client.hybrid_search.return_value = [[{"text": "result"}]]
+                mock_async_client.hybrid_search.return_value = [[{"verse_text": "result"}]]
 
                 querier = VectorDatabaseQuerier()
                 querier.async_client = mock_async_client
 
                 result = await querier.search("bsb", "God", limit=5)
 
-                assert result == [{"text": "result"}]
+                assert result == [{"verse_text": "result"}]
                 mock_async_client.hybrid_search.assert_called_once()
 
     @pytest.mark.asyncio
@@ -1023,22 +976,21 @@ class TestVectorDatabaseQuerierSearch(SimpleTestCase):
             "DATABASE_TYPE": "dense",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding") as mock_embedding_class:
                 mock_embedding = AsyncMock()
                 mock_embedding.async_embed.return_value = [[0.1, 0.2, 0.3]]
                 mock_embedding_class.return_value = mock_embedding
 
                 mock_async_client = AsyncMock()
-                mock_async_client.search.return_value = [[{"text": "result"}]]
+                mock_async_client.search.return_value = [[{"verse_text": "result"}]]
 
                 querier = VectorDatabaseQuerier()
                 querier.async_client = mock_async_client
 
                 result = await querier.search("bsb", "God", limit=5)
 
-                assert result == [{"text": "result"}]
+                assert result == [{"verse_text": "result"}]
                 mock_async_client.search.assert_called_once()
 
     @pytest.mark.asyncio
@@ -1053,21 +1005,20 @@ class TestVectorDatabaseQuerierSearch(SimpleTestCase):
             "DATABASE_TYPE": "sparse",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding") as mock_embedding_class:
                 mock_embedding = MagicMock()
                 mock_embedding_class.return_value = mock_embedding
 
                 mock_async_client = AsyncMock()
-                mock_async_client.search.return_value = [[{"text": "result"}]]
+                mock_async_client.search.return_value = [[{"verse_text": "result"}]]
 
                 querier = VectorDatabaseQuerier()
                 querier.async_client = mock_async_client
 
                 result = await querier.search("bsb", "God", limit=5)
 
-                assert result == [{"text": "result"}]
+                assert result == [{"verse_text": "result"}]
                 mock_async_client.search.assert_called_once()
 
 
@@ -1086,8 +1037,7 @@ class TestVectorDatabaseQuerierClose(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 mock_async_client = AsyncMock()
                 mock_async_client.close.return_value = None
@@ -1111,8 +1061,7 @@ class TestVectorDatabaseQuerierClose(SimpleTestCase):
             "DATABASE_TYPE": "hybrid",
             "EMBEDDING_MODEL_ID": "test-model",
         }
-        with patch("ai.vdb.milvus_db.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_settings(**env_vars):
             with patch("ai.vdb.milvus_db.Embedding"):
                 querier = VectorDatabaseQuerier()
                 # Should not raise an exception

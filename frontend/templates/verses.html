@@ -74,8 +74,8 @@
     </div>
     <div class="position-relative flex-grow-1 d-flex flex-column" style="min-height: 0;">
         <div id="versesScroll" class="overflow-auto flex-grow-1" style="min-height: 0; height: 0;">
-            {% for verse_num, verse in verses.items %}
-                <p id="{{ verse_num }}">{{ verse|safe }}<br></p>
+            {% for verse_number, verse_text in verses.items %}
+                <p id="{{ verse_number }}">{{ verse_text|safe }}<br></p>
             {% endfor %}
         </div>
         <div

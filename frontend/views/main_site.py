@@ -1,13 +1,14 @@
 import asyncio
 import logging
-import os
 from collections import defaultdict
+
+from django.conf import settings
 
 from backend.models.drawing import Drawing
 from backend.models.note import Note
 from fAIth.bible_globals import (
     ALL_VERSES,
-    BIBLE_DATA_ROOT,
+    BIBLE_VERSIONS_ROOT,
     CHAPTER_SELECTION,
     DEFAULT_BOOK,
     DEFAULT_CHAPTER,
@@ -15,7 +16,6 @@ from fAIth.bible_globals import (
     IN_ORDER_BOOKS,
     VERSION_SELECTION,
 )
-from fAIth.function_globals import derive_boolean_from_string
 from fAIth.settings import WORDNET_ENABLED
 from frontend.utils.highlight import apply_highlights
 from frontend.utils.render import async_redirect, async_render
@@ -24,7 +24,7 @@ from frontend.utils.render import async_redirect, async_render
 logger = logging.getLogger(__name__)
 
 # Frontend global variables
-SEARXNG_ENABLED = derive_boolean_from_string(os.getenv("SEARXNG_ENABLED", "False"))
+SEARXNG_ENABLED = settings.SEARXNG_ENABLED
 
 CONTROL_VARIABLES = {
     "SEARXNG_ENABLED": SEARXNG_ENABLED,
@@ -75,7 +75,7 @@ async def full_view(request, book, chapter, version):
             return await async_redirect("full_view", args=[book, chapter, DEFAULT_VERSION])
 
         # Get the file path
-        file_path = BIBLE_DATA_ROOT.joinpath(processed_version, book, f"{chapter}.json")
+        file_path = BIBLE_VERSIONS_ROOT.joinpath(processed_version, book, f"{chapter}.json")
 
         # Check if the file exists
         file_exists = await asyncio.to_thread(file_path.exists)
@@ -137,14 +137,16 @@ async def full_view(request, book, chapter, version):
         # Oldest first, so a newer highlight on top of an older one is the one shown
         for note in sorted(notes, key=lambda note: note.created_at):
             if note.highlight_coordinates and note.highlight_color:
-                for verse_num, offsets in note.highlight_coordinates.items():
-                    highlights_by_verse[verse_num].append((offsets["beginning"], offsets["end"], note.highlight_color))
+                for verse_number, offsets in note.highlight_coordinates.items():
+                    highlights_by_verse[verse_number].append(
+                        (offsets["beginning"], offsets["end"], note.highlight_color)
+                    )
         # Only verses with highlights are changed. With no highlights, the shared dict is used as-is.
         if highlights_by_verse:
             verses = dict(verses)
-            for verse_num, highlights in highlights_by_verse.items():
-                if verse_num in verses:
-                    verses[verse_num] = apply_highlights(verses[verse_num], highlights)
+            for verse_number, highlights in highlights_by_verse.items():
+                if verse_number in verses:
+                    verses[verse_number] = apply_highlights(verses[verse_number], highlights)
 
         # Load the signed-in user's drawing for this version, book, and chapter
         user = await request.auser()

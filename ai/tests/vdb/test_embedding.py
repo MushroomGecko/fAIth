@@ -1,26 +1,17 @@
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, override_settings
 
 from ai.vdb.embedding import Embedding
 
 
-def create_mock_getenv(**env_vars):
-    """Create a mock getenv function with predefined environment variables.
-
-    Defaults to local mode (EMBEDDING_PORT="11435") unless overridden.
-    Pass EMBEDDING_PORT="" and BASE_EMBEDDING_URL="..." to simulate API mode.
-    """
+def override_embedding_settings(**env_vars):
+    """Override embedding settings for a test. Defaults to BASE_EMBEDDING_URL set unless overridden."""
     defaults = {
         "BASE_EMBEDDING_URL": "http://embedding:11435/v1",
     }
-    merged = {**defaults, **env_vars}
-
-    def mock_getenv(key, default=None):
-        return merged.get(key, default)
-
-    return mock_getenv
+    return override_settings(**{**defaults, **env_vars})
 
 
 class TestEmbeddingInit(SimpleTestCase):
@@ -35,8 +26,7 @@ class TestEmbeddingInit(SimpleTestCase):
             "EMBEDDING_MODEL_QUERY_PROMPT": "Query: {text}",
             "EMBEDDING_MODEL_DOCUMENT_PROMPT": "Document: {text}",
         }
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_embedding_settings(**env_vars):
             with patch("ai.vdb.embedding.OpenAI"):
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     embedding = Embedding()
@@ -54,8 +44,7 @@ class TestEmbeddingInit(SimpleTestCase):
             "EMBEDDING_MODEL_QUERY_PROMPT": "Query: {text}",
             "EMBEDDING_MODEL_DOCUMENT_PROMPT": "Document: {text}",
         }
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_embedding_settings(**env_vars):
             with patch("ai.vdb.embedding.OpenAI"):
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     embedding = Embedding()
@@ -71,8 +60,7 @@ class TestEmbeddingInit(SimpleTestCase):
             "EMBEDDING_MODEL_QUERY_PROMPT": "",
             "EMBEDDING_MODEL_DOCUMENT_PROMPT": "",
         }
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_embedding_settings(**env_vars):
             with patch("ai.vdb.embedding.OpenAI"):
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     embedding = Embedding()
@@ -89,8 +77,7 @@ class TestEmbeddingInit(SimpleTestCase):
             "EMBEDDING_MODEL_QUERY_PROMPT": "",
             "EMBEDDING_MODEL_DOCUMENT_PROMPT": "",
         }
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_embedding_settings(**env_vars):
             with patch("ai.vdb.embedding.OpenAI"):
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     embedding = Embedding()
@@ -105,8 +92,7 @@ class TestEmbeddingInit(SimpleTestCase):
             "EMBEDDING_PORT": "11435",
             "EMBEDDING_API_KEY": "sk-test",
         }
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_embedding_settings(**env_vars):
             with patch("ai.vdb.embedding.OpenAI") as mock_openai:
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     embedding = Embedding()
@@ -121,8 +107,7 @@ class TestEmbeddingInit(SimpleTestCase):
             "BASE_EMBEDDING_URL": "https://openrouter.ai/api/v1",
             "EMBEDDING_API_KEY": "sk-or-key",
         }
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_embedding_settings(**env_vars):
             with patch("ai.vdb.embedding.OpenAI") as mock_openai:
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     embedding = Embedding()
@@ -136,8 +121,7 @@ class TestEmbeddingInit(SimpleTestCase):
             "EMBEDDING_PORT": "11435",
             "EMBEDDING_API_KEY": "sk-test",
         }
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_embedding_settings(**env_vars):
             with patch("ai.vdb.embedding.OpenAI"):
                 with patch("ai.vdb.embedding.AsyncOpenAI") as mock_async_openai:
                     embedding = Embedding()
@@ -152,8 +136,7 @@ class TestEmbeddingInit(SimpleTestCase):
             "BASE_EMBEDDING_URL": "https://openrouter.ai/api/v1",
             "EMBEDDING_API_KEY": "sk-or-key",
         }
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_embedding_settings(**env_vars):
             with patch("ai.vdb.embedding.OpenAI"):
                 with patch("ai.vdb.embedding.AsyncOpenAI") as mock_async_openai:
                     embedding = Embedding()
@@ -162,17 +145,13 @@ class TestEmbeddingInit(SimpleTestCase):
                     )
                     assert embedding.async_client is not None
 
-    def test_embedding_init_empty_model_falls_back_to_default(self):
-        """Test that empty EMBEDDING_MODEL_ID falls back to the Qwen default model."""
-        env_vars = {
-            "EMBEDDING_MODEL_ID": "",
-        }
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+    def test_embedding_init_empty_model_raises_error(self):
+        """Test that an empty EMBEDDING_MODEL_ID raises an error. The default model is applied in settings.py."""
+        with override_embedding_settings(EMBEDDING_MODEL_ID=""):
             with patch("ai.vdb.embedding.OpenAI"):
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
-                    embedding = Embedding()
-                    assert embedding.model_name == "Qwen/Qwen3-Embedding-0.6B"
+                    with pytest.raises(ValueError, match="Embedding model ID is not set"):
+                        Embedding()
 
     def test_embedding_init_without_url_raises_error(self):
         """Test that Embedding raises error when BASE_EMBEDDING_URL is not set."""
@@ -180,8 +159,7 @@ class TestEmbeddingInit(SimpleTestCase):
             "EMBEDDING_MODEL_ID": "test-model",
             "BASE_EMBEDDING_URL": "",
         }
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(**env_vars)
+        with override_embedding_settings(**env_vars):
             with patch("ai.vdb.embedding.logger") as mock_logger:
                 with patch("ai.vdb.embedding.OpenAI"):
                     with patch("ai.vdb.embedding.AsyncOpenAI"):
@@ -195,9 +173,7 @@ class TestEmbeddingSize(SimpleTestCase):
 
     def test_embedding_size_success(self):
         """Test that embedding_size returns correct embedding dimensions."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(EMBEDDING_MODEL_ID="test-model")
-
+        with override_embedding_settings(EMBEDDING_MODEL_ID="test-model"):
             with patch("ai.vdb.embedding.OpenAI") as mock_openai_class:
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     mock_client = MagicMock()
@@ -219,9 +195,7 @@ class TestEmbeddingSize(SimpleTestCase):
 
     def test_embedding_size_different_dimensions(self):
         """Test embedding_size with different embedding dimensions."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(EMBEDDING_MODEL_ID="test-model")
-
+        with override_embedding_settings(EMBEDDING_MODEL_ID="test-model"):
             with patch("ai.vdb.embedding.OpenAI") as mock_openai_class:
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     mock_client = MagicMock()
@@ -247,11 +221,7 @@ class TestEmbedMethod(SimpleTestCase):
 
     def test_embed_document_type_without_normalization(self):
         """Test embedding documents without normalization."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(
-                EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT=""
-            )
-
+        with override_embedding_settings(EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT=""):
             with patch("ai.vdb.embedding.OpenAI") as mock_openai_class:
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     mock_client = MagicMock()
@@ -276,11 +246,7 @@ class TestEmbedMethod(SimpleTestCase):
 
     def test_embed_query_type_without_normalization(self):
         """Test embedding queries without normalization."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(
-                EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_QUERY_PROMPT=""
-            )
-
+        with override_embedding_settings(EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_QUERY_PROMPT=""):
             with patch("ai.vdb.embedding.OpenAI") as mock_openai_class:
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     mock_client = MagicMock()
@@ -299,11 +265,7 @@ class TestEmbedMethod(SimpleTestCase):
 
     def test_embed_with_normalization(self):
         """Test that embeddings are normalized correctly."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(
-                EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT=""
-            )
-
+        with override_embedding_settings(EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT=""):
             with patch("ai.vdb.embedding.OpenAI") as mock_openai_class:
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     mock_client = MagicMock()
@@ -328,11 +290,9 @@ class TestEmbedMethod(SimpleTestCase):
 
     def test_embed_with_document_template(self):
         """Test that document template is applied."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(
-                EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT="Document: {text}"
-            )
-
+        with override_embedding_settings(
+            EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT="Document: {text}"
+        ):
             with patch("ai.vdb.embedding.OpenAI") as mock_openai_class:
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     mock_client = MagicMock()
@@ -353,11 +313,9 @@ class TestEmbedMethod(SimpleTestCase):
 
     def test_embed_with_query_template(self):
         """Test that query template is applied."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(
-                EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_QUERY_PROMPT="Search: {text}"
-            )
-
+        with override_embedding_settings(
+            EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_QUERY_PROMPT="Search: {text}"
+        ):
             with patch("ai.vdb.embedding.OpenAI") as mock_openai_class:
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     mock_client = MagicMock()
@@ -378,9 +336,7 @@ class TestEmbedMethod(SimpleTestCase):
 
     def test_embed_invalid_prompt_type(self):
         """Test that invalid prompt type raises error."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(EMBEDDING_MODEL_ID="test-model")
-
+        with override_embedding_settings(EMBEDDING_MODEL_ID="test-model"):
             with patch("ai.vdb.embedding.OpenAI") as mock_openai_class:
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     mock_client = MagicMock()
@@ -397,11 +353,7 @@ class TestAsyncEmbedMethod(SimpleTestCase):
     @pytest.mark.asyncio
     async def test_async_embed_document_type_without_normalization(self):
         """Test asynchronously embedding documents without normalization."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(
-                EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT=""
-            )
-
+        with override_embedding_settings(EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT=""):
             with patch("ai.vdb.embedding.OpenAI"):
                 with patch("ai.vdb.embedding.AsyncOpenAI") as mock_async_openai_class:
                     mock_async_client = AsyncMock()
@@ -426,11 +378,7 @@ class TestAsyncEmbedMethod(SimpleTestCase):
     @pytest.mark.asyncio
     async def test_async_embed_query_type_without_normalization(self):
         """Test asynchronously embedding queries without normalization."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(
-                EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_QUERY_PROMPT=""
-            )
-
+        with override_embedding_settings(EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_QUERY_PROMPT=""):
             with patch("ai.vdb.embedding.OpenAI"):
                 with patch("ai.vdb.embedding.AsyncOpenAI") as mock_async_openai_class:
                     mock_async_client = AsyncMock()
@@ -450,11 +398,9 @@ class TestAsyncEmbedMethod(SimpleTestCase):
     @pytest.mark.asyncio
     async def test_async_embed_with_template_formatting(self):
         """Test that template is applied in async embedding."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(
-                EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT="Doc: {text}"
-            )
-
+        with override_embedding_settings(
+            EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT="Doc: {text}"
+        ):
             with patch("ai.vdb.embedding.OpenAI"):
                 with patch("ai.vdb.embedding.AsyncOpenAI") as mock_async_openai_class:
                     mock_async_client = AsyncMock()
@@ -476,11 +422,7 @@ class TestAsyncEmbedMethod(SimpleTestCase):
     @pytest.mark.asyncio
     async def test_async_embed_with_normalization(self):
         """Test that embeddings are normalized in async method."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(
-                EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT=""
-            )
-
+        with override_embedding_settings(EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT=""):
             with patch("ai.vdb.embedding.OpenAI"):
                 with patch("ai.vdb.embedding.AsyncOpenAI") as mock_async_openai_class:
                     mock_async_client = AsyncMock()
@@ -504,9 +446,7 @@ class TestAsyncEmbedMethod(SimpleTestCase):
     @pytest.mark.asyncio
     async def test_async_embed_invalid_prompt_type(self):
         """Test that invalid prompt type raises error in async method."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(EMBEDDING_MODEL_ID="test-model")
-
+        with override_embedding_settings(EMBEDDING_MODEL_ID="test-model"):
             with patch("ai.vdb.embedding.OpenAI"):
                 with patch("ai.vdb.embedding.AsyncOpenAI") as mock_async_openai_class:
                     mock_async_client = AsyncMock()
@@ -523,11 +463,7 @@ class TestEmbeddingIntegration(SimpleTestCase):
     @pytest.mark.asyncio
     async def test_sync_and_async_embed_consistency(self):
         """Test that sync and async embed produce same results."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(
-                EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT=""
-            )
-
+        with override_embedding_settings(EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT=""):
             with patch("ai.vdb.embedding.OpenAI") as mock_openai_class:
                 with patch("ai.vdb.embedding.AsyncOpenAI") as mock_async_openai_class:
                     mock_client = MagicMock()
@@ -556,11 +492,7 @@ class TestEmbeddingIntegration(SimpleTestCase):
 
     def test_embed_normalization_zero_vector(self):
         """Test that zero vectors are handled correctly during normalization."""
-        with patch("ai.vdb.embedding.os.getenv") as mock_getenv:
-            mock_getenv.side_effect = create_mock_getenv(
-                EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT=""
-            )
-
+        with override_embedding_settings(EMBEDDING_MODEL_ID="test-model", EMBEDDING_MODEL_DOCUMENT_PROMPT=""):
             with patch("ai.vdb.embedding.OpenAI") as mock_openai_class:
                 with patch("ai.vdb.embedding.AsyncOpenAI"):
                     mock_client = MagicMock()

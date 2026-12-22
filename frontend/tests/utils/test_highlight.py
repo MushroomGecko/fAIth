@@ -28,9 +28,9 @@ class TestApplyHighlights:
 
     def test_offsets_skip_html_tags(self):
         """Test that tags don't count toward offsets, so header spans don't shift the highlight."""
-        verse = '1) <span class="header">Hi</span> there'
+        verse_text = '1) <span class="header">Hi</span> there'
 
-        result = apply_highlights(verse, [(0, 6, YELLOW)])
+        result = apply_highlights(verse_text, [(0, 6, YELLOW)])
 
         # The visible text is "1) Hi there", so offsets 0-6 cover "1) Hi "
         assert result == (
@@ -39,9 +39,9 @@ class TestApplyHighlights:
 
     def test_highlight_never_wraps_a_tag(self):
         """Test that no <mark> is opened or closed inside a tag, so the HTML stays well-formed."""
-        verse = '1) <span class="header">Hi</span> there'
+        verse_text = '1) <span class="header">Hi</span> there'
 
-        result = apply_highlights(verse, [(0, 12, YELLOW)])
+        result = apply_highlights(verse_text, [(0, 12, YELLOW)])
 
         # The mark closes before each tag and reopens after it, so no tag is inside a <mark>
         assert result == (

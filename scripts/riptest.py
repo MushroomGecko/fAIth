@@ -4,7 +4,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
-BIBLE_DATA_ROOT = Path("fAIth") / "bible_data"
+BIBLE_DATA_ROOT = Path("fAIth") / "bible_data" / "bible_versions"
 
 logger = logging.getLogger(__name__)
 
@@ -63,7 +63,7 @@ async def ripgrep_bible(query: str, collection_name: str) -> list[dict[str, Any]
 
             # Convert: '"15": "Verse text"' into a one-item dictionary
             verse_data = json.loads("{" + content + "}")
-            verse, text = next(iter(verse_data.items()))
+            verse_number, verse_text = next(iter(verse_data.items()))
 
             # Skip non-verse JSON entries, such as chapter headings.
             try:
@@ -71,8 +71,8 @@ async def ripgrep_bible(query: str, collection_name: str) -> list[dict[str, Any]
                     {
                         "book": path.parent.name,
                         "chapter": int(path.stem),
-                        "verse": int(verse),
-                        "text": text,
+                        "verse_number": int(verse_number),
+                        "verse_text": verse_text,
                     }
                 )
             except ValueError:

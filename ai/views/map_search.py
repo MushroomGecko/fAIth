@@ -1,7 +1,7 @@
 import logging
-import os
 from pathlib import Path
 
+from django.conf import settings
 from django.http import HttpResponse
 from django.template.loader import render_to_string
 from django.utils.safestring import mark_safe
@@ -21,7 +21,7 @@ router = Router()
 
 # Configuration constants
 RAW_PROMPTS_DIRECTORY = Path("ai", "llm", "prompts")
-SEARXNG_IMAGE_LIMIT = int(str(os.getenv("SEARXNG_IMAGE_LIMIT", 10)).strip())
+SEARXNG_IMAGE_LIMIT = settings.SEARXNG_IMAGE_LIMIT
 
 
 @router.post("/map_search", tags=[APITags.AI], url_name="map_search")

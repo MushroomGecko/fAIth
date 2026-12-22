@@ -60,7 +60,7 @@ async def main():
         logger.info(f"{vector_database_querier.database_type} Search:")
         for i, result in enumerate(results):
             logger.info(
-                f"{i + 1}. Score: {result['distance']:.4f}, Content: {result['entity']['text']}, Citation: {result['entity']['book']} {result['entity']['chapter']}:{result['entity']['verse']} {result['entity']['version']}"
+                f"{i + 1}. Score: {result['distance']:.4f}, Content: {result['entity']['verse_text']}, Citation: {result['entity']['book']} {result['entity']['chapter']}:{result['entity']['verse_number']} {result['entity']['version']}"
             )
     # Cleanly close async client to avoid warnings/errors
     await vector_database_querier.close()

@@ -1,8 +1,8 @@
 import inspect
 import json
 import logging
-import os
 
+from django.conf import settings
 from pymilvus import (
     AnnSearchRequest,
     AsyncMilvusClient,
@@ -46,10 +46,9 @@ class VectorDatabaseBuilder:
         Raises:
             ValueError: If DATABASE_TYPE is not one of: sparse, dense, hybrid
         """
-        # Load Milvus connection configuration
-        # Use pre-computed Milvus URL from docker-compose or environment
-        milvus_host = str(os.getenv("MILVUS_HOST") or "http://milvus").strip()
-        milvus_port = str(os.getenv("MILVUS_PORT") or "19530").strip()
+        # Load Milvus connection configuration from settings
+        milvus_host = settings.MILVUS_HOST
+        milvus_port = settings.MILVUS_PORT
 
         # Validate Milvus host and port
         if not milvus_host or not milvus_port:
@@ -61,9 +60,9 @@ class VectorDatabaseBuilder:
             milvus_host = f"http://{milvus_host}"
 
         self.milvus_url = f"{milvus_host}:{milvus_port}"
-        self.milvus_database_name = str(os.getenv("MILVUS_DATABASE_NAME") or "fAIth").strip()
-        self.milvus_username = str(os.getenv("MILVUS_USERNAME") or "root").strip()
-        self.milvus_password = os.getenv("MILVUS_PASSWORD")
+        self.milvus_database_name = settings.MILVUS_DATABASE_NAME
+        self.milvus_username = settings.MILVUS_USERNAME
+        self.milvus_password = settings.MILVUS_PASSWORD
         if not self.milvus_password or self.milvus_password == "CHANGE_ME_use_a_strong_password":
             raise ValueError("MILVUS_PASSWORD environment variable is not set or was set to the default value")
 
@@ -71,7 +70,7 @@ class VectorDatabaseBuilder:
         self.embedding_engine = Embedding()
 
         # Validate and load database type (determines schema and indexing strategy)
-        self.database_type = str(os.getenv("DATABASE_TYPE") or "hybrid").strip().lower()
+        self.database_type = settings.DATABASE_TYPE
         if self.database_type not in ["sparse", "dense", "hybrid"]:
             logger.error(f"Invalid database type: {self.database_type}")
             raise ValueError(
@@ -242,11 +241,11 @@ class VectorDatabaseBuilder:
                 fields=[
                     FieldSchema(name="id", dtype=DataType.INT64, is_primary=True),
                     FieldSchema(name="sparse_embedding", dtype=DataType.SPARSE_FLOAT_VECTOR),
-                    FieldSchema(name="text", dtype=DataType.VARCHAR, max_length=2048, enable_analyzer=True),
+                    FieldSchema(name="verse_text", dtype=DataType.VARCHAR, max_length=2048, enable_analyzer=True),
                     FieldSchema(name="version", dtype=DataType.VARCHAR, max_length=8),
                     FieldSchema(name="book", dtype=DataType.VARCHAR, max_length=32),
                     FieldSchema(name="chapter", dtype=DataType.INT16),
-                    FieldSchema(name="verse", dtype=DataType.INT16),
+                    FieldSchema(name="verse_number", dtype=DataType.INT16),
                 ],
                 auto_id=True,
             )
@@ -258,11 +257,11 @@ class VectorDatabaseBuilder:
                     FieldSchema(
                         name="dense_embedding", dtype=DataType.FLOAT_VECTOR, dim=self.embedding_engine.embedding_size()
                     ),
-                    FieldSchema(name="text", dtype=DataType.VARCHAR, max_length=2048, enable_analyzer=True),
+                    FieldSchema(name="verse_text", dtype=DataType.VARCHAR, max_length=2048, enable_analyzer=True),
                     FieldSchema(name="version", dtype=DataType.VARCHAR, max_length=8),
                     FieldSchema(name="book", dtype=DataType.VARCHAR, max_length=32),
                     FieldSchema(name="chapter", dtype=DataType.INT16),
-                    FieldSchema(name="verse", dtype=DataType.INT16),
+                    FieldSchema(name="verse_number", dtype=DataType.INT16),
                 ],
                 auto_id=True,
             )
@@ -275,11 +274,11 @@ class VectorDatabaseBuilder:
                         name="dense_embedding", dtype=DataType.FLOAT_VECTOR, dim=self.embedding_engine.embedding_size()
                     ),
                     FieldSchema(name="sparse_embedding", dtype=DataType.SPARSE_FLOAT_VECTOR),
-                    FieldSchema(name="text", dtype=DataType.VARCHAR, max_length=2048, enable_analyzer=True),
+                    FieldSchema(name="verse_text", dtype=DataType.VARCHAR, max_length=2048, enable_analyzer=True),
                     FieldSchema(name="version", dtype=DataType.VARCHAR, max_length=8),
                     FieldSchema(name="book", dtype=DataType.VARCHAR, max_length=32),
                     FieldSchema(name="chapter", dtype=DataType.INT16),
-                    FieldSchema(name="verse", dtype=DataType.INT16),
+                    FieldSchema(name="verse_number", dtype=DataType.INT16),
                 ],
                 auto_id=True,
             )
@@ -289,10 +288,10 @@ class VectorDatabaseBuilder:
 
         # Add sparse (BM25) index if using sparse or hybrid mode
         if self.database_type == "sparse" or self.database_type == "hybrid":
-            # BM25 function generates sparse embeddings from text field
+            # BM25 function generates sparse embeddings from the verse_text field
             bm25_function = Function(
-                name="text_bm25_emb",
-                input_field_names=["text"],
+                name="verse_text_bm25_emb",
+                input_field_names=["verse_text"],
                 output_field_names=["sparse_embedding"],
                 function_type=FunctionType.BM25,
             )
@@ -330,7 +329,7 @@ class VectorDatabaseBuilder:
             for book in bible_globals.IN_ORDER_BOOKS:
                 for chapter in range(1, bible_globals.CHAPTER_SELECTION[book] + 1):
                     # Load chapter JSON file
-                    path = bible_globals.BIBLE_DATA_ROOT.joinpath(collection_name, book, f"{chapter}.json")
+                    path = bible_globals.BIBLE_VERSIONS_ROOT.joinpath(collection_name, book, f"{chapter}.json")
                     if not path.exists():
                         logger.error(f"Bible data file not found: {path}")
                         continue
@@ -341,16 +340,14 @@ class VectorDatabaseBuilder:
                         json_data = json.load(file)
 
                         # Extract verse data, skipping headers
-                        for verse in json_data.keys():
-                            if "header_" in verse:
+                        for verse_number in json_data.keys():
+                            if "header_" in verse_number:
                                 continue
-                            verse_numbers.append(int(verse))
-                            verse_clean_text = json_data[verse]
+                            verse_numbers.append(int(verse_number))
+                            verse_text = json_data[verse_number]
                             # Remove HTML tags for cleaner storage (e.g., <span class="wj">...</span>)
-                            verse_clean_text = (
-                                verse_clean_text.replace('<span class="wj">', "").replace("</span>", "").strip()
-                            )
-                            verse_texts.append(verse_clean_text)
+                            verse_text = verse_text.replace('<span class="wj">', "").replace("</span>", "").strip()
+                            verse_texts.append(verse_text)
 
                         # Generate embeddings for all verses
                         verse_embeddings = self.embedding_engine.embed(
@@ -363,11 +360,11 @@ class VectorDatabaseBuilder:
                             verse_numbers, verse_texts, verse_embeddings
                         ):
                             record = {
-                                "text": verse_text,
+                                "verse_text": verse_text,
                                 "version": collection_name,
                                 "book": book,
                                 "chapter": chapter,
-                                "verse": verse_number,
+                                "verse_number": verse_number,
                             }
                             # Include appropriate embedding(s) based on database type
                             if self.database_type == "dense" or self.database_type == "hybrid":
@@ -417,27 +414,27 @@ class VectorDatabaseQuerier:
         Raises:
             ValueError: If DATABASE_TYPE is not one of: sparse, dense, hybrid
         """
-        # Load Milvus connection configuration
-        milvus_host = str(os.getenv("MILVUS_HOST") or "http://milvus").strip()
-        milvus_port = str(os.getenv("MILVUS_PORT") or "19530").strip()
+        # Load Milvus connection configuration from settings
+        milvus_host = settings.MILVUS_HOST
+        milvus_port = settings.MILVUS_PORT
 
         if not milvus_host.startswith(("http://", "https://")):
             milvus_host = f"http://{milvus_host}"
 
         self.milvus_url = f"{milvus_host}:{milvus_port}"
-        self.milvus_database_name = str(os.getenv("MILVUS_DATABASE_NAME") or "fAIth").strip()
-        self.milvus_username = str(os.getenv("MILVUS_USERNAME") or "root").strip()
-        self.milvus_password = os.getenv("MILVUS_PASSWORD")
+        self.milvus_database_name = settings.MILVUS_DATABASE_NAME
+        self.milvus_username = settings.MILVUS_USERNAME
+        self.milvus_password = settings.MILVUS_PASSWORD
         if not self.milvus_password or self.milvus_password == "CHANGE_ME_use_a_strong_password":
             raise ValueError("MILVUS_PASSWORD environment variable is not set or was set to the default value")
-        self.sparse_weight = float(str(os.getenv("SPARSE_WEIGHT") or 0.2).strip())
-        self.dense_weight = float(str(os.getenv("DENSE_WEIGHT") or 0.8).strip())
+        self.sparse_weight = settings.SPARSE_WEIGHT
+        self.dense_weight = settings.DENSE_WEIGHT
 
         # Initialize embedding engine for query embeddings
         self.embedding_engine = Embedding()
 
         # Validate and load database type (determines search strategy)
-        self.database_type = str(os.getenv("DATABASE_TYPE") or "hybrid").strip().lower()
+        self.database_type = settings.DATABASE_TYPE
         if self.database_type not in ["sparse", "dense", "hybrid"]:
             logger.error(f"Invalid database type: {self.database_type}")
             raise ValueError(
@@ -514,7 +511,7 @@ class VectorDatabaseQuerier:
         """
         Search for verses asynchronously using the configured search strategy.
 
-        For sparse: Uses BM25 keyword matching on text field.
+        For sparse: Uses BM25 keyword matching on verse_text field.
         For dense: Uses HNSW index for semantic similarity search.
         For hybrid: Combines both with weighted rank fusion (BM25 and HNSW).
 
@@ -524,7 +521,7 @@ class VectorDatabaseQuerier:
             limit (int): Maximum number of results to return (default: 10).
 
         Returns:
-            list: Search results with entity metadata (text, book, chapter, verse, version).
+            list: Search results with entity metadata (verse_text, book, chapter, verse_number, version).
 
         Raises:
             Exception: If the search fails.
@@ -561,7 +558,7 @@ class VectorDatabaseQuerier:
                 anns_field="sparse_embedding",
                 limit=limit,
                 search_params=sparse_search_params,
-                output_fields=["version", "book", "chapter", "verse", "text"],
+                output_fields=["version", "book", "chapter", "verse_number", "verse_text"],
             )
             return sparse_results[0]
 
@@ -573,7 +570,7 @@ class VectorDatabaseQuerier:
                 anns_field="dense_embedding",
                 limit=limit,
                 search_params=dense_search_params,
-                output_fields=["version", "book", "chapter", "verse", "text"],
+                output_fields=["version", "book", "chapter", "verse_number", "verse_text"],
             )
             return dense_results[0]
 
@@ -585,7 +582,7 @@ class VectorDatabaseQuerier:
                 reqs=request_types,
                 ranker=WeightedRanker(self.sparse_weight, self.dense_weight),
                 limit=limit,
-                output_fields=["version", "book", "chapter", "verse", "text"],
+                output_fields=["version", "book", "chapter", "verse_number", "verse_text"],
             )
             return hybrid_results[0]
 

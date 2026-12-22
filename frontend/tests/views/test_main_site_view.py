@@ -1,9 +1,10 @@
-import os
+import json
 from datetime import UTC, datetime
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from django.conf import settings
 from django.contrib.auth.models import AnonymousUser
 from django.http import HttpRequest, HttpResponse
 from django.test import SimpleTestCase
@@ -17,22 +18,32 @@ def reset_globals(enabled_versions, default_version, default_book, default_chapt
 
     # Reset the globals to their default values
     bible_globals.BIBLE_DATA_ROOT = None
+    bible_globals.BIBLE_VERSIONS_ROOT = None
+    bible_globals.CROSS_REFERENCES_ROOT = None
     bible_globals.DEFAULT_VERSION = ""
     bible_globals.DEFAULT_BOOK = ""
     bible_globals.DEFAULT_CHAPTER = ""
     bible_globals.VERSION_SELECTION = []
     bible_globals.IN_ORDER_BOOKS = []
+    bible_globals.IN_ORDER_BOOKS_INDEXED = {}
+    bible_globals.IN_ORDER_BOOKS_INDEXED_REVERSED = {}
     bible_globals.CHAPTER_SELECTION = {}
+    bible_globals.CHAPTER_SELECTION_INDEXED = {}
+    bible_globals.CHAPTER_SELECTION_INDEXED_REVERSED = {}
     bible_globals.ALL_VERSES = {}
+    bible_globals.ALL_VERSES_INDEXED = {}
+    bible_globals.ALL_VERSES_INDEXED_REVERSED = {}
+    bible_globals.CROSS_REFERENCES = {}
 
-    # Set the environment variables
-    os.environ["ENABLED_VERSIONS"] = enabled_versions
-    os.environ["DEFAULT_VERSION"] = default_version
-    os.environ["DEFAULT_BOOK"] = default_book
-    os.environ["DEFAULT_CHAPTER"] = default_chapter
+    # Set the settings values that bible_globals reads
+    settings.ENABLED_VERSIONS = json.loads(enabled_versions)
+    settings.DEFAULT_VERSION = default_version
+    settings.DEFAULT_BOOK = default_book
+    settings.DEFAULT_CHAPTER = int(default_chapter)
 
     # Initialize all globals
     bible_globals.set_bible_data_root()
+    bible_globals.set_bible_versions_root()
     bible_globals.set_version_selection()
     bible_globals.set_default_version()
     bible_globals.set_in_order_books()
@@ -131,7 +142,7 @@ async def get_full_view_context(request, all_notes, book, chapter, version, all_
     with (
         patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -179,7 +190,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -259,7 +270,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -339,7 +350,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -421,7 +432,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -482,7 +493,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -543,7 +554,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -604,7 +615,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -665,7 +676,7 @@ class TestFullView(SimpleTestCase):
         # Patch the globals in views module to match what we set up
         with patch.multiple(
             "frontend.views.main_site",
-            BIBLE_DATA_ROOT=bible_globals.BIBLE_DATA_ROOT,
+            BIBLE_VERSIONS_ROOT=bible_globals.BIBLE_VERSIONS_ROOT,
             DEFAULT_VERSION=bible_globals.DEFAULT_VERSION,
             DEFAULT_BOOK=bible_globals.DEFAULT_BOOK,
             DEFAULT_CHAPTER=bible_globals.DEFAULT_CHAPTER,
@@ -810,10 +821,10 @@ class TestFullViewHighlights(SimpleTestCase):
         verses_patch.start()
         self.addCleanup(verses_patch.stop)
 
-    def _note(self, user, beginning, end, color, created_at, verse="16"):
+    def _note(self, user, beginning, end, color, created_at, verse_number="16"):
         """Build a stand-in note with one highlight in the given verse."""
-        note = make_note(user, "Genesis", 1, "bsb", [int(verse)], "a note")
-        note.highlight_coordinates = {verse: {"beginning": beginning, "end": end}}
+        note = make_note(user, "Genesis", 1, "bsb", [int(verse_number)], "a note")
+        note.highlight_coordinates = {verse_number: {"beginning": beginning, "end": end}}
         note.highlight_color = color
         note.created_at = created_at
         return note
@@ -860,7 +871,7 @@ class TestFullViewHighlights(SimpleTestCase):
     @pytest.mark.asyncio
     async def test_only_the_highlighted_verse_changes(self):
         """Verses with no highlight keep their original text."""
-        verses = await self._verses([self._note(self.user, 4, 7, "#FFFF00", EARLIER, verse="16")])
+        verses = await self._verses([self._note(self.user, 4, 7, "#FFFF00", EARLIER, verse_number="16")])
 
         assert verses["17"] == GENESIS_1_VERSES["17"]
 
