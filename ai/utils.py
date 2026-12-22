@@ -1,13 +1,13 @@
 import asyncio
 import json
 import logging
-import os
 from pathlib import Path
 from typing import Any
 
 import httpx
 import markdown
 import wn
+from django.conf import settings
 from django.http import HttpRequest
 
 from fAIth.bible_globals import (
@@ -21,8 +21,8 @@ from fAIth.bible_globals import (
 # Set up logging
 logger = logging.getLogger(__name__)
 
-# The maximum number of cross-references to return for each verse.
-MAX_CROSS_REFERENCES = int(str(os.getenv("MAX_CROSS_REFERENCES", 10)).strip())
+# The maximum number of cross-references to return for each verse, from MAX_CROSS_REFERENCES in settings.py.
+MAX_CROSS_REFERENCES = settings.MAX_CROSS_REFERENCES
 
 
 async def async_read_file(file_path: str | Path, encoding: str = "utf-8") -> str | None:

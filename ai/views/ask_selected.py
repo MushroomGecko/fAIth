@@ -1,7 +1,7 @@
 import logging
-import os
 from pathlib import Path
 
+from django.conf import settings
 from django.http import HttpResponse
 from django.template.loader import render_to_string
 from django.utils.safestring import mark_safe
@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 router = Router()
 
 # Configuration constants
-MILVUS_SEARCH_LIMIT = int(str(os.getenv("MILVUS_SEARCH_LIMIT", 10)).strip())
+MILVUS_SEARCH_LIMIT = settings.MILVUS_SEARCH_LIMIT
 RAW_PROMPTS_DIRECTORY = Path("ai", "llm", "prompts")
 
 

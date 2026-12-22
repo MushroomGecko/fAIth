@@ -33,8 +33,12 @@ logger = logging.getLogger(__name__)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+# ---------- DJANGO CONFIG ---------- #
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = derive_boolean_from_string(os.getenv("DJANGO_DEBUG", "False"))
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
@@ -105,9 +109,6 @@ if not USERNAME_HMAC_KEY or USERNAME_HMAC_KEY == "CHANGE_ME_use_a_long_random_ke
 if len(USERNAME_HMAC_KEY) < 32:
     raise ValueError("USERNAME_HMAC_KEY must be at least 32 characters long")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = derive_boolean_from_string(os.getenv("DJANGO_DEBUG", "False"))
-
 ALLOWED_HOSTS = json.loads(str(os.getenv("DJANGO_ALLOWED_HOSTS") or '["127.0.0.1", "localhost"]').strip())
 
 # HTTPS settings. Turn these on only once the site is served over HTTPS, because they break plain-HTTP access.
@@ -123,18 +124,39 @@ SECURE_HSTS_SECONDS = 3600 if DJANGO_HTTPS else 0
 if DJANGO_HTTPS:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
-# Where @login_required sends anonymous users. Matches the login route in backend/views/accounts/login.py.
-LOGIN_URL = "/accounts/login/"
-# Where users go after a successful login when there is no safe "next" page (see get_next_url in backend/utils/login.py).
-LOGIN_REDIRECT_URL = "/"
-# Where users go after logout.
-LOGOUT_REDIRECT_URL = "/"
+# Number of reverse proxies between the internet and this app. Set DJANGO_TRUSTED_PROXY_COUNT to match the deployment.
+# Leave it at 0 when there is no proxy, so the client address is taken from REMOTE_ADDR.
+TRUSTED_PROXY_COUNT = int(os.getenv("DJANGO_TRUSTED_PROXY_COUNT", "0"))
 
 
-# Wordnet configuration
+# ---------- BIBLE CONFIG ---------- #
+# Bible configuration (see fAIth/bible_globals.py and ai/utils.py)
+# The Bible versions to enable, as a JSON list. Leave empty to enable all versions.
+ENABLED_VERSIONS = json.loads(str(os.getenv("ENABLED_VERSIONS", "[]")).strip())
+# The Bible version shown when a user first opens the site. Must be in ENABLED_VERSIONS when that list is set.
+DEFAULT_VERSION = str(os.getenv("DEFAULT_VERSION", "bsb")).strip()
+# The book shown when a user first opens the site. Must be a book in the default version.
+DEFAULT_BOOK = str(os.getenv("DEFAULT_BOOK", "Genesis")).strip()
+# The chapter shown when a user first opens the site. Must be a chapter in the default book.
+DEFAULT_CHAPTER = int(str(os.getenv("DEFAULT_CHAPTER", "1")).strip())
+
+# The maximum number of cross-references to return for each verse.
+MAX_CROSS_REFERENCES = int(str(os.getenv("MAX_CROSS_REFERENCES", "10")).strip())
+# The minimum score (votes) a cross-reference must have to be returned.
+MIN_CROSS_REFERENCE_VOTES = int(str(os.getenv("MIN_CROSS_REFERENCE_VOTES", "0")).strip())
+
+
+# ---------- SEARXNG CONFIG ---------- #
+# SearXNG configuration (see frontend/views/main_site.py and ai/views/)
+# Enables the SearXNG-backed web and image search features.
+SEARXNG_ENABLED = derive_boolean_from_string(os.getenv("SEARXNG_ENABLED", "False"))
+# The number of results to request from SearXNG for each image search.
+SEARXNG_IMAGE_LIMIT = int(str(os.getenv("SEARXNG_IMAGE_LIMIT", 10)).strip())
+
+
+# ---------- WORDNET CONFIG ---------- #
 # Github: https://github.com/goodmami/wn
 # Documentation: https://wn.readthedocs.io/en/latest/
-
 WORDNET_DOWNLOAD_VERSION = os.getenv("WORDNET_DOWNLOAD_VERSION", "").strip()
 WN_DATA_DIR = os.getenv("WN_DATA_DIR", "").strip()
 WORDNET_ENABLED = False
@@ -158,6 +180,92 @@ if WORDNET_DOWNLOAD_VERSION:
         logger.error(f"Error downloading or finding Wordnet data: {e}")
         raise
 
+
+# ---------- POSTGRESQL CONFIG ---------- #
+# Database
+# https://docs.djangoproject.com/en/5.2/ref/settings/#databases
+postgres_host = str(os.getenv("POSTGRES_HOST") or "postgres").strip()
+postgres_port = str(os.getenv("POSTGRES_PORT") or "5432").strip()
+postgres_user = str(os.getenv("POSTGRES_USER") or "faith_user").strip()
+postgres_password = os.getenv("POSTGRES_PASSWORD")
+postgres_database = str(os.getenv("POSTGRES_DATABASE") or "faith_db").strip()
+
+if not postgres_password or postgres_password == "CHANGE_ME_use_a_strong_password":
+    raise ValueError("POSTGRES_PASSWORD environment variable is not set or was set to the default value")
+
+# If Postgres host is a valid URL, remove the protocol prefix to make it a valid Django database host URI
+if postgres_host.startswith(("http://", "https://")):
+    postgres_host = postgres_host.replace("http://", "").replace("https://", "")
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "HOST": postgres_host,
+        "PORT": postgres_port,
+        "USER": postgres_user,
+        "PASSWORD": postgres_password,
+        "NAME": postgres_database,
+    }
+}
+
+
+# ---------- MILVUS ---------- #
+# Milvus configuration (see ai/vdb/milvus_db.py and ai/views/)
+# Host can be a bare hostname or a full URL. ai/vdb/milvus_db.py adds http:// when no scheme is given.
+MILVUS_HOST = str(os.getenv("MILVUS_HOST") or "http://milvus").strip()
+# Port used to reach Milvus. Combined with MILVUS_HOST to build the connection URL.
+MILVUS_PORT = str(os.getenv("MILVUS_PORT") or "19530").strip()
+# Name of the Milvus database that holds the Bible collections.
+MILVUS_DATABASE_NAME = str(os.getenv("MILVUS_DATABASE_NAME") or "fAIth").strip()
+# Username used to log in to Milvus.
+MILVUS_USERNAME = str(os.getenv("MILVUS_USERNAME") or "root").strip()
+# Password used to log in to Milvus. Required. Must not be the default placeholder value.
+MILVUS_PASSWORD = os.getenv("MILVUS_PASSWORD")
+
+# Database type: "sparse" (BM25 lexical search only), "dense" (vector search only), or "hybrid" (both)
+DATABASE_TYPE = str(os.getenv("DATABASE_TYPE") or "hybrid").strip().lower()
+# How much influence vector search and lexical search have on hybrid results. Only used when DATABASE_TYPE is "hybrid".
+DENSE_WEIGHT = float(str(os.getenv("DENSE_WEIGHT") or 0.8).strip())
+SPARSE_WEIGHT = float(str(os.getenv("SPARSE_WEIGHT") or 0.2).strip())
+# The number of results to request from Milvus for each search.
+MILVUS_SEARCH_LIMIT = int(str(os.getenv("MILVUS_SEARCH_LIMIT", 10)).strip())
+
+
+# ---------- EMBEDDING MODEL ---------- #
+# Embedding model configuration (see ai/vdb/embedding.py)
+# OpenAI-compatible endpoint for the embedding service. Required.
+BASE_EMBEDDING_URL = str(os.getenv("BASE_EMBEDDING_URL") or "").strip()
+# API key sent to the embedding service. Can be empty for local services.
+EMBEDDING_API_KEY = str(os.getenv("EMBEDDING_API_KEY") or "").strip()
+
+# The model ID sent to the embedding service. Falls back to the Qwen default when empty.
+EMBEDDING_MODEL_ID = str(os.getenv("EMBEDDING_MODEL_ID") or "Qwen/Qwen3-Embedding-0.6B").strip()
+# Template applied to documents before embedding. Use {text} for the document. Optional.
+EMBEDDING_MODEL_DOCUMENT_PROMPT = str(os.getenv("EMBEDDING_MODEL_DOCUMENT_PROMPT") or "").strip()
+# Template applied to search queries before embedding. Use {text} for the query. Optional.
+EMBEDDING_MODEL_QUERY_PROMPT = str(os.getenv("EMBEDDING_MODEL_QUERY_PROMPT") or "").strip()
+
+
+# ---------- LLM MODEL ---------- #
+# LLM configuration (see ai/llm/completions.py)
+# OpenAI-compatible endpoint for the LLM service. Required.
+BASE_LLM_URL = str(os.getenv("BASE_LLM_URL") or "").strip()
+# API key sent to the LLM service. Can be empty for local services.
+LLM_API_KEY = str(os.getenv("LLM_API_KEY") or "").strip()
+
+# The model ID sent to the LLM service. Falls back to the Qwen default when empty.
+LLM_MODEL_ID = str(os.getenv("LLM_MODEL_ID") or "unsloth/Qwen3.5-4B-GGUF:Q4_K_M").strip()
+# JSON object of model-specific parameters, such as enable_thinking. Parsed here so the rest of the app gets a dict.
+LLM_MODEL_ARGUMENTS = json.loads(str(os.getenv("LLM_MODEL_ARGUMENTS") or "{}").strip())
+
+
+# ---------- DJANGO APP CONFIG ---------- #
+# Where @login_required sends anonymous users. Matches the login route in backend/views/accounts/login.py.
+LOGIN_URL = "/accounts/login/"
+# Where users go after a successful login when there is no safe "next" page (see get_next_url in backend/utils/login.py).
+LOGIN_REDIRECT_URL = "/"
+# Where users go after logout.
+LOGOUT_REDIRECT_URL = "/"
 
 # Application definition
 
@@ -216,34 +324,6 @@ WSGI_APPLICATION = "fAIth.wsgi.application"
 ASGI_APPLICATION = "fAIth.asgi.application"
 
 
-# Database
-# https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-
-postgres_host = str(os.getenv("POSTGRES_HOST") or "postgres").strip()
-postgres_port = str(os.getenv("POSTGRES_PORT") or "5432").strip()
-postgres_user = str(os.getenv("POSTGRES_USER") or "faith_user").strip()
-postgres_password = os.getenv("POSTGRES_PASSWORD")
-postgres_database = str(os.getenv("POSTGRES_DATABASE") or "faith_db").strip()
-
-if not postgres_password or postgres_password == "CHANGE_ME_use_a_strong_password":
-    raise ValueError("POSTGRES_PASSWORD environment variable is not set or was set to the default value")
-
-# If Postgres host is a valid URL, remove the protocol prefix to make it a valid Django database host URI
-if postgres_host.startswith(("http://", "https://")):
-    postgres_host = postgres_host.replace("http://", "").replace("https://", "")
-
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "HOST": postgres_host,
-        "PORT": postgres_port,
-        "USER": postgres_user,
-        "PASSWORD": postgres_password,
-        "NAME": postgres_database,
-    }
-}
-
-
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
 
@@ -280,9 +360,6 @@ AUTHENTICATION_BACKENDS = [
     "backend.utils.authentication.AxesLockoutBackend",
     "django.contrib.auth.backends.ModelBackend",
 ]
-# Number of reverse proxies between the internet and this app. Set DJANGO_TRUSTED_PROXY_COUNT to match the deployment.
-# Leave it at 0 when there is no proxy, so the client address is taken from REMOTE_ADDR.
-TRUSTED_PROXY_COUNT = int(os.getenv("DJANGO_TRUSTED_PROXY_COUNT", "0"))
 
 
 def axes_ip_identifier(request):

@@ -1,7 +1,8 @@
 import asyncio
 import logging
-import os
 from collections import defaultdict
+
+from django.conf import settings
 
 from backend.models.drawing import Drawing
 from backend.models.note import Note
@@ -15,7 +16,6 @@ from fAIth.bible_globals import (
     IN_ORDER_BOOKS,
     VERSION_SELECTION,
 )
-from fAIth.function_globals import derive_boolean_from_string
 from fAIth.settings import WORDNET_ENABLED
 from frontend.utils.highlight import apply_highlights
 from frontend.utils.render import async_redirect, async_render
@@ -24,7 +24,7 @@ from frontend.utils.render import async_redirect, async_render
 logger = logging.getLogger(__name__)
 
 # Frontend global variables
-SEARXNG_ENABLED = derive_boolean_from_string(os.getenv("SEARXNG_ENABLED", "False"))
+SEARXNG_ENABLED = settings.SEARXNG_ENABLED
 
 CONTROL_VARIABLES = {
     "SEARXNG_ENABLED": SEARXNG_ENABLED,

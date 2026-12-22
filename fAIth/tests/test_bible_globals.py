@@ -1,11 +1,10 @@
-import os
 import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
 from django.conf import settings
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, override_settings
 
 # Import the global functions
 import fAIth.bible_globals as bible_globals
@@ -134,7 +133,7 @@ class TestSetVersionSelection(SimpleTestCase):
         return mock
 
     # Success tests
-    @patch.dict(os.environ, {"ENABLED_VERSIONS": '["bsb", "web"]'})
+    @override_settings(ENABLED_VERSIONS=["bsb", "web"])
     def test_set_version_selection_all_versions_found(self):
         reset_bible_globals()
         mock_versions = [self.create_mock_version("bsb"), self.create_mock_version("web")]
@@ -146,7 +145,7 @@ class TestSetVersionSelection(SimpleTestCase):
             assert "bsb" in bible_globals.VERSION_SELECTION
             assert "web" in bible_globals.VERSION_SELECTION
 
-    @patch.dict(os.environ, {"ENABLED_VERSIONS": '["bsb"]'})
+    @override_settings(ENABLED_VERSIONS=["bsb"])
     def test_set_version_selection_one_version_only(self):
         reset_bible_globals()
         mock_versions = [self.create_mock_version("bsb"), self.create_mock_version("web")]
@@ -158,7 +157,7 @@ class TestSetVersionSelection(SimpleTestCase):
             assert bible_globals.VERSION_SELECTION == ["bsb"]
             assert "web" not in bible_globals.VERSION_SELECTION
 
-    @patch.dict(os.environ, {"ENABLED_VERSIONS": '["bsb", "not_a_version"]'})
+    @override_settings(ENABLED_VERSIONS=["bsb", "not_a_version"])
     def test_set_version_selection_one_version_not_found(self):
         reset_bible_globals()
         mock_versions = [self.create_mock_version("bsb"), self.create_mock_version("web")]
@@ -170,7 +169,7 @@ class TestSetVersionSelection(SimpleTestCase):
             assert "bsb" in bible_globals.VERSION_SELECTION
             assert "not_a_version" not in bible_globals.VERSION_SELECTION
 
-    @patch.dict(os.environ, {"ENABLED_VERSIONS": '["not_a_version_1", "not_a_version_2"]'})
+    @override_settings(ENABLED_VERSIONS=["not_a_version_1", "not_a_version_2"])
     def test_set_version_selection_no_versions_found(self):
         reset_bible_globals()
         mock_versions = [self.create_mock_version("bsb"), self.create_mock_version("web")]
@@ -182,7 +181,7 @@ class TestSetVersionSelection(SimpleTestCase):
             assert "bsb" in bible_globals.VERSION_SELECTION
             assert "web" in bible_globals.VERSION_SELECTION
 
-    @patch.dict(os.environ, {"ENABLED_VERSIONS": "[]"})
+    @override_settings(ENABLED_VERSIONS=[])
     def test_set_version_selection_no_selected_versions(self):
         reset_bible_globals()
         mock_versions = [self.create_mock_version("bsb"), self.create_mock_version("web")]
@@ -215,7 +214,7 @@ class TestSetDefaultVersion(SimpleTestCase):
     """Tests for set_default_version function."""
 
     # Success tests
-    @patch.dict(os.environ, {"DEFAULT_VERSION": "web"})
+    @override_settings(DEFAULT_VERSION="web")
     def test_set_default_version_in_selection(self):
         """Test that set_default_version sets the global variable to the default version."""
         reset_bible_globals()
@@ -224,7 +223,7 @@ class TestSetDefaultVersion(SimpleTestCase):
         # Should set DEFAULT_VERSION to the global variable
         assert bible_globals.DEFAULT_VERSION == "web"
 
-    @patch.dict(os.environ, {"DEFAULT_VERSION": "not_a_version"})
+    @override_settings(DEFAULT_VERSION="not_a_version")
     def test_set_default_version_not_in_selection(self):
         """Test that set_default_version throws an error when the default version is not in the selection."""
         reset_bible_globals()
@@ -396,7 +395,7 @@ class TestSetDefaultBook(SimpleTestCase):
     """Tests for set_default_book function."""
 
     # Success tests
-    @patch.dict(os.environ, {"DEFAULT_BOOK": "Genesis"})
+    @override_settings(DEFAULT_BOOK="Genesis")
     def test_set_default_book_in_selection(self):
         """Test that set_default_book sets the global variable to the default book."""
         reset_bible_globals()
@@ -405,7 +404,7 @@ class TestSetDefaultBook(SimpleTestCase):
         # Should set DEFAULT_BOOK to the global variable
         assert bible_globals.DEFAULT_BOOK == "Genesis"
 
-    @patch.dict(os.environ, {"DEFAULT_BOOK": "not_a_book"})
+    @override_settings(DEFAULT_BOOK="not_a_book")
     def test_set_default_book_not_in_selection(self):
         """Test that set_default_book throws an error when the default book is not in the selection."""
         reset_bible_globals()
@@ -728,7 +727,7 @@ class TestSetDefaultChapter(SimpleTestCase):
     }
 
     # BSB tests
-    @patch.dict(os.environ, {"DEFAULT_CHAPTER": "1"})
+    @override_settings(DEFAULT_CHAPTER=1)
     def test_set_default_chapter_bsb_first_chapter_success(self):
         """Test that set_default_chapter sets the global variable to the first chapter."""
         reset_bible_globals()
@@ -754,11 +753,11 @@ class TestSetDefaultChapter(SimpleTestCase):
         bible_globals.set_chapter_selection()
         for book in self.books_with_chapters:
             bible_globals.DEFAULT_BOOK = book
-            with patch.dict(os.environ, {"DEFAULT_CHAPTER": str(self.books_with_chapters[book])}):
+            with override_settings(DEFAULT_CHAPTER=self.books_with_chapters[book]):
                 bible_globals.set_default_chapter()
                 assert bible_globals.DEFAULT_CHAPTER == self.books_with_chapters[book]
 
-    @patch.dict(os.environ, {"DEFAULT_CHAPTER": "999"})
+    @override_settings(DEFAULT_CHAPTER=999)
     def test_set_default_chapter_bsb_chapter_not_in_range(self):
         """Test that set_default_chapter fails if the chapter is not in the range."""
         reset_bible_globals()
@@ -774,7 +773,7 @@ class TestSetDefaultChapter(SimpleTestCase):
                 bible_globals.set_default_chapter()
 
     # WEB tests
-    @patch.dict(os.environ, {"DEFAULT_CHAPTER": "1"})
+    @override_settings(DEFAULT_CHAPTER=1)
     def test_set_default_chapter_web_first_chapter_success(self):
         """Test that set_default_chapter sets the global variable to the first chapter."""
         reset_bible_globals()
@@ -800,11 +799,11 @@ class TestSetDefaultChapter(SimpleTestCase):
         bible_globals.set_chapter_selection()
         for book in self.books_with_chapters:
             bible_globals.DEFAULT_BOOK = book
-            with patch.dict(os.environ, {"DEFAULT_CHAPTER": str(self.books_with_chapters[book])}):
+            with override_settings(DEFAULT_CHAPTER=self.books_with_chapters[book]):
                 bible_globals.set_default_chapter()
                 assert bible_globals.DEFAULT_CHAPTER == self.books_with_chapters[book]
 
-    @patch.dict(os.environ, {"DEFAULT_CHAPTER": "999"})
+    @override_settings(DEFAULT_CHAPTER=999)
     def test_set_default_chapter_web_chapter_not_in_range(self):
         """Test that set_default_chapter fails if the chapter is not in the range."""
         reset_bible_globals()
@@ -820,7 +819,7 @@ class TestSetDefaultChapter(SimpleTestCase):
                 bible_globals.set_default_chapter()
 
     # Error tests
-    @patch.dict(os.environ, {"DEFAULT_CHAPTER": "1"})
+    @override_settings(DEFAULT_CHAPTER=1)
     def test_set_default_chapter_book_error_thrown(self):
         """Test that set_default_chapter throws an error when an error occurs."""
         reset_bible_globals()
@@ -836,7 +835,7 @@ class TestSetDefaultChapter(SimpleTestCase):
         with pytest.raises(ValueError):
             bible_globals.set_default_chapter()
 
-    @patch.dict(os.environ, {"DEFAULT_CHAPTER": "1"})
+    @override_settings(DEFAULT_CHAPTER=1)
     def test_set_default_chapter_book_not_in_selection(self):
         """Test that set_default_chapter fails if the book is not in CHAPTER_SELECTION."""
         reset_bible_globals()

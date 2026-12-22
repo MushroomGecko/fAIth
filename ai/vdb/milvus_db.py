@@ -1,8 +1,8 @@
 import inspect
 import json
 import logging
-import os
 
+from django.conf import settings
 from pymilvus import (
     AnnSearchRequest,
     AsyncMilvusClient,
@@ -46,10 +46,9 @@ class VectorDatabaseBuilder:
         Raises:
             ValueError: If DATABASE_TYPE is not one of: sparse, dense, hybrid
         """
-        # Load Milvus connection configuration
-        # Use pre-computed Milvus URL from docker-compose or environment
-        milvus_host = str(os.getenv("MILVUS_HOST") or "http://milvus").strip()
-        milvus_port = str(os.getenv("MILVUS_PORT") or "19530").strip()
+        # Load Milvus connection configuration from settings
+        milvus_host = settings.MILVUS_HOST
+        milvus_port = settings.MILVUS_PORT
 
         # Validate Milvus host and port
         if not milvus_host or not milvus_port:
@@ -61,9 +60,9 @@ class VectorDatabaseBuilder:
             milvus_host = f"http://{milvus_host}"
 
         self.milvus_url = f"{milvus_host}:{milvus_port}"
-        self.milvus_database_name = str(os.getenv("MILVUS_DATABASE_NAME") or "fAIth").strip()
-        self.milvus_username = str(os.getenv("MILVUS_USERNAME") or "root").strip()
-        self.milvus_password = os.getenv("MILVUS_PASSWORD")
+        self.milvus_database_name = settings.MILVUS_DATABASE_NAME
+        self.milvus_username = settings.MILVUS_USERNAME
+        self.milvus_password = settings.MILVUS_PASSWORD
         if not self.milvus_password or self.milvus_password == "CHANGE_ME_use_a_strong_password":
             raise ValueError("MILVUS_PASSWORD environment variable is not set or was set to the default value")
 
@@ -71,7 +70,7 @@ class VectorDatabaseBuilder:
         self.embedding_engine = Embedding()
 
         # Validate and load database type (determines schema and indexing strategy)
-        self.database_type = str(os.getenv("DATABASE_TYPE") or "hybrid").strip().lower()
+        self.database_type = settings.DATABASE_TYPE
         if self.database_type not in ["sparse", "dense", "hybrid"]:
             logger.error(f"Invalid database type: {self.database_type}")
             raise ValueError(
@@ -415,27 +414,27 @@ class VectorDatabaseQuerier:
         Raises:
             ValueError: If DATABASE_TYPE is not one of: sparse, dense, hybrid
         """
-        # Load Milvus connection configuration
-        milvus_host = str(os.getenv("MILVUS_HOST") or "http://milvus").strip()
-        milvus_port = str(os.getenv("MILVUS_PORT") or "19530").strip()
+        # Load Milvus connection configuration from settings
+        milvus_host = settings.MILVUS_HOST
+        milvus_port = settings.MILVUS_PORT
 
         if not milvus_host.startswith(("http://", "https://")):
             milvus_host = f"http://{milvus_host}"
 
         self.milvus_url = f"{milvus_host}:{milvus_port}"
-        self.milvus_database_name = str(os.getenv("MILVUS_DATABASE_NAME") or "fAIth").strip()
-        self.milvus_username = str(os.getenv("MILVUS_USERNAME") or "root").strip()
-        self.milvus_password = os.getenv("MILVUS_PASSWORD")
+        self.milvus_database_name = settings.MILVUS_DATABASE_NAME
+        self.milvus_username = settings.MILVUS_USERNAME
+        self.milvus_password = settings.MILVUS_PASSWORD
         if not self.milvus_password or self.milvus_password == "CHANGE_ME_use_a_strong_password":
             raise ValueError("MILVUS_PASSWORD environment variable is not set or was set to the default value")
-        self.sparse_weight = float(str(os.getenv("SPARSE_WEIGHT") or 0.2).strip())
-        self.dense_weight = float(str(os.getenv("DENSE_WEIGHT") or 0.8).strip())
+        self.sparse_weight = settings.SPARSE_WEIGHT
+        self.dense_weight = settings.DENSE_WEIGHT
 
         # Initialize embedding engine for query embeddings
         self.embedding_engine = Embedding()
 
         # Validate and load database type (determines search strategy)
-        self.database_type = str(os.getenv("DATABASE_TYPE") or "hybrid").strip().lower()
+        self.database_type = settings.DATABASE_TYPE
         if self.database_type not in ["sparse", "dense", "hybrid"]:
             logger.error(f"Invalid database type: {self.database_type}")
             raise ValueError(

@@ -19,7 +19,6 @@ Global Variables:
 
 import json
 import logging
-import os
 
 from django.conf import settings
 
@@ -183,8 +182,7 @@ def set_version_selection():
             logger.error("'BIBLE_VERSIONS_ROOT' is not set or does not exist. Cannot set 'VERSION_SELECTION'.")
             raise ValueError("'BIBLE_VERSIONS_ROOT' is not set or does not exist. Cannot set 'VERSION_SELECTION'.")
 
-        # Get enabled versions from environment or use empty list
-        enabled_versions = json.loads(str(os.getenv("ENABLED_VERSIONS", "[]")).strip())
+        enabled_versions = settings.ENABLED_VERSIONS
         available_versions = [item.name for item in BIBLE_VERSIONS_ROOT.iterdir()]
 
         # Filter to only versions that exist in filesystem
@@ -231,8 +229,8 @@ def set_default_version():
             logger.error("'VERSION_SELECTION' is not set. Cannot set 'DEFAULT_VERSION'.")
             raise ValueError("'VERSION_SELECTION' is not set. Cannot set 'DEFAULT_VERSION'.")
 
-        # Get default version from environment or use 'bsb' as fallback
-        DEFAULT_VERSION = str(os.getenv("DEFAULT_VERSION", "bsb")).strip()
+        # Get default version from settings
+        DEFAULT_VERSION = settings.DEFAULT_VERSION
         if DEFAULT_VERSION not in VERSION_SELECTION:
             logger.warning(
                 f"Default version {DEFAULT_VERSION} is not in the list of available versions. Defaulting to first version in the list."
@@ -354,8 +352,8 @@ def set_default_book():
             logger.error("'IN_ORDER_BOOKS' is not set. Cannot set 'DEFAULT_BOOK'.")
             raise ValueError("'IN_ORDER_BOOKS' is not set. Cannot set 'DEFAULT_BOOK'.")
 
-        # Get default book from environment or use 'Genesis' as fallback
-        DEFAULT_BOOK = str(os.getenv("DEFAULT_BOOK", "Genesis")).strip()
+        # Get default book from settings
+        DEFAULT_BOOK = settings.DEFAULT_BOOK
         if DEFAULT_BOOK not in IN_ORDER_BOOKS:
             logger.warning(
                 f"Default book {DEFAULT_BOOK} is not in the list of available books. Defaulting to first book in the list."
@@ -458,8 +456,8 @@ def set_default_chapter():
             logger.error("'DEFAULT_BOOK' is not set. Cannot set 'DEFAULT_CHAPTER'.")
             raise ValueError("'DEFAULT_BOOK' is not set. Cannot set 'DEFAULT_CHAPTER'.")
 
-        # Get default chapter from environment or use 1 as fallback
-        DEFAULT_CHAPTER = int(str(os.getenv("DEFAULT_CHAPTER", "1")).strip())
+        # Get default chapter from settings
+        DEFAULT_CHAPTER = settings.DEFAULT_CHAPTER
         if DEFAULT_BOOK not in CHAPTER_SELECTION:
             logger.error(
                 f"'DEFAULT_BOOK' {DEFAULT_BOOK} is not in the list of available books. 'DEFAULT_CHAPTER' cannot be set."

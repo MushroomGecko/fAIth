@@ -1,9 +1,7 @@
-import json
-import os
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, override_settings
 
 from ai.llm.completions import Completions
 
@@ -14,11 +12,7 @@ class TestCompletionsInit(SimpleTestCase):
 
     def test_completions_init_with_env_variables_local_mode(self):
         """Test that Completions initializes correctly in local mode (LLM_PORT set)."""
-        with patch.dict(
-            os.environ,
-            {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "http://llm:11436/v1", "LLM_API_KEY": "test-key"},
-            clear=True,
-        ):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1", LLM_API_KEY="test-key"):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client:
                 completions = Completions()
 
@@ -29,10 +23,8 @@ class TestCompletionsInit(SimpleTestCase):
 
     def test_completions_init_with_env_variables_api_mode(self):
         """Test that Completions initializes correctly in API mode (BASE_LLM_URL set)."""
-        with patch.dict(
-            os.environ,
-            {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "https://openrouter.ai/api/v1", "LLM_API_KEY": "sk-or-key"},
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model", BASE_LLM_URL="https://openrouter.ai/api/v1", LLM_API_KEY="sk-or-key"
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client:
                 completions = Completions()
@@ -44,7 +36,7 @@ class TestCompletionsInit(SimpleTestCase):
 
     def test_completions_init_with_default_model_local_mode(self):
         """Test that Completions uses default model when not specified in local mode."""
-        with patch.dict(os.environ, {"BASE_LLM_URL": "http://llm:11436/v1"}, clear=True):
+        with override_settings(LLM_MODEL_ID="unsloth/Qwen3.5-4B-GGUF:Q4_K_M", BASE_LLM_URL="http://llm:11436/v1"):
             with patch("ai.llm.completions.AsyncOpenAI"):
                 completions = Completions()
 
@@ -52,7 +44,9 @@ class TestCompletionsInit(SimpleTestCase):
 
     def test_completions_init_with_default_model_api_mode(self):
         """Test that Completions uses default model when not specified in API mode."""
-        with patch.dict(os.environ, {"BASE_LLM_URL": "https://openrouter.ai/api/v1"}, clear=True):
+        with override_settings(
+            LLM_MODEL_ID="unsloth/Qwen3.5-4B-GGUF:Q4_K_M", BASE_LLM_URL="https://openrouter.ai/api/v1"
+        ):
             with patch("ai.llm.completions.AsyncOpenAI"):
                 completions = Completions()
 
@@ -60,7 +54,7 @@ class TestCompletionsInit(SimpleTestCase):
 
     def test_completions_init_with_url_local_mode(self):
         """Test that Completions constructs correct URL in local mode (LLM_PORT set)."""
-        with patch.dict(os.environ, {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "http://llm:11436/v1"}, clear=True):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1", LLM_API_KEY=""):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client:
                 Completions()
 
@@ -70,10 +64,8 @@ class TestCompletionsInit(SimpleTestCase):
 
     def test_completions_init_with_url_api_mode(self):
         """Test that Completions uses BASE_LLM_URL when LLM_PORT is not set (API mode)."""
-        with patch.dict(
-            os.environ,
-            {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "https://openrouter.ai/api/v1", "LLM_API_KEY": "sk-or-key"},
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model", BASE_LLM_URL="https://openrouter.ai/api/v1", LLM_API_KEY="sk-or-key"
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client:
                 Completions()
@@ -84,7 +76,7 @@ class TestCompletionsInit(SimpleTestCase):
 
     def test_completions_init_without_model_raises_error(self):
         """Test that Completions raises error when model ID is not set."""
-        with patch.dict(os.environ, {"LLM_MODEL_ID": ""}, clear=True):
+        with override_settings(LLM_MODEL_ID="", BASE_LLM_URL="http://llm:11436/v1"):
             with patch("ai.llm.completions.logger") as mock_logger:
                 with pytest.raises(ValueError):
                     Completions()
@@ -93,7 +85,7 @@ class TestCompletionsInit(SimpleTestCase):
 
     def test_completions_init_without_url_raises_error(self):
         """Test that Completions raises error when neither LLM_PORT nor BASE_LLM_URL is set."""
-        with patch.dict(os.environ, {"LLM_MODEL_ID": "test-model"}, clear=True):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL=""):
             with patch("ai.llm.completions.logger") as mock_logger:
                 with pytest.raises(ValueError, match="Base LLM URL is not set"):
                     Completions()
@@ -102,7 +94,7 @@ class TestCompletionsInit(SimpleTestCase):
 
     def test_completions_init_creates_async_client_local_mode(self):
         """Test that Completions creates an AsyncOpenAI client in local mode."""
-        with patch.dict(os.environ, {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "http://llm:11436/v1"}, clear=True):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1"):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 completions = Completions()
 
@@ -111,14 +103,7 @@ class TestCompletionsInit(SimpleTestCase):
 
     def test_completions_init_creates_async_client_api_mode(self):
         """Test that Completions creates an AsyncOpenAI client in API mode."""
-        with patch.dict(
-            os.environ,
-            {
-                "LLM_MODEL_ID": "test-model",
-                "BASE_LLM_URL": "https://openrouter.ai/api/v1",
-            },
-            clear=True,
-        ):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="https://openrouter.ai/api/v1"):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 completions = Completions()
 
@@ -132,7 +117,7 @@ class TestCompletionsMethod(SimpleTestCase):
 
     async def test_completions_success_local_mode(self):
         """Test that completions method successfully generates a response in local mode."""
-        with patch.dict(os.environ, {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "http://llm:11436/v1"}, clear=True):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1"):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
                 mock_client_class.return_value = mock_client
@@ -151,10 +136,8 @@ class TestCompletionsMethod(SimpleTestCase):
 
     async def test_completions_success_api_mode(self):
         """Test that completions method successfully generates a response in API mode."""
-        with patch.dict(
-            os.environ,
-            {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "https://openrouter.ai/api/v1", "LLM_API_KEY": "sk-or-key"},
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model", BASE_LLM_URL="https://openrouter.ai/api/v1", LLM_API_KEY="sk-or-key"
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
@@ -174,7 +157,7 @@ class TestCompletionsMethod(SimpleTestCase):
 
     async def test_completions_message_formatting_local_mode(self):
         """Test that completions correctly formats messages in local mode."""
-        with patch.dict(os.environ, {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "http://llm:11436/v1"}, clear=True):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1"):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
                 mock_client_class.return_value = mock_client
@@ -201,10 +184,8 @@ class TestCompletionsMethod(SimpleTestCase):
 
     async def test_completions_message_formatting_api_mode(self):
         """Test that completions correctly formats messages in API mode."""
-        with patch.dict(
-            os.environ,
-            {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "https://openrouter.ai/api/v1", "LLM_API_KEY": "sk-or-key"},
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model", BASE_LLM_URL="https://openrouter.ai/api/v1", LLM_API_KEY="sk-or-key"
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
@@ -232,7 +213,7 @@ class TestCompletionsMethod(SimpleTestCase):
 
     async def test_completions_uses_correct_model_local_mode(self):
         """Test that completions uses the correct model in local mode."""
-        with patch.dict(os.environ, {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "http://llm:11436/v1"}, clear=True):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1"):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
                 mock_client_class.return_value = mock_client
@@ -251,10 +232,8 @@ class TestCompletionsMethod(SimpleTestCase):
 
     async def test_completions_uses_correct_model_api_mode(self):
         """Test that completions uses the correct model in API mode."""
-        with patch.dict(
-            os.environ,
-            {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "https://openrouter.ai/api/v1", "LLM_API_KEY": "sk-or-key"},
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model", BASE_LLM_URL="https://openrouter.ai/api/v1", LLM_API_KEY="sk-or-key"
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
@@ -274,11 +253,7 @@ class TestCompletionsMethod(SimpleTestCase):
 
     async def test_completions_with_blank_extra_body_local_mode(self):
         """Test that completions handles blank extra_body (empty dict) correctly in local mode."""
-        with patch.dict(
-            os.environ,
-            {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "http://llm:11436/v1", "LLM_MODEL_ARGUMENTS": "{}"},
-            clear=True,
-        ):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1", LLM_MODEL_ARGUMENTS={}):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
                 mock_client_class.return_value = mock_client
@@ -299,15 +274,11 @@ class TestCompletionsMethod(SimpleTestCase):
 
     async def test_completions_with_blank_extra_body_api_mode(self):
         """Test that completions handles blank extra_body (empty dict) correctly in API mode."""
-        with patch.dict(
-            os.environ,
-            {
-                "LLM_MODEL_ID": "test-model",
-                "BASE_LLM_URL": "https://openrouter.ai/api/v1",
-                "LLM_API_KEY": "sk-or-key",
-                "LLM_MODEL_ARGUMENTS": "{}",
-            },
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model",
+            BASE_LLM_URL="https://openrouter.ai/api/v1",
+            LLM_API_KEY="sk-or-key",
+            LLM_MODEL_ARGUMENTS={},
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
@@ -330,14 +301,8 @@ class TestCompletionsMethod(SimpleTestCase):
     async def test_completions_with_filled_extra_body_local_mode(self):
         """Test that completions correctly passes filled extra_body with model arguments in local mode."""
         model_args = {"chat_template_kwargs": {"temperature": 0.7, "max_tokens": 512}}
-        with patch.dict(
-            os.environ,
-            {
-                "LLM_MODEL_ID": "test-model",
-                "BASE_LLM_URL": "http://llm:11436/v1",
-                "LLM_MODEL_ARGUMENTS": json.dumps(model_args),
-            },
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1", LLM_MODEL_ARGUMENTS=model_args
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
@@ -360,15 +325,11 @@ class TestCompletionsMethod(SimpleTestCase):
     async def test_completions_with_filled_extra_body_api_mode(self):
         """Test that completions correctly passes filled extra_body with model arguments in API mode."""
         model_args = {"chat_template_kwargs": {"temperature": 0.7, "max_tokens": 512}}
-        with patch.dict(
-            os.environ,
-            {
-                "LLM_MODEL_ID": "test-model",
-                "BASE_LLM_URL": "https://openrouter.ai/api/v1",
-                "LLM_API_KEY": "sk-or-key",
-                "LLM_MODEL_ARGUMENTS": json.dumps(model_args),
-            },
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model",
+            BASE_LLM_URL="https://openrouter.ai/api/v1",
+            LLM_API_KEY="sk-or-key",
+            LLM_MODEL_ARGUMENTS=model_args,
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
@@ -395,7 +356,7 @@ class TestCompletionsClose(SimpleTestCase):
 
     async def test_close_success_local_mode(self):
         """Test that close successfully closes the client in local mode."""
-        with patch.dict(os.environ, {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "http://llm:11436/v1"}, clear=True):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1"):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
                 mock_client.close = AsyncMock()
@@ -408,10 +369,8 @@ class TestCompletionsClose(SimpleTestCase):
 
     async def test_close_success_api_mode(self):
         """Test that close successfully closes the client in API mode."""
-        with patch.dict(
-            os.environ,
-            {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "https://openrouter.ai/api/v1", "LLM_API_KEY": "sk-or-key"},
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model", BASE_LLM_URL="https://openrouter.ai/api/v1", LLM_API_KEY="sk-or-key"
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
@@ -425,7 +384,7 @@ class TestCompletionsClose(SimpleTestCase):
 
     async def test_close_handles_error_local_mode(self):
         """Test that close handles errors gracefully in local mode."""
-        with patch.dict(os.environ, {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "http://llm:11436/v1"}, clear=True):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1"):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
                 mock_client.close = AsyncMock(side_effect=Exception("Close failed"))
@@ -440,10 +399,8 @@ class TestCompletionsClose(SimpleTestCase):
 
     async def test_close_handles_error_api_mode(self):
         """Test that close handles errors gracefully in API mode."""
-        with patch.dict(
-            os.environ,
-            {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "https://openrouter.ai/api/v1", "LLM_API_KEY": "sk-or-key"},
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model", BASE_LLM_URL="https://openrouter.ai/api/v1", LLM_API_KEY="sk-or-key"
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
@@ -459,7 +416,7 @@ class TestCompletionsClose(SimpleTestCase):
 
     async def test_close_logging_local_mode(self):
         """Test that close logs when closing in local mode."""
-        with patch.dict(os.environ, {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "http://llm:11436/v1"}, clear=True):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1"):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
                 mock_client.close = AsyncMock()
@@ -474,10 +431,8 @@ class TestCompletionsClose(SimpleTestCase):
 
     async def test_close_logging_api_mode(self):
         """Test that close logs when closing in API mode."""
-        with patch.dict(
-            os.environ,
-            {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "https://openrouter.ai/api/v1", "LLM_API_KEY": "sk-or-key"},
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model", BASE_LLM_URL="https://openrouter.ai/api/v1", LLM_API_KEY="sk-or-key"
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
@@ -498,7 +453,7 @@ class TestCompletionsIntegration(SimpleTestCase):
 
     async def test_completions_lifecycle_local_mode(self):
         """Test the full lifecycle of Completions object in local mode."""
-        with patch.dict(os.environ, {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "http://llm:11436/v1"}, clear=True):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1"):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
                 mock_client_class.return_value = mock_client
@@ -524,10 +479,8 @@ class TestCompletionsIntegration(SimpleTestCase):
 
     async def test_completions_lifecycle_api_mode(self):
         """Test the full lifecycle of Completions object in API mode."""
-        with patch.dict(
-            os.environ,
-            {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "https://openrouter.ai/api/v1", "LLM_API_KEY": "sk-or-key"},
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model", BASE_LLM_URL="https://openrouter.ai/api/v1", LLM_API_KEY="sk-or-key"
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
@@ -554,7 +507,7 @@ class TestCompletionsIntegration(SimpleTestCase):
 
     async def test_multiple_completions_calls_local_mode(self):
         """Test multiple consecutive completions calls in local mode."""
-        with patch.dict(os.environ, {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "http://llm:11436/v1"}, clear=True):
+        with override_settings(LLM_MODEL_ID="test-model", BASE_LLM_URL="http://llm:11436/v1"):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()
                 mock_client_class.return_value = mock_client
@@ -580,10 +533,8 @@ class TestCompletionsIntegration(SimpleTestCase):
 
     async def test_multiple_completions_calls_api_mode(self):
         """Test multiple consecutive completions calls in API mode."""
-        with patch.dict(
-            os.environ,
-            {"LLM_MODEL_ID": "test-model", "BASE_LLM_URL": "https://openrouter.ai/api/v1", "LLM_API_KEY": "sk-or-key"},
-            clear=True,
+        with override_settings(
+            LLM_MODEL_ID="test-model", BASE_LLM_URL="https://openrouter.ai/api/v1", LLM_API_KEY="sk-or-key"
         ):
             with patch("ai.llm.completions.AsyncOpenAI") as mock_client_class:
                 mock_client = AsyncMock()

@@ -1,9 +1,10 @@
-import os
+import json
 from datetime import UTC, datetime
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from django.conf import settings
 from django.contrib.auth.models import AnonymousUser
 from django.http import HttpRequest, HttpResponse
 from django.test import SimpleTestCase
@@ -34,11 +35,11 @@ def reset_globals(enabled_versions, default_version, default_book, default_chapt
     bible_globals.ALL_VERSES_INDEXED_REVERSED = {}
     bible_globals.CROSS_REFERENCES = {}
 
-    # Set the environment variables
-    os.environ["ENABLED_VERSIONS"] = enabled_versions
-    os.environ["DEFAULT_VERSION"] = default_version
-    os.environ["DEFAULT_BOOK"] = default_book
-    os.environ["DEFAULT_CHAPTER"] = default_chapter
+    # Set the settings values that bible_globals reads
+    settings.ENABLED_VERSIONS = json.loads(enabled_versions)
+    settings.DEFAULT_VERSION = default_version
+    settings.DEFAULT_BOOK = default_book
+    settings.DEFAULT_CHAPTER = int(default_chapter)
 
     # Initialize all globals
     bible_globals.set_bible_data_root()
