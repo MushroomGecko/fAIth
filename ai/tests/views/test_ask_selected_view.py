@@ -65,7 +65,7 @@ class TestAskSelectedView(SimpleTestCase):
                 if "system.md" in str(path):
                     return "You are a knowledgeable Bible study assistant."
                 elif "user.md" in str(path):
-                    return "Selected text: {selected_text}\nQuestion: {query}\nContext: {context}"
+                    return "Selected text: {selected_text}\nQuestion: {query}\nContext: {vdb_context}\nCross-references: {cross_references_context}"
                 return ""
 
             mock_read_file.side_effect = mock_read
@@ -111,7 +111,7 @@ class TestAskSelectedView(SimpleTestCase):
                     return "You are a knowledgeable Bible study assistant."
                 elif "user.md" in str(path):
                     return (
-                        "Selected text: {selected_text}\nQuestion: {query}\nContext: {context}\n"
+                        "Selected text: {selected_text}\nQuestion: {query}\nContext: {vdb_context}\nCross-references: {cross_references_context}\n"
                         "Verses: {verses_text}\nBook: {book}\nChapter: {chapter}\nVersion: {collection_name}"
                     )
                 return ""
@@ -350,7 +350,7 @@ class TestAskSelectedView(SimpleTestCase):
                 if "system.md" in str(path):
                     return "You are a knowledgeable Bible study assistant."
                 elif "user.md" in str(path):
-                    return "Selected text: {selected_text}\nQuestion: {query}\nContext: {context}"
+                    return "Selected text: {selected_text}\nQuestion: {query}\nContext: {vdb_context}\nCross-references: {cross_references_context}"
                 return ""
 
             mock_read_file.side_effect = mock_read
@@ -461,7 +461,7 @@ class TestAskSelectedView(SimpleTestCase):
                 if "system.md" in str(path):
                     return 123  # non-string: .strip() will raise
                 elif "user.md" in str(path):
-                    return "Selected text: {selected_text}\nQuestion: {query}\nContext: {context}"
+                    return "Selected text: {selected_text}\nQuestion: {query}\nContext: {vdb_context}\nCross-references: {cross_references_context}"
                 return ""
 
             mock_read_file.side_effect = mock_read

@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import re
 from pathlib import Path
 from typing import Any
 
@@ -123,6 +124,19 @@ async def ripgrep_bible(query: str, collection_name: str) -> list[dict[str, Any]
         return []
 
 
+async def get_verse_numbers(verses_text: str) -> list[int]:
+    """
+    Extract leading verse numbers (e.g. "1) ...") from verses text.
+
+    Parameters:
+        verses_text (str): Newline-separated verse lines from the selection.
+
+    Returns:
+        list[int]: The verse numbers found at the start of matching lines.
+    """
+    return [int(match.group(1)) for line in verses_text.splitlines() if (match := re.match(r"^\s*(\d+)\)", line))]
+
+
 async def extract_verses_range(
     version: str,
     starting_verse: dict[str, Any],
@@ -185,7 +199,12 @@ async def extract_verses_range(
     return verses
 
 
-async def cross_reference_query(version: str, book: str, chapter: int, verse_number: int) -> dict[str, Any]:
+async def cross_reference_query(
+    version: str,
+    book: str,
+    chapter: int,
+    verse_number: int,
+) -> dict[str, Any]:
     """
     Search the cross-references for a book, chapter, and verse number.
 
@@ -196,10 +215,12 @@ async def cross_reference_query(version: str, book: str, chapter: int, verse_num
         verse_number (int): The verse number to look up.
 
     Returns:
-        dict[str, Any]: Maps each cross-reference's name (e.g. "John 3:16" or "Genesis 1:1 to Genesis 1:3")
-            to its content. A single verse maps to a dict with keys "version", "book", "chapter", "verse_number", and "verse_text".
-            A range maps to a list of verse dicts from extract_verses_range(). Empty if the version is unknown
-            or the verse has no cross-references.
+        dict[str, Any]: A dict with keys "book", "chapter", "verse_number", and "cross_references".
+            "cross_references" maps each cross-reference's name (e.g. "John 3:16" or
+            "Genesis 1:1 to Genesis 1:3") to a list of verse dicts with keys "version", "book", "chapter",
+            "verse_number", and "verse_text" (a single-element list for a single verse, or multiple dicts from
+            extract_verses_range() for a range). Empty dict if the version is unknown or the verse has no
+            cross-references.
     """
     # Normalize the version name so it matches the keys in ALL_VERSES_INDEXED.
     version = version.lower()
@@ -220,7 +241,7 @@ async def cross_reference_query(version: str, book: str, chapter: int, verse_num
 
     # Used below to check whether each cross-referenced verse exists in this version.
     version_index = ALL_VERSES_INDEXED[version]
-    cross_references_dict = {}
+    cross_references_dict = {"book": book, "chapter": chapter, "verse_number": verse_number, "cross_references": {}}
     for cross_reference in cross_references:
         # Each entry's to_verses is either one verse or a two-verse range. Skip entries with no target.
         to_verses = cross_reference["to_verses"]
@@ -237,13 +258,15 @@ async def cross_reference_query(version: str, book: str, chapter: int, verse_num
                 continue
 
             verse_name = f"{verse['book']} {verse['chapter']}:{verse['verse_number']}"
-            cross_references_dict[verse_name] = {
-                "version": version,
-                "book": verse["book"],
-                "chapter": verse["chapter"],
-                "verse_number": verse["verse_number"],
-                "verse_text": ALL_VERSES[version][verse["book"]][verse["chapter"]][str(verse["verse_number"])],
-            }
+            cross_references_dict["cross_references"][verse_name] = [
+                {
+                    "version": version,
+                    "book": verse["book"],
+                    "chapter": verse["chapter"],
+                    "verse_number": verse["verse_number"],
+                    "verse_text": ALL_VERSES[version][verse["book"]][verse["chapter"]][str(verse["verse_number"])],
+                }
+            ]
         else:
             # A range of two verses. Unpack the start and end. Skip it if either end is missing from this version.
             first_verse, last_verse = to_verses
@@ -259,13 +282,108 @@ async def cross_reference_query(version: str, book: str, chapter: int, verse_num
             first_name = f"{first_verse['book']} {first_verse['chapter']}:{first_verse['verse_number']}"
             last_name = f"{last_verse['book']} {last_verse['chapter']}:{last_verse['verse_number']}"
             # Expand the range into its verses. extract_verses_range() handles wrapping past Revelation.
-            cross_references_dict[f"{first_name} to {last_name}"] = await extract_verses_range(
+            cross_references_dict["cross_references"][f"{first_name} to {last_name}"] = await extract_verses_range(
                 version,
                 first_verse,
                 last_verse,
             )
 
     return cross_references_dict
+
+
+async def cross_references_query(
+    version: str,
+    starting_verse: dict[str, Any],
+    ending_verse: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """
+    Search the cross-references for all verses from a starting verse through an ending verse, inclusive.
+
+    If the ending verse comes before the starting verse, the range wraps past Revelation back to Genesis.
+
+    Parameters:
+        version (str): The Bible version to read verse text from (case-insensitive).
+        starting_verse (dict[str, Any]): The address of the first verse, with keys "book", "chapter", and "verse_number".
+        ending_verse (dict[str, Any]): The address of the last verse, with keys "book", "chapter", and "verse_number".
+
+    Returns:
+        list[dict[str, Any]]: One dict per verse in the range that has cross-references, each returned by
+            cross_reference_query() with keys "book", "chapter", "verse_number", and "cross_references".
+            Empty if the version is unknown, either endpoint verse does not exist in that version, or none
+            of the verses have cross-references.
+    """
+    # Expand the requested range into individual verses. extract_verses_range() validates the version and endpoints
+    # and handles wrapping past Revelation back to Genesis.
+    verses = await extract_verses_range(version, starting_verse, ending_verse)
+    if not verses:
+        return []
+
+    cross_references_list: list[dict[str, Any]] = []
+    for verse in verses:
+        verse_cross_references = await cross_reference_query(
+            version,
+            verse["book"],
+            verse["chapter"],
+            verse["verse_number"],
+        )
+        if verse_cross_references and verse_cross_references["cross_references"]:
+            cross_references_list.append(verse_cross_references)
+
+    return cross_references_list
+
+
+async def stringify_cross_reference_results(cross_references: dict[str, Any] | list[dict[str, Any]]) -> str:
+    """
+    Format cross-reference query results into a human-readable string.
+
+    Accepts either a single dict from cross_reference_query() or a list of dicts from
+    cross_references_query(). Each entry is formatted with its source verse heading,
+    followed by each reference label and its verse text(s).
+
+    Parameters:
+        cross_references (dict[str, Any] | list[dict[str, Any]]): A single cross-reference
+            result dict or a list of them, each containing "book", "chapter", "verse_number",
+            and "cross_references".
+
+    Returns:
+        str: Formatted cross-references string, or "No cross-references found" if invalid or empty.
+    """
+    if isinstance(cross_references, dict):
+        entries = [cross_references]
+    elif isinstance(cross_references, list):
+        entries = cross_references
+    else:
+        logger.error(f"Invalid cross-reference results: {cross_references}")
+        return "No cross-references found"
+
+    try:
+        blocks = []
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            refs = entry.get("cross_references", {})
+            if not refs:
+                continue
+
+            book = entry.get("book", "")
+            chapter = entry.get("chapter", "")
+            verse_number = entry.get("verse_number", "")
+            sections = [f"### Cross-references for {book} {chapter}:{verse_number}"]
+
+            for reference_name, reference_verses in refs.items():
+                verse_lines = [
+                    f"{reference_verse.get('verse_text', '')} "
+                    f"({reference_verse.get('book', '')} {reference_verse.get('chapter', '')}:{reference_verse.get('verse_number', '')} {reference_verse.get('version', '')})"
+                    for reference_verse in reference_verses
+                ]
+                sections.append(f"#### {reference_name}\n\n" + "\n".join(verse_lines))
+
+            blocks.append("\n\n".join(sections))
+
+        return "\n\n".join(blocks) if blocks else "No cross-references found"
+    except Exception as e:
+        logger.error(f"Error stringifying cross-reference results: {e}")
+        return "No cross-references found"
 
 
 async def definition_query(word: str, request: HttpRequest) -> str:
