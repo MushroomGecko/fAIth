@@ -24,6 +24,8 @@ logger = logging.getLogger(__name__)
 
 # The maximum number of cross-references to return for each verse, from MAX_CROSS_REFERENCES in settings.py.
 MAX_CROSS_REFERENCES = settings.MAX_CROSS_REFERENCES
+# The minimum score (votes) a cross-reference must have to be returned, from MIN_CROSS_REFERENCE_VOTES in settings.py.
+MIN_CROSS_REFERENCE_VOTES = settings.MIN_CROSS_REFERENCE_VOTES
 
 
 async def async_read_file(file_path: str | Path, encoding: str = "utf-8") -> str | None:
@@ -234,8 +236,12 @@ async def cross_reference_query(
     if str(verse_number) not in CROSS_REFERENCES[book][chapter]:
         return {}
 
-    # Cap the number of cross-references so one verse cannot return an unbounded amount of text.
-    cross_references = CROSS_REFERENCES[book][chapter][str(verse_number)]
+    # Keep only cross-references meeting the minimum vote score, then cap the count so one verse cannot return an unbounded amount of text.
+    cross_references = [
+        cross_reference
+        for cross_reference in CROSS_REFERENCES[book][chapter][str(verse_number)]
+        if int(cross_reference.get("votes", 0)) >= MIN_CROSS_REFERENCE_VOTES
+    ]
     if len(cross_references) > MAX_CROSS_REFERENCES:
         cross_references = cross_references[:MAX_CROSS_REFERENCES]
 
