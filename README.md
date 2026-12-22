@@ -1,7 +1,7 @@
 # fAIth - AI-Powered Study Bible
 
 ## What is fAIth?
-fAIth is an open-source AI-powered study Bible that supercharges your Bible-reading experience. Take notes on what you read, highlight verses, draw on pages, ask questions, and get quizzed to test your knowledge all in one place!
+fAIth is an open-source AI-powered study Bible that supercharges your Bible-reading experience. Take notes on what you read, highlight verses, draw on pages, explore cross-references, ask questions, and get quizzed to test your knowledge all in one place!
 
 ## If using CUDA (NVIDIA 580.XX+ Drivers)
 Modern NVIDIA drivers (580.XX+) have deprecated the "legacy" hook mode. To use GPUs with Docker Compose, you must switch to the CDI (Container Device Interface) runtime.
@@ -43,7 +43,7 @@ sudo nvidia-ctk config --in-place --set nvidia-container-runtime.mode=cdi && sud
         - **Advanced**: If using llama_cpp, you can adjust `EMBEDDING_LLAMA_CPP_GPU_LAYERS` and `LLM_LLAMA_CPP_GPU_LAYERS` for more fine-grained tuning of where the model lives (-1 for all GPU layers, 0 for CPU-only)
      - **Third-Party Providers**: Set `BASE_EMBEDDING_URL` and `BASE_LLM_URL` instead, then add API keys `EMBEDDING_API_KEY` and `LLM_API_KEY` as needed
    - **Webapp Settings**: `WEBAPP_PORT` and `UVICORN_WORKERS`
-   - **Bible Configuration**: `ENABLED_VERSIONS`, `DEFAULT_VERSION`, `DEFAULT_BOOK`, and `DEFAULT_CHAPTER`
+   - **Bible Configuration**: `ENABLED_VERSIONS`, `DEFAULT_VERSION`, `DEFAULT_BOOK`, `DEFAULT_CHAPTER`, `MAX_CROSS_REFERENCES`, and `MIN_CROSS_REFERENCE_VOTES`
 
 **NOTE: Before running fAIth, if you plan to use the default options provided in the `.env` file, please ensure you have at least 6GB of available VRAM or shared system memory to provide ample room for the AI models used. If you do not have at least 6GB of memory, please edit the `.env` file to use models that support your memory size or opt for third-party providers instead.**
 
@@ -147,6 +147,9 @@ These protections come from Django itself and are on without any fAIth configura
    - About the berean standard bible. Berean Standard Bible. (n.d.). https://berean.bible/ 
 - World English Bible (WEB)
    - World English bible. World English Bible. (n.d.). https://worldenglish.bible/ 
+### Cross-References
+- OpenBible.info Bible Cross References
+   - Bible cross references. OpenBible.info. (n.d.). https://www.openbible.info/labs/cross-references/
 ### Dictionaries
 - Open English WordNet (Up-to-date Fork of Princeton WordNet)
    - McCrae, J. P., Rademaker, A., Bond, F., Rudnicka, E., & Fellbaum, C. (2019). English WordNet 2019 — An Open-Source WordNet for English. https://aclanthology.org/2019.gwc-1.31
