@@ -31,6 +31,21 @@
             {% endif %}
         </li>
         <li class="nav-item">
+            <!-- Cross Reference -->
+            {% if user.is_authenticated %}
+                <a href="#" class="nav-link px-0 border-bottom text-highlight" aria-disabled="true" tabindex="-1" title="Cross Reference" data-bs-placement="right" data-bs-toggle="modal" data-bs-target="#crossReferenceModal">
+                    <i class="bi bi-cursor-text"></i>
+                    <p class="mb-0" style="font-size: 0.75rem;">Cross Reference</p>
+                </a>
+            {% else %}
+                <!-- Cross Reference (Sign in required) -->
+                <a class="nav-link px-0 border-bottom disabled" aria-disabled="true" tabindex="-1" title="Cross Reference (Sign in required)" data-bs-placement="right">
+                    <i class="bi bi-cursor-text"></i>
+                    <p class="mb-0" style="font-size: 0.75rem;">Cross Reference</p>
+                </a>
+            {% endif %}
+        </li>
+        <li class="nav-item">
             <!-- Define Selected -->
             {% if user.is_authenticated and control_variables.WORDNET_ENABLED %}
                 <!-- Definition Search (Enabled)-->
