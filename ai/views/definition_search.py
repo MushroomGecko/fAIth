@@ -10,7 +10,16 @@ from ninja import Form, Router
 
 from ai.serializers.definition_search import DefinitionSearchInputSerializer
 from ai.serializers.server_text_response import ServerTextResponseSerializer
-from ai.utils import async_read_file, clean_llm_output, definition_query, stringify_vdb_results, unify_vdb_results
+from ai.utils import (
+    async_read_file,
+    clean_llm_output,
+    cross_references_query,
+    definition_query,
+    get_verse_numbers,
+    stringify_cross_reference_results,
+    stringify_vdb_results,
+    unify_vdb_results,
+)
 from fAIth.api_tags import APITags
 
 # Set up logging
@@ -92,6 +101,31 @@ async def definition_search(request: HttpRequest, payload: DefinitionSearchInput
         return HttpResponse(f"Error unifying vector database results: {e}", status=500, content_type="text/html")
     logger.info(f"Unified results:\n{stringified_unified_results}")
 
+    # Get cross-references for the selected text
+    try:
+        verse_numbers = await get_verse_numbers(verses_text)
+        if verse_numbers:
+            cross_references = await cross_references_query(
+                version=collection_name,
+                starting_verse={
+                    "book": book,
+                    "chapter": chapter,
+                    "verse_number": min(verse_numbers),
+                },
+                ending_verse={
+                    "book": book,
+                    "chapter": chapter,
+                    "verse_number": max(verse_numbers),
+                },
+            )
+        else:
+            cross_references = []
+        stringified_cross_references = await stringify_cross_reference_results(cross_references)
+    except Exception as e:
+        logger.error(f"Error getting cross-references: {e}")
+        return HttpResponse(f"Error getting cross-references: {e}", status=500, content_type="text/html")
+    logger.info(f"Cross-references:\n{stringified_cross_references}")
+
     # Search WordNet for relevant context
     try:
         definition_results = await definition_query(selected_text, request)
@@ -111,6 +145,7 @@ async def definition_search(request: HttpRequest, payload: DefinitionSearchInput
             chapter=chapter,
             collection_name=collection_name,
             vector_context=stringified_unified_results,
+            cross_references_context=stringified_cross_references,
             definition_context=definition_results,
         )
     except Exception as e:

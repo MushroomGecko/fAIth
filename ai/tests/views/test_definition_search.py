@@ -52,7 +52,7 @@ class TestDefinitionSearchView(SimpleTestCase):
             return (
                 "Selected: {selected_text}\nVerses: {verses_text}\n"
                 "Reference: {book} {chapter} ({collection_name})\n"
-                "Vector: {vector_context}\nLexical: {definition_context}"
+                "Vector: {vector_context}\nCross-references: {cross_references_context}\nLexical: {definition_context}"
             )
 
         mock_read_file.side_effect = mock_read

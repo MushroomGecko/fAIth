@@ -17,6 +17,11 @@
 
 {vector_context}
 
+## Cross-References
+*(These linked Scripture passages help clarify how the selected word or phrase is used elsewhere in the Bible. Ignore this section if it says "No cross-references found.")*
+
+{cross_references_context}
+
 ## Lexical Definition Results
 *(These results identify possible dictionary senses and related words. They are supplemental reference material, not Scripture. Some results may be secular, figurative, or unrelated to the passage.)*
 
