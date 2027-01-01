@@ -27,7 +27,7 @@ RAW_PROMPTS_DIRECTORY = Path("ai", "llm", "prompts")
 
 @router.post("/search", tags=[APITags.AI], url_name="search")
 @csrf_protect
-async def search(request, payload: SearchInputSerializer = Form(...)):
+async def post_search(request, payload: SearchInputSerializer = Form(...)):
     """
     API endpoint for searching the vector database and direct search in the Bible given the collection and returning the results.
 

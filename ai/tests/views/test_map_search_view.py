@@ -9,7 +9,7 @@ from django.http import HttpRequest
 from django.test import SimpleTestCase
 from ninja.testing import TestAsyncClient
 
-from ai.views.map_search import map_search, router
+from ai.views.map_search import post_map_search, router
 from fAIth.test_helpers.csrf_helpers import add_csrf_token
 
 
@@ -22,7 +22,7 @@ class TestMapSearchView(SimpleTestCase):
 
     def _call_map_search(self, request, payload):
         """Helper to call async map_search function."""
-        return asyncio.run(map_search(request, payload))
+        return asyncio.run(post_map_search(request, payload))
 
     def _build_request(self):
         """Build a request with the required state."""

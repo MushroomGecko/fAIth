@@ -9,7 +9,7 @@ from django.http import HttpRequest
 from django.test import SimpleTestCase
 from ninja.testing import TestAsyncClient
 
-from ai.views.quiz_chapter import quiz_chapter, router
+from ai.views.quiz_chapter import post_quiz_chapter, router
 from fAIth.test_helpers.csrf_helpers import add_csrf_token
 
 ALL_VERSES = {"bsb": {"Genesis": {1: {"1": "In the beginning God created the heavens and the earth."}}}}
@@ -35,7 +35,7 @@ def _quiz_response():
 
 class TestQuizChapterView(SimpleTestCase):
     def _call_view(self, request, payload):
-        return asyncio.run(quiz_chapter(request, payload))
+        return asyncio.run(post_quiz_chapter(request, payload))
 
     def _build_request(self, completions=None):
         request = add_csrf_token(HttpRequest())

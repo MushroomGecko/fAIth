@@ -8,7 +8,7 @@ from django.http import HttpRequest
 from django.test import SimpleTestCase
 from ninja.testing import TestAsyncClient
 
-from ai.views.definition_search import definition_search, router
+from ai.views.definition_search import post_definition_search, router
 from fAIth.test_helpers.csrf_helpers import add_csrf_token
 
 
@@ -17,7 +17,7 @@ class TestDefinitionSearchView(SimpleTestCase):
 
     def _call_definition_search(self, request, payload):
         """Call the async definition_search function from a synchronous test."""
-        return asyncio.run(definition_search(request, payload))
+        return asyncio.run(post_definition_search(request, payload))
 
     def _build_request(self):
         """Build a request with the state required by the endpoint."""

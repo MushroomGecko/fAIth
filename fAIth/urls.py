@@ -16,13 +16,13 @@ from ninja import NinjaAPI
 from ai.api import ai_api
 from backend.api import backend_api, healcheck_api
 from frontend.views.errors import (
-    preview_400,
-    preview_403,
-    preview_403_csrf,
-    preview_404,
-    preview_429,
-    preview_500,
-    preview_503,
+    get_preview_400,
+    get_preview_403,
+    get_preview_403_csrf,
+    get_preview_404,
+    get_preview_429,
+    get_preview_500,
+    get_preview_503,
 )
 
 # Create NinjaAPI instance with custom namespace for simpler reverse() calls
@@ -50,11 +50,11 @@ urlpatterns = [
 # With DEBUG=True, Django shows its own technical pages for real errors, so these let you see the custom ones.
 if settings.DEBUG:
     urlpatterns = [
-        path("400/", preview_400),
-        path("403/", preview_403),
-        path("403_csrf/", preview_403_csrf),
-        path("404/", preview_404),
-        path("429/", preview_429),
-        path("500/", preview_500),
-        path("503/", preview_503),
+        path("400/", get_preview_400),
+        path("403/", get_preview_403),
+        path("403_csrf/", get_preview_403_csrf),
+        path("404/", get_preview_404),
+        path("429/", get_preview_429),
+        path("500/", get_preview_500),
+        path("503/", get_preview_503),
     ] + urlpatterns

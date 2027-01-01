@@ -25,7 +25,7 @@ router = Router()
 
 
 @router.get("/login/", tags=[APITags.BACKEND], url_name="login")
-async def login_page(request):
+async def get_login_page(request):
     """
     Show the login form.
 
@@ -42,7 +42,7 @@ async def login_page(request):
 
 @router.post("/login/", tags=[APITags.BACKEND])
 @csrf_protect
-async def login(request):
+async def post_login(request):
     """
     Log in with username, password, and an authenticator app code in one request.
 

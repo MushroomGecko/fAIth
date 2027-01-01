@@ -9,7 +9,7 @@ from django.http import HttpRequest
 from django.test import SimpleTestCase
 from ninja.testing import TestAsyncClient
 
-from ai.views.cross_reference import cross_reference, router
+from ai.views.cross_reference import post_cross_reference, router
 from fAIth.test_helpers.csrf_helpers import add_csrf_token
 
 
@@ -22,7 +22,7 @@ class TestCrossReferenceView(SimpleTestCase):
 
     def _call_cross_reference(self, request, payload):
         """Helper to call async cross_reference function."""
-        return asyncio.run(cross_reference(request, payload))
+        return asyncio.run(post_cross_reference(request, payload))
 
     def _build_request(self):
         """Build a request with the required state."""

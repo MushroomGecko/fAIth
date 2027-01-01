@@ -8,7 +8,7 @@ from django.http import HttpRequest
 from django.test import SimpleTestCase
 from ninja.testing import TestAsyncClient
 
-from ai.views.search import router, search
+from ai.views.search import post_search, router
 from fAIth.test_helpers.csrf_helpers import add_csrf_token
 
 
@@ -17,7 +17,7 @@ class TestSearchView(SimpleTestCase):
 
     def _call_search(self, request, payload):
         """Call the async search function from a synchronous test."""
-        return asyncio.run(search(request, payload))
+        return asyncio.run(post_search(request, payload))
 
     def _build_request(self):
         request = add_csrf_token(HttpRequest())

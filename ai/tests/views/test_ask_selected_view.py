@@ -9,7 +9,7 @@ from django.http import HttpRequest
 from django.test import SimpleTestCase
 from ninja.testing import TestAsyncClient
 
-from ai.views.ask_selected import ask_selected, router
+from ai.views.ask_selected import post_ask_selected, router
 from fAIth.test_helpers.csrf_helpers import add_csrf_token
 
 
@@ -22,7 +22,7 @@ class TestAskSelectedView(SimpleTestCase):
 
     def _call_ask_selected(self, request, payload):
         """Helper to call async ask_selected function."""
-        return asyncio.run(ask_selected(request, payload))
+        return asyncio.run(post_ask_selected(request, payload))
 
     def _build_request(self):
         """Build a request with the required state."""

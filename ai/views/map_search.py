@@ -26,7 +26,7 @@ SEARXNG_IMAGE_LIMIT = settings.SEARXNG_IMAGE_LIMIT
 
 @router.post("/map_search", tags=[APITags.AI], url_name="map_search")
 @csrf_protect
-async def map_search(request, payload: MapSearchInputSerializer = Form(...)):
+async def post_map_search(request, payload: MapSearchInputSerializer = Form(...)):
     """
     API endpoint for searching for maps based on selected text.
 

@@ -32,7 +32,7 @@ CONTROL_VARIABLES = {
 }
 
 
-async def full_view(request, book, chapter, version):
+async def get_full_view(request, book, chapter, version):
     """
     Render the full Bible view for the given book, chapter, and version.
 
@@ -195,7 +195,7 @@ async def full_view(request, book, chapter, version):
         return await async_redirect("full_view", args=[DEFAULT_BOOK, DEFAULT_CHAPTER, DEFAULT_VERSION])
 
 
-async def book_chapter_view(request, book, chapter):
+async def get_book_chapter_view(request, book, chapter):
     """
     Redirect to the full view for the given book and chapter.
 
@@ -236,7 +236,7 @@ async def book_chapter_view(request, book, chapter):
         return await async_redirect("full_view", args=[DEFAULT_BOOK, DEFAULT_CHAPTER, DEFAULT_VERSION])
 
 
-async def book_view(request, book):
+async def get_book_view(request, book):
     """
     Redirect to the full view for the given book at chapter 1.
 
@@ -262,7 +262,7 @@ async def book_view(request, book):
         return await async_redirect("full_view", args=[DEFAULT_BOOK, DEFAULT_CHAPTER, DEFAULT_VERSION])
 
 
-async def default_view(request):
+async def get_default_view(request):
     """
     Redirect to the default Bible view.
 

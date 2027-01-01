@@ -37,7 +37,7 @@ router = Router()
 
 @router.get("/recover/", tags=[APITags.BACKEND], url_name="recover")
 @never_cache
-async def recovery_page(request):
+async def get_recovery_page(request):
     """
     Show the recovery form: username, recovery code, and the new password.
 
@@ -56,7 +56,7 @@ async def recovery_page(request):
 @router.post("/recover/", tags=[APITags.BACKEND])
 @csrf_protect
 @never_cache
-async def recovery_submit(request):
+async def post_recovery_submit(request):
     """
     Reset the password in one step. The new passwords are checked first, then the username and recovery code.
     The recovery code is only used up once the passwords are valid, so a typo in a password doesn't cost a code.

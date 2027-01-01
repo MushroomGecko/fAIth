@@ -34,7 +34,7 @@ RAW_PROMPTS_DIRECTORY = Path("ai", "llm", "prompts")
 
 @router.post("/cross_reference", tags=[APITags.AI], url_name="cross_reference")
 @csrf_protect
-async def cross_reference(request, payload: CrossReferenceInputSerializer = Form(...)):
+async def post_cross_reference(request, payload: CrossReferenceInputSerializer = Form(...)):
     """
     API endpoint for getting cross-references for selected text using RAG (Retrieval-Augmented Generation).
 

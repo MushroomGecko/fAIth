@@ -35,7 +35,7 @@ router = Router()
 
 @router.get("/signup/", tags=[APITags.BACKEND], url_name="signup")
 @never_cache
-async def signup_page(request):
+async def get_signup_page(request):
     """
     Show a fresh account creation form. Any unfinished authenticator step from earlier is abandoned.
 
@@ -57,7 +57,7 @@ async def signup_page(request):
 @router.post("/signup/", tags=[APITags.BACKEND])
 @csrf_protect
 @never_cache
-async def signup(request):
+async def post_signup(request):
     """
     Create an account and show the authenticator setup step, or confirm or skip that step when the form says so.
 

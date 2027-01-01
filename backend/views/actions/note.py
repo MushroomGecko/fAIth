@@ -81,7 +81,7 @@ async def post_note(request, payload: NoteInputSerializer = Form(...)):
 
 @router.post("/update_note", tags=[APITags.BACKEND], url_name="update_note")
 @csrf_protect
-async def update_note(request, payload: UpdateNoteInputSerializer = Form(...)):
+async def post_update_note(request, payload: UpdateNoteInputSerializer = Form(...)):
     """
     Update the text of one of the signed-in user's notes.
 
@@ -123,7 +123,7 @@ async def update_note(request, payload: UpdateNoteInputSerializer = Form(...)):
 
 @router.post("/delete_note", tags=[APITags.BACKEND], url_name="delete_note")
 @csrf_protect
-async def delete_note(request, payload: DeleteNoteInputSerializer = Form(...)):
+async def post_delete_note(request, payload: DeleteNoteInputSerializer = Form(...)):
     """
     Delete one of the signed-in user's notes.
 

@@ -22,7 +22,7 @@ def csrf_failure(request, reason=""):
 
 
 # Preview views for the error pages. Only routed when DEBUG is True (see fAIth/urls.py).
-async def preview_400(request):
+async def get_preview_400(request):
     """
     Show the 400 Bad Request page for development previews.
 
@@ -35,7 +35,7 @@ async def preview_400(request):
     return await async_render(request, "errors/400.html", {}, 400)
 
 
-async def preview_403(request):
+async def get_preview_403(request):
     """
     Show the 403 Access Denied page for development previews.
 
@@ -48,7 +48,7 @@ async def preview_403(request):
     return await async_render(request, "errors/403.html", {}, 403)
 
 
-async def preview_403_csrf(request):
+async def get_preview_403_csrf(request):
     """
     Show the session-expired page for development previews.
 
@@ -61,7 +61,7 @@ async def preview_403_csrf(request):
     return await async_render(request, "errors/403_csrf.html", {}, 403)
 
 
-async def preview_404(request):
+async def get_preview_404(request):
     """
     Show the 404 Page Not Found page for development previews.
 
@@ -74,7 +74,7 @@ async def preview_404(request):
     return await async_render(request, "errors/404.html", {}, 404)
 
 
-async def preview_429(request):
+async def get_preview_429(request):
     """
     Show the 429 Too Many Requests page for development previews.
 
@@ -87,7 +87,7 @@ async def preview_429(request):
     return await async_render(request, "errors/429.html", {}, 429)
 
 
-async def preview_500(request):
+async def get_preview_500(request):
     """
     Show the 500 Server Error page for development previews.
 
@@ -100,7 +100,7 @@ async def preview_500(request):
     return await async_render(request, "errors/500.html", {}, 500)
 
 
-async def preview_503(request):
+async def get_preview_503(request):
     """
     Show the 503 Service Unavailable page for development previews.
 

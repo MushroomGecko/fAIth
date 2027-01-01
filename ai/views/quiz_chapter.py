@@ -28,7 +28,7 @@ RAW_PROMPTS_DIRECTORY = Path("ai", "llm", "prompts")
 
 @router.post("/quiz_chapter", tags=[APITags.AI], url_name="quiz_chapter")
 @csrf_protect
-async def quiz_chapter(request, payload: QuizChapterInputSerializer = Form(...)):
+async def post_quiz_chapter(request, payload: QuizChapterInputSerializer = Form(...)):
     """
     API endpoint for generating a quiz.
 

@@ -43,7 +43,7 @@ router = Router()
 @router.get("/profile/", tags=[APITags.BACKEND], url_name="profile")
 @never_cache
 @login_required
-async def account_page(request):
+async def get_account_page(request):
     """
     Show the profile page. Anonymous users are redirected to the login page.
 
@@ -57,7 +57,7 @@ async def account_page(request):
 @router.get("/profile/account/", tags=[APITags.BACKEND], url_name="profile_account")
 @never_cache
 @login_required
-async def account_section(request):
+async def get_account_section(request):
     """
     Show the Account section with the username form and the danger zone.
 
@@ -73,7 +73,7 @@ async def account_section(request):
 @csrf_protect
 @never_cache
 @login_required
-async def change_username(request):
+async def post_change_username(request):
     """
     Change the logged-in user's username after confirming the password (and verification code if the
     account has an authenticator app).
@@ -114,7 +114,7 @@ async def change_username(request):
 @csrf_protect
 @never_cache
 @login_required
-async def delete_account(request):
+async def post_delete_account(request):
     """
     Permanently delete the logged-in user's account after confirming the password (and verification code
     if the account has an authenticator app).
@@ -143,7 +143,7 @@ async def delete_account(request):
 @router.get("/profile/security/", tags=[APITags.BACKEND], url_name="profile_security")
 @never_cache
 @login_required
-async def security_section(request):
+async def get_security_section(request):
     """
     Show the Security section with the change password form.
     """
@@ -154,7 +154,7 @@ async def security_section(request):
 @csrf_protect
 @never_cache
 @login_required
-async def change_password(request):
+async def post_change_password(request):
     """
     Change the logged-in user's password after confirming either the current password and a code from the
     authenticator app, or a recovery code on its own.
@@ -192,7 +192,7 @@ async def change_password(request):
 @csrf_protect
 @never_cache
 @login_required
-async def refresh_recovery_codes(request):
+async def post_refresh_recovery_codes(request):
     """
     Replace the logged-in user's recovery codes after confirming the password (and verification code if the
     account has an authenticator app).
@@ -222,7 +222,7 @@ async def refresh_recovery_codes(request):
 @csrf_protect
 @never_cache
 @login_required
-async def enable_totp(request):
+async def post_enable_totp(request):
     """
     Start turning on two-factor authentication after confirming the password. The Security section then shows
     a QR code, and the setup is finished by confirming a code from the authenticator app.
@@ -253,7 +253,7 @@ async def enable_totp(request):
 @csrf_protect
 @never_cache
 @login_required
-async def confirm_totp(request):
+async def post_confirm_totp(request):
     """
     Finish turning on two-factor authentication with a code from the authenticator app.
 
@@ -284,7 +284,7 @@ async def confirm_totp(request):
 @csrf_protect
 @never_cache
 @login_required
-async def cancel_totp(request):
+async def post_cancel_totp(request):
     """
     Stop an unfinished two-factor setup. Nothing is turned on by this.
 
@@ -303,7 +303,7 @@ async def cancel_totp(request):
 @csrf_protect
 @never_cache
 @login_required
-async def disable_totp(request):
+async def post_disable_totp(request):
     """
     Turn off two-factor authentication after confirming either the password and a code from the authenticator
     app, or a recovery code on its own. Only one of the two codes may be given.

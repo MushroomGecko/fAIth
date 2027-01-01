@@ -159,7 +159,7 @@ async def get_full_view_context(request, all_notes, book, chapter, version, all_
         mock_drawing_model.objects.filter.side_effect = filter_drawings
         with patch("frontend.views.main_site.async_render", new_callable=AsyncMock) as mock_render:
             mock_render.return_value = HttpResponse("ok")
-            await main_site.full_view(request, book, chapter, version)
+            await main_site.get_full_view(request, book, chapter, version)
 
     assert mock_render.called, "full_view did not render the page"
     return mock_render.call_args[0][2]
@@ -205,7 +205,7 @@ class TestFullView(SimpleTestCase):
                 mock_render.return_value = HttpResponse("Genesis 1 content")
 
                 # Call full_view with valid inputs
-                response = await main_site.full_view(request, request_book, request_chapter, request_version)
+                response = await main_site.get_full_view(request, request_book, request_chapter, request_version)
 
                 # Verify async_render was called
                 assert mock_render.called
@@ -285,7 +285,7 @@ class TestFullView(SimpleTestCase):
                 mock_render.return_value = HttpResponse("Revelation 22 content")
 
                 # Call full_view with valid inputs
-                response = await main_site.full_view(request, request_book, request_chapter, request_version)
+                response = await main_site.get_full_view(request, request_book, request_chapter, request_version)
 
                 # Verify async_render was called
                 assert mock_render.called
@@ -365,7 +365,7 @@ class TestFullView(SimpleTestCase):
                 mock_render.return_value = HttpResponse("2 Timothy 2 content")
 
                 # Call full_view with valid inputs
-                response = await main_site.full_view(request, request_book, request_chapter, request_version)
+                response = await main_site.get_full_view(request, request_book, request_chapter, request_version)
 
                 # Verify async_render was called
                 assert mock_render.called
@@ -447,7 +447,7 @@ class TestFullView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call full_view with invalid book
-                response = await main_site.full_view(request, request_book, request_chapter, request_version)
+                response = await main_site.get_full_view(request, request_book, request_chapter, request_version)
 
                 # Verify async_redirect was called (since book is invalid)
                 assert mock_redirect.called
@@ -508,7 +508,7 @@ class TestFullView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call full_view with invalid chapter
-                response = await main_site.full_view(request, request_book, request_chapter, request_version)
+                response = await main_site.get_full_view(request, request_book, request_chapter, request_version)
 
                 # Verify async_redirect was called (since chapter is invalid)
                 assert mock_redirect.called
@@ -569,7 +569,7 @@ class TestFullView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call full_view with invalid chapter
-                response = await main_site.full_view(request, request_book, request_chapter, request_version)
+                response = await main_site.get_full_view(request, request_book, request_chapter, request_version)
 
                 # Verify async_redirect was called (since chapter is invalid)
                 assert mock_redirect.called
@@ -630,7 +630,7 @@ class TestFullView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call full_view with invalid version
-                response = await main_site.full_view(request, request_book, request_chapter, request_version)
+                response = await main_site.get_full_view(request, request_book, request_chapter, request_version)
 
                 # Verify async_redirect was called (since version is invalid)
                 assert mock_redirect.called
@@ -691,7 +691,7 @@ class TestFullView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call full_view with valid parameters but ALL_VERSES will raise an exception
-                response = await main_site.full_view(request, request_book, request_chapter, request_version)
+                response = await main_site.get_full_view(request, request_book, request_chapter, request_version)
 
                 # Verify async_redirect was called (since an exception occurred)
                 assert mock_redirect.called
@@ -911,7 +911,7 @@ class TestBookChapterView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call book_chapter_view with valid book and chapter
-                response = await main_site.book_chapter_view(request, request_book, request_chapter)
+                response = await main_site.get_book_chapter_view(request, request_book, request_chapter)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called
@@ -966,7 +966,7 @@ class TestBookChapterView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call book_chapter_view with valid book and chapter
-                response = await main_site.book_chapter_view(request, request_book, request_chapter)
+                response = await main_site.get_book_chapter_view(request, request_book, request_chapter)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called
@@ -1022,7 +1022,7 @@ class TestBookChapterView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call book_chapter_view with valid book and chapter
-                response = await main_site.book_chapter_view(request, request_book, request_chapter)
+                response = await main_site.get_book_chapter_view(request, request_book, request_chapter)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called
@@ -1078,7 +1078,7 @@ class TestBookChapterView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call book_chapter_view with invalid book
-                response = await main_site.book_chapter_view(request, request_book, request_chapter)
+                response = await main_site.get_book_chapter_view(request, request_book, request_chapter)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called
@@ -1134,7 +1134,7 @@ class TestBookChapterView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call book_chapter_view with invalid chapter
-                response = await main_site.book_chapter_view(request, request_book, request_chapter)
+                response = await main_site.get_book_chapter_view(request, request_book, request_chapter)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called
@@ -1190,7 +1190,7 @@ class TestBookChapterView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call book_chapter_view with invalid chapter
-                response = await main_site.book_chapter_view(request, request_book, request_chapter)
+                response = await main_site.get_book_chapter_view(request, request_book, request_chapter)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called
@@ -1246,7 +1246,7 @@ class TestBookChapterView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call book_chapter_view - the FailingObject will cause an exception
-                response = await main_site.book_chapter_view(request, request_book, request_chapter)
+                response = await main_site.get_book_chapter_view(request, request_book, request_chapter)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called
@@ -1303,7 +1303,7 @@ class TestBookView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call book_view with valid book
-                response = await main_site.book_view(request, request_book)
+                response = await main_site.get_book_view(request, request_book)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called
@@ -1356,7 +1356,7 @@ class TestBookView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call book_view with valid book
-                response = await main_site.book_view(request, request_book)
+                response = await main_site.get_book_view(request, request_book)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called
@@ -1409,7 +1409,7 @@ class TestBookView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call book_view with valid book
-                response = await main_site.book_view(request, request_book)
+                response = await main_site.get_book_view(request, request_book)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called
@@ -1464,7 +1464,7 @@ class TestBookView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call book_view with invalid book
-                response = await main_site.book_view(request, request_book)
+                response = await main_site.get_book_view(request, request_book)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called
@@ -1518,7 +1518,7 @@ class TestBookView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call book_view - the FailingObject will cause an exception
-                response = await main_site.book_view(request, request_book)
+                response = await main_site.get_book_view(request, request_book)
 
                 # Verify async_redirect was called (due to the exception)
                 assert mock_redirect.called
@@ -1573,7 +1573,7 @@ class TestDefaultView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call default_view
-                response = await main_site.default_view(request)
+                response = await main_site.get_default_view(request)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called
@@ -1625,7 +1625,7 @@ class TestDefaultView(SimpleTestCase):
                 mock_redirect.return_value = HttpResponse("Redirected")
 
                 # Call default_view - the FailingObject will cause an exception
-                response = await main_site.default_view(request)
+                response = await main_site.get_default_view(request)
 
                 # Verify async_redirect was called
                 assert mock_redirect.called

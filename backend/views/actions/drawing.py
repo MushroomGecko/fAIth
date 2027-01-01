@@ -73,7 +73,7 @@ async def post_drawing(request, payload: DrawingInputSerializer = Form(...)):
 
 @router.post("/delete_drawing", tags=[APITags.BACKEND], url_name="delete_drawing")
 @csrf_protect
-async def delete_drawing(request, payload: DeleteDrawingInputSerializer = Form(...)):
+async def post_delete_drawing(request, payload: DeleteDrawingInputSerializer = Form(...)):
     """
     Delete one of the signed-in user's drawings.
 

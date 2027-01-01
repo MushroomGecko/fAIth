@@ -9,7 +9,7 @@ from django.http import HttpRequest
 from django.test import SimpleTestCase
 from ninja.testing import TestAsyncClient
 
-from ai.views.general_question import general_question, router
+from ai.views.general_question import post_general_question, router
 from fAIth.test_helpers.csrf_helpers import add_csrf_token
 
 
@@ -22,7 +22,7 @@ class TestGeneralQuestionView(SimpleTestCase):
 
     def _call_general_question(self, request, payload):
         """Helper to call async general_question function."""
-        return asyncio.run(general_question(request, payload))
+        return asyncio.run(post_general_question(request, payload))
 
     def _build_request(self):
         """Build a request with the required state."""

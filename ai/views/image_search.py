@@ -26,7 +26,7 @@ SEARXNG_IMAGE_LIMIT = settings.SEARXNG_IMAGE_LIMIT
 
 @router.post("/image_search", tags=[APITags.AI], url_name="image_search")
 @csrf_protect
-async def image_search(request, payload: ImageSearchInputSerializer = Form(...)):
+async def post_image_search(request, payload: ImageSearchInputSerializer = Form(...)):
     """
     API endpoint for searching for images based on selected text.
 

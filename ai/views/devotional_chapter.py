@@ -27,7 +27,7 @@ RAW_PROMPTS_DIRECTORY = Path("ai", "llm", "prompts")
 
 @router.post("/devotional_chapter", tags=[APITags.AI], url_name="devotional_chapter")
 @csrf_protect
-async def devotional_chapter(request, payload: DevotionalChapterInputSerializer = Form(...)):
+async def post_devotional_chapter(request, payload: DevotionalChapterInputSerializer = Form(...)):
     """
     API endpoint for generating a devotional.
 

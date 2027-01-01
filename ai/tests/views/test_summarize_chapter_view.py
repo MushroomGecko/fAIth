@@ -9,7 +9,7 @@ from django.http import HttpRequest
 from django.test import SimpleTestCase
 from ninja.testing import TestAsyncClient
 
-from ai.views.summarize_chapter import router, summarize_chapter
+from ai.views.summarize_chapter import post_summarize_chapter, router
 from fAIth.test_helpers.csrf_helpers import add_csrf_token
 
 DEFAULT_ALL_VERSES = {
@@ -36,7 +36,7 @@ class TestSummarizeChapterView(SimpleTestCase):
 
     def _call_summarize_chapter(self, request, payload):
         """Helper to call async summarize_chapter function."""
-        return asyncio.run(summarize_chapter(request, payload))
+        return asyncio.run(post_summarize_chapter(request, payload))
 
     def _build_request(self):
         """Build a request with the required state."""

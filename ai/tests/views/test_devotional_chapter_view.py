@@ -9,7 +9,7 @@ from django.http import HttpRequest
 from django.test import SimpleTestCase
 from ninja.testing import TestAsyncClient
 
-from ai.views.devotional_chapter import devotional_chapter, router
+from ai.views.devotional_chapter import post_devotional_chapter, router
 from fAIth.test_helpers.csrf_helpers import add_csrf_token
 
 DEFAULT_ALL_VERSES = {
@@ -36,7 +36,7 @@ class TestDevotionalChapterView(SimpleTestCase):
 
     def _call_devotional_chapter(self, request, payload):
         """Helper to call async devotional_chapter function."""
-        return asyncio.run(devotional_chapter(request, payload))
+        return asyncio.run(post_devotional_chapter(request, payload))
 
     def _build_request(self):
         """Build a request with the required state."""

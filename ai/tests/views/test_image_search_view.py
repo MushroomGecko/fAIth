@@ -9,7 +9,7 @@ from django.http import HttpRequest
 from django.test import SimpleTestCase
 from ninja.testing import TestAsyncClient
 
-from ai.views.image_search import image_search, router
+from ai.views.image_search import post_image_search, router
 from fAIth.test_helpers.csrf_helpers import add_csrf_token
 
 
@@ -22,7 +22,7 @@ class TestImageSearchView(SimpleTestCase):
 
     def _call_image_search(self, request, payload):
         """Helper to call async image_search function."""
-        return asyncio.run(image_search(request, payload))
+        return asyncio.run(post_image_search(request, payload))
 
     def _build_request(self):
         """Build a request with the required state."""

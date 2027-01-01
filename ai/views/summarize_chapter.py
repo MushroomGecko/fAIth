@@ -27,7 +27,7 @@ RAW_PROMPTS_DIRECTORY = Path("ai", "llm", "prompts")
 
 @router.post("/summarize_chapter", tags=[APITags.AI], url_name="summarize_chapter")
 @csrf_protect
-async def summarize_chapter(request, payload: SummarizeChapterInputSerializer = Form(...)):
+async def post_summarize_chapter(request, payload: SummarizeChapterInputSerializer = Form(...)):
     """
     API endpoint for summarizing a chapter using RAG (Retrieval-Augmented Generation).
 

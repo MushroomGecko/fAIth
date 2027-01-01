@@ -23,7 +23,7 @@ def check_db():
 
 
 @router.get("/healthcheck", tags=[APITags.HEALTH], url_name="healthcheck")
-async def healthcheck(request):
+async def get_healthcheck(request):
     """
     API endpoint for health checks and system status.
 

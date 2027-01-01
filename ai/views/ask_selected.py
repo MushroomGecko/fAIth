@@ -34,7 +34,7 @@ RAW_PROMPTS_DIRECTORY = Path("ai", "llm", "prompts")
 
 @router.post("/ask_selected", tags=[APITags.AI], url_name="ask_selected")
 @csrf_protect
-async def ask_selected(request, payload: AskSelectedInputSerializer = Form(...)):
+async def post_ask_selected(request, payload: AskSelectedInputSerializer = Form(...)):
     """
     API endpoint for answering questions about selected text using RAG (Retrieval-Augmented Generation).
 

@@ -35,7 +35,7 @@ RAW_PROMPTS_DIRECTORY = Path("ai", "llm", "prompts")
 
 @router.post("/definition_search", tags=[APITags.AI], url_name="definition_search")
 @csrf_protect
-async def definition_search(request: HttpRequest, payload: DefinitionSearchInputSerializer = Form(...)):
+async def post_definition_search(request: HttpRequest, payload: DefinitionSearchInputSerializer = Form(...)):
     """
     API endpoint for searching for definitions of selected text using RAG (Retrieval-Augmented Generation).
 

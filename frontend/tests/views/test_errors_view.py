@@ -11,13 +11,13 @@ from frontend.views import errors
 
 # Each preview view: (view function, template it renders, status code it returns)
 PREVIEW_VIEWS = [
-    (errors.preview_400, "errors/400.html", 400),
-    (errors.preview_403, "errors/403.html", 403),
-    (errors.preview_403_csrf, "errors/403_csrf.html", 403),
-    (errors.preview_404, "errors/404.html", 404),
-    (errors.preview_429, "errors/429.html", 429),
-    (errors.preview_500, "errors/500.html", 500),
-    (errors.preview_503, "errors/503.html", 503),
+    (errors.get_preview_400, "errors/400.html", 400),
+    (errors.get_preview_403, "errors/403.html", 403),
+    (errors.get_preview_403_csrf, "errors/403_csrf.html", 403),
+    (errors.get_preview_404, "errors/404.html", 404),
+    (errors.get_preview_429, "errors/429.html", 429),
+    (errors.get_preview_500, "errors/500.html", 500),
+    (errors.get_preview_503, "errors/503.html", 503),
 ]
 
 
@@ -74,7 +74,7 @@ class TestPreviewViews(SimpleTestCase):
         with patch("frontend.views.errors.async_render", new=AsyncMock()) as mock_render:
             mock_render.return_value = HttpResponse("page", status=404)
 
-            await errors.preview_404(request)
+            await errors.get_preview_404(request)
 
             assert mock_render.await_args.args[2] == {}
 
